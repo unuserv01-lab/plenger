@@ -1,0 +1,165 @@
+/* Plenger — Long Tail Arena. Tema gelap, tanpa dependensi eksternal. */
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #0e1116;
+  --surface: #161b22;
+  --surface-2: #1d242e;
+  --border: #2c3440;
+  --text: #e6edf3;
+  --muted: #9aa7b4;
+  --accent: #f0b429;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+}
+
+.site-header,
+main,
+.site-footer {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.site-header {
+  padding-top: 40px;
+  padding-bottom: 8px;
+}
+
+.site-header h1 {
+  margin: 0;
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.tagline {
+  margin: 8px 0 0;
+  color: var(--accent);
+  font-size: 1.05rem;
+}
+
+main {
+  padding-bottom: 32px;
+}
+
+section {
+  margin-top: 32px;
+}
+
+h2 {
+  margin: 0 0 8px;
+  font-size: 1.35rem;
+  line-height: 1.3;
+}
+
+.subtitle {
+  margin: 0 0 16px;
+  color: var(--muted);
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+th,
+td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+th {
+  background: var(--surface-2);
+  font-weight: 600;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.empty-state td {
+  text-align: center;
+  color: var(--muted);
+  white-space: normal;
+  padding: 24px 12px;
+}
+
+.score-label {
+  margin: 12px 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.updated {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.challenge-today,
+.about {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  padding: 20px;
+}
+
+.challenge-today p,
+.about p {
+  margin: 0 0 12px;
+}
+
+.challenge-today p:last-child,
+.about p:last-child {
+  margin-bottom: 0;
+}
+
+.site-footer {
+  padding-top: 16px;
+  padding-bottom: 32px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 600px) {
+  .site-header {
+    padding-top: 28px;
+  }
+
+  .site-header h1 {
+    font-size: 1.5rem;
+  }
+
+  h2 {
+    font-size: 1.2rem;
+  }
+
+  table {
+    font-size: 0.9rem;
+  }
+}
