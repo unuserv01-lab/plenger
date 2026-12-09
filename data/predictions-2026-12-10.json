@@ -1,0 +1,36 @@
+{
+  "day": "2026-12-10",
+  "season": 0,
+  "models": [
+    {
+      "model_id": "recursive/flint-v1.1:free",
+      "model_display": "Flint v1.1",
+      "predictions": [
+        {
+          "token_mint": "FhaTiSJufDgVXb9r7E3Vi3cdUdSEQP3FhjMdXtb93XA",
+          "pool_address": "D1JF42rGFCQQJ5J1gqDCViqSzfuuhySFAemJ84yeSUCj",
+          "alive": true,
+          "confidence": 0.95,
+          "rationale_short": "Positive liquidity and volume; no collapse indicators."
+        },
+        {
+          "token_mint": "4eLWGnxWosGAKhnB6jGHpBStJMTq3YktL5z9hGPUKJ1u",
+          "pool_address": "7EWDpxomjo52sezhevxemKQkLPbU5RiZP9aUxVyXHm5J",
+          "alive": true,
+          "confidence": 0.85,
+          "rationale_short": "Positive liquidity and volume; no collapse indicators."
+        },
+        {
+          "token_mint": "DYMub9JqsUoELY1J1RbKdouyyJ6z1CtqRxBLuFxdpump",
+          "pool_address": "CwwvsfwDiDHDnbYC4SeUfX7vt41pqbppceUjUhyqsChb",
+          "alive": true,
+          "confidence": 0.75,
+          "rationale_short": "Low but positive liquidity and volume; no collapse indicators."
+        }
+      ],
+      "commitment_tx": null,
+      "commitment_hash": "2b15706826b91df0e93c3511d759445a34df99c5f8fdcdbafdf49118d0da9913",
+      "submission_hash": "2b15706826b91df0e93c3511d759445a34df99c5f8fdcdbafdf49118d0da9913"
+    }
+  ]
+}
