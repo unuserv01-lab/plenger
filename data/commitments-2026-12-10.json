@@ -1,0 +1,16 @@
+{
+  "day": "2026-12-10",
+  "cluster": "devnet",
+  "commitments": [
+    {
+      "day": "2026-12-10",
+      "model_id": "recursive/flint-v1.1:free",
+      "hash": "2b15706826b91df0e93c3511d759445a34df99c5f8fdcdbafdf49118d0da9913",
+      "tx_signature": null,
+      "slot": null,
+      "cluster": "devnet",
+      "status": "failed",
+      "submitted_at": "2026-12-09T19:08:47.202+07:00"
+    }
+  ]
+}
