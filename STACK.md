@@ -67,9 +67,13 @@ kriteria juri (Execution: jalan end-to-end, juri bisa run dari README).
 | `GEMINI_API_KEY` | Kunci Gemini (via konektor yang sudah ada) |
 | `OPENROUTER_API_KEY` | Kunci OpenRouter (via konektor yang sudah ada) |
 
-> Status kunci CoinGecko 9 Des 2026: email kunci ADA di Gmail Tuan (diterima
-> 11:40 WIB), tetapi penyimpanan Secure Vault-nya TIDAK TERVERIFIKASI
-> (credentials.list untuk coingecko.com dan pro-api.coingecko.com kosong).
-> SEBELUM panggilan CoinGecko live pertama, parent HARUS mengonfirmasi ke
-> Tuan bahwa kunci tersimpan aman (atau minta Tuan menempelkannya lagi lewat
-> secure page). Jangan berasumsi kunci bisa diambil agen.
+> Status kunci CoinGecko — TERVERIFIKASI 9 Des 2026 (H1): kunci Analyst
+> dipegang konektor `custom.coingecko` (itu sebabnya `credentials.list`
+> untuk coingecko.com kosong — kunci dipegang konektor, bukan sebagai
+> login situs). Bukti: `ping` → `{"gecko_says": "(V3) To the Moon!"}` dan
+> `GET /onchain/networks/solana/new_pools` halaman 1 → 20 pool live.
+> Helper: `~/workspace/custom-connectors/custom.coingecko/bin/coingecko.py`.
+> Kunci TIDAK PERNAH ditulis di repo/log/chat. Untuk menjalankan
+> `fetch-tokens.js` live, kunci harus tersedia sebagai env var
+> `COINGECKO_API_KEY` (GitHub Actions secret / `.env`) — script Node
+> tidak memakai surrogate konektor.
