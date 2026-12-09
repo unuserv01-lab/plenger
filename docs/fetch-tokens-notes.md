@@ -117,15 +117,25 @@ di luar jendela karena jendela ujung-atas eksklusif).
   MOONCAT ($120.000), SOLPEPE ($45.000), LONGTAIL ($8.200),
   MINLIQ ($5.100) — urut likuiditas menurun, simbol diekstrak dari
   `name` dengan benar.
-- **BELUM live**: panggilan CoinGecko live belum dijalankan dari
-  script ini — menunggu kunci CoinGecko dari Tuan (penyimpanan
-  Secure Vault-nya belum terverifikasi, lihat STACK.md). Bentuk
-  respons live SUDAH dikonfirmasi koordinator 9 Des 2026
-  (field-field di atas cocok dengan respons sungguhan, termasuk
-  `name` berbentuk `"SYMBOL / SOL"` dan dex mis. `pump-fun`),
-  tetapi uji live end-to-end (paginasi ~1000 halaman, upsert
-  Supabase) masih harus dijalankan setelah kunci tersedia.
-  **Jangan klaim live sebelum uji itu selesai.**
+- **Kunci CoinGecko SUDAH terverifikasi (koreksi 9 Des 2026 ~18:20 WIB):**
+  kunci Analyst dipegang konektor `custom.coingecko` (bukan sebagai login
+  situs — itu sebabnya `credentials.list` untuk coingecko.com kosong).
+  Koordinator membuktikan lewat helper konektor:
+  `ping` → `{"gecko_says": "(V3) To the Moon!"}` dan
+  `GET /onchain/networks/solana/new_pools` halaman 1 → 20 pool live.
+  Bentuk respons live cocok dengan yang dipakai script ini (termasuk
+  `name` berbentuk `"SYMBOL / SOL"` dan dex mis. `pump-fun`).
+- **Script teruji dengan data live (tanpa kunci di env):** koordinator
+  menjalankan script ini dengan mode `--fixture` memakai respons live
+  halaman 1 yang diambil lewat helper konektor — hasil: `status: open`,
+  `fetched_count: 20`, `filtered_count: 4` (GTA6 $74.483, PQM $31.907,
+  lptp $7.361, lptp $6.294; 16 terbuang karena likuiditas < $5.000).
+  Logika parsing + filter C1 terbukti bekerja pada data sungguhan.
+- **BELUM live end-to-end dari script ini:** panggilan HTTP langsung +
+  paginasi penuh (~1000 halaman) + upsert Supabase belum dijalankan —
+  butuh `COINGECKO_API_KEY` di env (GitHub Actions secret / `.env`,
+  JANGAN commit) dan proyek Supabase. **Jangan klaim live sebelum
+  uji itu selesai.**
 - Skema Supabase (`supabase/schema.sql`): 6 tabel + RLS + seed
   roster Season 0 sudah ditulis; belum dieksekusi di proyek Supabase
   (proyek Supabase Plenger belum dibuat/dikonfirmasi) — jalankan file
