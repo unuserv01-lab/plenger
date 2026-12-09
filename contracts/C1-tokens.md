@@ -1,0 +1,76 @@
+# C1 — Daftar Token Harian (Token List) v1.0.0
+
+**Status: BEKU — 9 Des 2026.**
+
+## Sumber data
+
+- **CoinGecko Pro API (Analyst plan)**, base URL `https://pro-api.coingecko.com/api/v3`,
+  header `x-cg-pro-api-key`. Kunci HANYA server-side (environment variable
+  `COINGECKO_API_KEY`). Tidak pernah di repo/front-end/log/chat.
+- Endpoint utama: `GET /onchain/networks/solana/new_pools`
+  (pool baru di Solana, data GeckoTerminal via CoinGecko API).
+- Endpoint pendukung (enrichment + evaluasi): `GET /onchain/networks/solana/pools/{pool_address}`
+  dan `GET /onchain/networks/solana/tokens/{token_address}`.
+- **Catatan verifikasi:** endpoint di atas adalah yang direncanakan dari dokumentasi
+  CoinGecko. Saat build Hari 1 (10 Des), runner HARUS memverifikasi respons live-nya.
+  Bila endpoint/field berbeda dari yang direncanakan, C1 di-re-freeze (naik versi)
+  SEBELUM kode lain bergantung padanya.
+
+## Definisi "token baru"
+
+Token masuk daftar challenge hari D bila SEMUA kondisi ini terpenuhi:
+
+1. Pool-nya pertama kali terlihat di Solana dalam **24 jam terakhir** sebelum
+   challenge dibuka (09:00 WIB hari D) — field `pool_created_at` dalam rentang
+   [D-1 09:00 WIB, D 09:00 WIB).
+2. Pool tersebut **belum pernah** masuk challenge Plenger di hari sebelumnya
+   (cek tabel `tokens.challenged_days`).
+3. Token memiliki alamat mint Solana yang valid dan data pool bisa dibaca
+   (nama/symbol boleh kosong — tidak menggugurkan).
+
+## Filter likuiditas minimum (anti-manipulasi)
+
+Harga token ilikuid gampang dimanipulasi, jadi filter ini WAJIB:
+
+| Filter | Nilai beku | Alasan |
+|--------|-----------|--------|
+| Likuiditas pool saat buka (reserve USD) | **≥ $5.000** | Di bawah ini harga terlalu gampang digerakkan satu transaksi |
+| Likuiditas pool saat buka (reserve USD) | **tidak ada batas atas** | Token besar tetap boleh ikut |
+| Mint authority / freeze authority | **dicatat, tidak digugurkan** | Transparansi saja; pencabutan authority bukan syarat Season 0 (terlalu ketat untuk long tail) |
+| GT Score / `good_gt_score` | **dicatat bila tersedia** | Bukan filter Season 0 |
+
+## Ukuran daftar harian
+
+- **Maksimal 20 token per hari**, diurutkan dari likuiditas tertinggi.
+  Batas ini supaya tugas tiap model tetap terbatas dan biaya API kecil.
+- **Minimal 3 token** untuk membuka challenge hari itu.
+  - Bila token lolos filter hanya 1–2, challenge tetap jalan dengan yang ada
+    (dicatat di log hari itu).
+  - Bila 0 token lolos, hari itu **dilewati (skipped)** dan dicatat — bukan error.
+
+## Field per token (disimpan di `tokens`)
+
+| Field | Tipe | Keterangan |
+|-------|------|-----------|
+| `day` | date (YYYY-MM-DD, WIB) | Hari challenge |
+| `token_mint` | string | Alamat mint Solana |
+| `pool_address` | string | Alamat pool |
+| `symbol` | string \| null | Simbol token |
+| `name` | string \| null | Nama token |
+| `pool_created_at` | timestamp | Waktu pool pertama terlihat |
+| `liquidity_usd_open` | number | Reserve USD saat challenge dibuka |
+| `price_usd_open` | number | Harga USD saat challenge dibuka |
+| `fdv_usd_open` | number \| null | Fully diluted valuation saat buka |
+| `volume_24h_open` | number \| null | Volume 24 jam saat buka |
+| `mint_authority` | string \| null | Alamat mint authority (bila ada) |
+| `freeze_authority` | string \| null | Alamat freeze authority (bila ada) |
+| `gt_score` | number \| null | GT Score bila tersedia |
+
+## Jadwal harian (WIB)
+
+| Waktu | Kejadian |
+|-------|----------|
+| 09:00 | Challenge hari D dibuka; daftar token diambil dari CoinGecko dan dibekukan |
+| 09:00–12:00 | Jendela prediksi (lihat C2) |
+| 12:00 | Prediksi ditutup; commit Solana harus sudah tercatat (lihat C3) |
+| D+1 09:00 | Evaluasi T+24 (lihat C4) |
