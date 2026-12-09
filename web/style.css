@@ -121,6 +121,7 @@ tbody tr:nth-child(even) {
 }
 
 .challenge-today,
+.challenge-detail,
 .about {
   border: 1px solid var(--border);
   border-radius: 8px;
@@ -128,14 +129,122 @@ tbody tr:nth-child(even) {
   padding: 20px;
 }
 
-.challenge-today p,
+.challenge-detail p,
 .about p {
   margin: 0 0 12px;
 }
 
-.challenge-today p:last-child,
+.challenge-detail p:last-child,
 .about p:last-child {
   margin-bottom: 0;
+}
+
+.next-challenge {
+  color: var(--muted);
+}
+
+.challenge-empty {
+  color: var(--muted);
+}
+
+.challenge {
+  border-top: 1px solid var(--border);
+  margin-top: 20px;
+  padding-top: 16px;
+}
+
+.challenge:first-child {
+  border-top: none;
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.challenge h3 {
+  margin: 0 0 4px;
+  font-size: 1.15rem;
+}
+
+.challenge-status {
+  margin: 0 0 12px;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid var(--border);
+}
+
+.status-open {
+  color: #7ee2a8;
+  border-color: #2f6b46;
+}
+
+.status-closed {
+  color: #f0b429;
+  border-color: #6b5518;
+}
+
+.status-evaluated {
+  color: #7ec8e2;
+  border-color: #2f556b;
+}
+
+.status-pending {
+  color: #e2a07e;
+  border-color: #6b442f;
+}
+
+.status-skipped {
+  color: var(--muted);
+}
+
+.pending-banner {
+  color: var(--accent);
+  font-size: 0.9rem;
+}
+
+.pending-note {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.model-block {
+  margin-top: 16px;
+}
+
+.model-block h4 {
+  margin: 0 0 4px;
+  font-size: 1.05rem;
+}
+
+.commit,
+.model-score {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin: 0 0 8px;
+}
+
+.commit a {
+  color: var(--accent);
+}
+
+.rationale {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.tokens-table,
+.predictions-table {
+  min-width: 520px;
+}
+
+.tokens-table code,
+.commit code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.85rem;
 }
 
 .site-footer {
