@@ -1,0 +1,72 @@
+# Plenger — jalankan prediksi model + commit Solana (kontrak C2 + C3, BEKU)
+#
+# Jadwal: 04:00 UTC = 11:00 WIB — satu jam SEBELUM deadline 12:00 WIB (C2).
+# Ruang satu jam ini untuk latensi model (Gemini ~99 dtk) + commit devnet
+# + antrean GitHub Actions. Cron TEPAT di deadline (05:00 UTC) BERBAHAYA:
+# bila antrean terlambat, runner menolak submisinya sendiri. Keputusan
+# koordinator 9 Des 2026 (bukan perubahan kontrak — jendela C2 tetap
+# 09:00–12:00 WIB, runner hanya mulai lebih awal di dalamnya).
+#
+# Secrets yang dibutuhkan (diisi parent via Settings > Secrets and variables
+# > Actions — JANGAN pernah tulis nilai secret di file ini):
+#   SUPABASE_URL, SUPABASE_SERVICE_KEY,
+#   GEMINI_API_KEY, OPENROUTER_API_KEY,
+#   SOLANA_COMMIT_KEYPAIR (JSON array secret key keypair devnet)
+
+name: run-models
+
+on:
+  schedule:
+    # 04:00 UTC setiap hari = 11:00 WIB
+    - cron: '0 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  run-models:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Jalankan prediksi model
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: node scripts/run-models.js
+
+      - name: Commit hash ke Solana devnet
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          SOLANA_COMMIT_KEYPAIR: ${{ secrets.SOLANA_COMMIT_KEYPAIR }}
+        run: node scripts/commit-solana.js
+
+      # Data harian HARUS kembali ke repo: workflow evaluate besok membaca
+      # file lokal data/*.json (build-web-data.js tidak punya mode Supabase).
+      # if: always() agar prediksi tetap tersimpan walau commit devnet gagal.
+      - name: Commit data kembali ke main
+        if: always()
+        run: |
+          git config user.name "plenger-bot"
+          git config user.email "plenger-bot@users.noreply.github.com"
+          git add data/*.json
+          if git diff --cached --quiet; then
+            echo "Tidak ada perubahan data — lewati commit."
+          else
+            git commit -m "run-models: prediksi + commit hari $(TZ=Asia/Jakarta date +%F) (C2+C3)"
+            git push
+          fi

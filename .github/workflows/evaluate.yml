@@ -1,0 +1,75 @@
+# Plenger — Evaluasi harian T+24 (kontrak C4 + C5, BEKU)
+#
+# Jalan 02:00 UTC (= 09:00 WIB hari D+1), mengevaluasi challenge hari D
+# (kemarin WIB): evaluate.js -> score.js -> build-web-data.js (WP4),
+# lalu commit kembali data/*.json + web/data/*.json ke main.
+#
+# CATATAN JUJUR (lihat docs/evaluate-notes.md): Vercel BELUM punya
+# integrasi git, jadi commit JSON ke main TIDAK otomatis me-redeploy
+# situs live — redeploy tetap manual sampai integrasi git disambungkan.
+
+name: evaluate
+
+on:
+  schedule:
+    # 02:00 UTC = 09:00 WIB (evaluasi T+24 hari D+1)
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+    inputs:
+      day:
+        description: 'Hari challenge yang dievaluasi (YYYY-MM-DD, WIB; kosong = kemarin WIB)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    env:
+      COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Evaluasi token hari D (C4)
+        run: node scripts/evaluate.js ${{ inputs.day && format('--day {0}', inputs.day) || '' }}
+
+      - name: Hitung skor + leaderboard (C5)
+        run: node scripts/score.js ${{ inputs.day && format('--day {0}', inputs.day) || '' }}
+
+      - name: Bangun data web (WP4)
+        run: |
+          if [ -f scripts/build-web-data.js ]; then
+            node scripts/build-web-data.js
+          else
+            echo "scripts/build-web-data.js belum ada (WP4) — lewati langkah ini."
+          fi
+
+      - name: Commit hasil kembali ke main
+        run: |
+          git config user.name "plenger-bot"
+          git config user.email "plenger-bot@users.noreply.github.com"
+          git add data/*.json web/data/*.json
+          if git diff --cached --quiet; then
+            echo "Tidak ada perubahan data — lewati commit."
+          else
+            DAY="${{ inputs.day }}"
+            if [ -z "$DAY" ]; then
+              DAY=$(TZ=Asia/Jakarta date -d "yesterday" +%F)
+            fi
+            git commit -m "evaluate: hasil evaluasi + skor hari ${DAY} (C4+C5)"
+            git push
+          fi
