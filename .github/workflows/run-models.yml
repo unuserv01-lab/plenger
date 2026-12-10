@@ -1,11 +1,15 @@
 # Plenger — jalankan prediksi model + commit Solana (kontrak C2 + C3, BEKU)
 #
-# Jadwal: 04:00 UTC = 11:00 WIB — satu jam SEBELUM deadline 12:00 WIB (C2).
-# Ruang satu jam ini untuk latensi model (Gemini ~99 dtk) + commit devnet
-# + antrean GitHub Actions. Cron TEPAT di deadline (05:00 UTC) BERBAHAYA:
-# bila antrean terlambat, runner menolak submisinya sendiri. Keputusan
-# koordinator 9 Des 2026 (bukan perubahan kontrak — jendela C2 tetap
-# 09:00–12:00 WIB, runner hanya mulai lebih awal di dalamnya).
+# Jadwal: 04:07 UTC = 11:07 WIB — satu jam SEBELUM deadline 12:00 WIB (C2).
+# Menit :07 (bukan :00) karena GitHub menunda/melewatkan cron tepat di
+# awal jam saat beban tinggi — 10 Des 2026 KEDUA run terjadwal (02:00 +
+# 04:00 UTC) tidak pernah terpicu sama sekali, padahal workflow_dispatch
+# manual jalan normal. Ruang satu jam ini untuk latensi model
+# (Gemini ~99 dtk) + commit devnet + antrean GitHub Actions. Cron TEPAT
+# di deadline (05:00 UTC) BERBAHAYA: bila antrean terlambat, runner
+# menolak submisinya sendiri. Keputusan koordinator 9 Des 2026 (bukan
+# perubahan kontrak — jendela C2 tetap 09:00–12:00 WIB, runner hanya
+# mulai lebih awal di dalamnya).
 #
 # Secrets yang dibutuhkan (diisi parent via Settings > Secrets and variables
 # > Actions — JANGAN pernah tulis nilai secret di file ini):
@@ -17,8 +21,9 @@ name: run-models
 
 on:
   schedule:
-    # 04:00 UTC setiap hari = 11:00 WIB
-    - cron: '0 4 * * *'
+    # 04:07 UTC setiap hari = 11:07 WIB (geser 7 menit dari :00 — lihat
+    # catatan jadwal di atas; tetap di dalam jendela C2 09:00–12:00 WIB)
+    - cron: '7 4 * * *'
   workflow_dispatch:
 
 permissions:
