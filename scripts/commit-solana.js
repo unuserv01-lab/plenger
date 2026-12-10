@@ -294,24 +294,50 @@ async function saveCommitments(records, day, outPath) {
   console.log(`Commitments ditulis ke: ${out}`);
 }
 
-// Perbarui file JSON prediksi lokal dengan tx + hash (bila sumbernya file lokal).
-function updateLocalPredictionFile(submission, txSignature, hash) {
-  if (!submission._file || !fs.existsSync(submission._file)) return;
-  const data = JSON.parse(fs.readFileSync(submission._file, 'utf8'));
-  data.commitment_tx = txSignature;
-  data.commitment_hash = hash;
-  fs.writeFileSync(submission._file, JSON.stringify(data, null, 2) + '\n', 'utf8');
-  console.log(`  File prediksi diperbarui: ${submission._file}`);
-  // Perbarui juga file gabungan harian (data/predictions-<day>.json) bila ada.
-  const combinedPath = path.join(path.dirname(submission._file), `predictions-${submission.day}.json`);
+// Perbarui file JSON prediksi lokal dengan tx + hash setelah commit.
+// WAJIB jalan apa pun sumber prediksinya (Supabase ATAU file lokal):
+// file gabungan data/predictions-<day>.json + file per-model adalah yang
+// didorong workflow ke main dan dibaca evaluate/build-web-data — bila
+// sumbernya Supabase, submission._file tidak ada sehingga backfill lama
+// (hanya _file) dilewati dan file di main tetap commitment_tx/hash null
+// (bug gladi bersih 10 Des 2026: commit 2/2 CONFIRMED tapi file prediksi
+// di main tetap null). Best-effort: file yang tidak ada dilewati (log),
+// tidak pernah melempar — catatan resmi tetap di Supabase dan file
+// commitments-<day>.json. Param dataDir hanya untuk testing.
+function updateLocalPredictionFiles(day, modelId, txSignature, hash, dataDir) {
+  const dir = dataDir || DATA_DIR;
+  // File per-model: dicari berdasarkan model_id DI DALAM file (bukan
+  // nama file) — nama file memakai slug yang tidak direplikasi di sini.
+  if (fs.existsSync(dir)) {
+    for (const f of fs.readdirSync(dir)) {
+      if (!f.startsWith(`predictions-${day}-`) || !f.endsWith('.json')) continue;
+      const p = path.join(dir, f);
+      try {
+        const data = JSON.parse(fs.readFileSync(p, 'utf8'));
+        if (data.model_id !== modelId) continue;
+        data.commitment_tx = txSignature;
+        data.commitment_hash = hash;
+        fs.writeFileSync(p, JSON.stringify(data, null, 2) + '\n', 'utf8');
+        console.log(`  File prediksi diperbarui: ${p}`);
+      } catch (err) {
+        console.error(`  Peringatan: gagal memperbarui ${p}: ${err.message}`);
+      }
+    }
+  }
+  // File gabungan harian.
+  const combinedPath = path.join(dir, `predictions-${day}.json`);
   if (fs.existsSync(combinedPath)) {
-    const combined = JSON.parse(fs.readFileSync(combinedPath, 'utf8'));
-    const entry = (combined.models || []).find((m) => m.model_id === submission.model_id);
-    if (entry) {
-      entry.commitment_tx = txSignature;
-      entry.commitment_hash = hash;
-      fs.writeFileSync(combinedPath, JSON.stringify(combined, null, 2) + '\n', 'utf8');
-      console.log(`  File gabungan diperbarui: ${combinedPath}`);
+    try {
+      const combined = JSON.parse(fs.readFileSync(combinedPath, 'utf8'));
+      const entry = (combined.models || []).find((m) => m.model_id === modelId);
+      if (entry) {
+        entry.commitment_tx = txSignature;
+        entry.commitment_hash = hash;
+        fs.writeFileSync(combinedPath, JSON.stringify(combined, null, 2) + '\n', 'utf8');
+        console.log(`  File gabungan diperbarui: ${combinedPath}`);
+      }
+    } catch (err) {
+      console.error(`  Peringatan: gagal memperbarui ${combinedPath}: ${err.message}`);
     }
   }
 }
@@ -414,7 +440,7 @@ async function main() {
         status: 'confirmed',
         submitted_at: nowWibIso(),
       });
-      updateLocalPredictionFile(sub, signature, hash);
+      updateLocalPredictionFiles(day, sub.model_id, signature, hash);
     } catch (err) {
       console.error(`  GAGAL setelah ${1 + MAX_RETRIES} percobaan: ${err.message}`);
       console.error('  Status dicatat failed — hash TETAP tercatat (C3); submisi tidak diubah.');
@@ -428,7 +454,7 @@ async function main() {
         status: 'failed',
         submitted_at: nowWibIso(),
       });
-      updateLocalPredictionFile(sub, null, hash);
+      updateLocalPredictionFiles(day, sub.model_id, null, hash);
     }
   }
 
@@ -444,7 +470,11 @@ async function main() {
   }
 }
 
-main().catch((err) => {
-  console.error(`Error: ${err.message}`);
-  process.exit(1);
-});
+if (require.main === module) {
+  main().catch((err) => {
+    console.error(`Error: ${err.message}`);
+    process.exit(1);
+  });
+}
+
+module.exports = { updateLocalPredictionFiles };
