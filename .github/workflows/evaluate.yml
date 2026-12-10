@@ -1,8 +1,13 @@
 # Plenger — Evaluasi harian T+24 (kontrak C4 + C5, BEKU)
 #
-# Jalan 02:00 UTC (= 09:00 WIB hari D+1), mengevaluasi challenge hari D
+# Jalan 02:07 UTC (= 09:07 WIB hari D+1), mengevaluasi challenge hari D
 # (kemarin WIB): evaluate.js -> score.js -> build-web-data.js (WP4),
 # lalu commit kembali data/*.json + web/data/*.json ke main.
+# Menit :07 (bukan :00): GitHub menunda/melewatkan cron tepat di awal jam
+# saat beban tinggi — 10 Des 2026 kedua run terjadwal (02:00 + 04:00 UTC)
+# tidak pernah terpicu sama sekali. Evaluasi 7 menit lewat dari nominal
+# 09:00 WIB (C4) masih dalam toleransi operasional; alternatifnya
+# (run terlewat total) jauh lebih buruk.
 #
 # CATATAN JUJUR (lihat docs/evaluate-notes.md): Vercel BELUM punya
 # integrasi git, jadi commit JSON ke main TIDAK otomatis me-redeploy
@@ -12,8 +17,9 @@ name: evaluate
 
 on:
   schedule:
-    # 02:00 UTC = 09:00 WIB (evaluasi T+24 hari D+1)
-    - cron: '0 2 * * *'
+    # 02:07 UTC = 09:07 WIB (evaluasi T+24 hari D+1; geser 7 menit dari
+    # :00 — lihat catatan jadwal di atas)
+    - cron: '7 2 * * *'
   workflow_dispatch:
     inputs:
       day:
