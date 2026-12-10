@@ -176,3 +176,59 @@ Bila antrean GitHub Actions terlambat, submisi bisa ditolak deadline
 oleh runner sendiri. Pertimbangkan geser ke 04:00 UTC (11:00 WIB) —
 lihat komentar di file workflow. (Tidak diubah sepihak; butuh
 keputusan koordinator.)
+
+## Perbaikan gladi bersih 10 Des 2026 (SEBELUM Siklus 1, 11 Des)
+
+### Bug C3 — hash drift + backfill hilang (diperbaiki)
+
+- **Gejala:** hash memo on-chain (Gemini `0abbac7f…`, Flint `dbe44e5d…`)
+  TIDAK SAMA dengan `submission_hash` di file prediksi (`8abb7fb4…` /
+  `c64a2024…`); file prediksi di main tetap `commitment_tx`/`hash` null
+  padahal commit 2/2 CONFIRMED.
+- **Akar masalah 1 (hash):** `submitted_at` masuk hash (C3 §1), tapi
+  run-models.js menulisnya ISO +07:00 (WIB) sementara PostgREST
+  mengembalikan timestamptz sebagai UTC +00:00 — string berbeda untuk
+  instan yang sama → hash berbeda. Terbukti: hash(string WIB) =
+  hash file; hash(string UTC) = hash on-chain, untuk kedua model.
+- **Perbaikan 1:** `canonicalSubmission()` di `scripts/lib/common.js`
+  menormalisasi `submitted_at` ke UTC format `+00:00` sebelum hashing.
+  `submitted_at` TETAP masuk hash (kontrak C3 tidak berubah) — hanya
+  representasi stringnya dikanonisasi. Efek samping yang baik: hitung
+  ulang dari file gladi bersih kini menghasilkan hash on-chain.
+- **Akar masalah 2 (backfill):** `commit-solana.js` lama hanya
+  memperbarui file lokal bila `submission._file` ada — bila sumbernya
+  Supabase, backfill dilewati total.
+- **Perbaikan 2:** `updateLocalPredictionFiles(day, modelId, tx, hash)`
+  baru memperbarui file per-model + gabungan di `data/` berdasarkan
+  `model_id` di dalam file, apa pun sumber prediksinya (best-effort,
+  tidak melempar bila file tidak ada). Diekspor via `module.exports`
+  agar bisa diuji; `main()` hanya jalan bila file dieksekusi langsung.
+- **Bukti:** `node scripts/test-c3-hash-fix.js` — 5 uji lolos (hash
+  identik WIB/UTC/Z = hash on-chain kedua model; perilaku lama
+  menghasilkan hash drifted; backfill per-model + gabungan + kasus
+  gagal + file tak ada).
+- **Tidak diubah:** file data gladi bersih 10 Des di main dibiarkan
+  apa adanya (artefak historis; `submission_hash` lamanya tetap
+  drifted, tapi hitung ulang dengan kode baru menghasilkan hash
+  on-chain). Evaluasi 11 Des tidak memakai hash, jadi tidak terblokir.
+
+### Run terjadwal tidak terpicu 10 Des 2026 (mitigasi cron)
+
+- **Gejala:** `fetch-tokens` 0 run sepanjang sejarah; `run-models`
+  hanya 1 run (dispatch manual 10:30). Run terjadwal 09:00 WIB
+  (02:00 UTC) dan 11:00 WIB (04:00 UTC) tidak pernah terpicu;
+  tabel Supabase `tokens` kosong; HEAD main tetap di commit bot
+  gladi bersih. Konfigurasi workflow di main SUDAH benar (trigger
+  `schedule` ada) dan dispatch manual jalan normal — jadi ini
+  masalah penjadwalan sisi GitHub, bukan bug kode.
+- **Mitigasi:** ketiga cron digeser 7 menit dari awal jam
+  (`02:07`/`04:07` UTC) — GitHub mendokumentasikan penundaan/
+  pelewatan cron tepat di awal jam saat beban tinggi. Jendela
+  kontrak tidak berubah: fetch 09:07 WIB (jendela C1 tetap
+  [D-1 09:00, D 09:00)), run-models 11:07 WIB (tetap di dalam
+  jendela C2 09:00–12:00), evaluasi 09:07 WIB (nominal C4 09:00).
+- **Yang dipantau pagi Siklus 1 (11 Des):** cek ~09:15 WIB apakah
+  run `fetch-tokens` #1 sudah ada; ~11:15 WIB apakah run
+  `run-models` terjadwal sudah ada. Bila masih tidak ada, penyebabnya
+  lebih dalam (mis. pengaturan Actions di repo) — fallback-nya
+  dispatch manual via web UI (terbukti jalan di gladi bersih).
