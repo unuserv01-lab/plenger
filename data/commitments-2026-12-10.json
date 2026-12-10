@@ -4,13 +4,23 @@
   "commitments": [
     {
       "day": "2026-12-10",
-      "model_id": "recursive/flint-v1.1:free",
-      "hash": "2b15706826b91df0e93c3511d759445a34df99c5f8fdcdbafdf49118d0da9913",
-      "tx_signature": null,
-      "slot": null,
+      "model_id": "gemini-3.8-flash",
+      "hash": "0abbac7f0ebc3b24fe39e6556d706ed9476a322c11232504afe4b91a8f93d5fe",
+      "tx_signature": "5bRPAsNz8wj8syxjXWu4s1Aj1PMXnUo3fq3SVbfDGEcmHo7LS7jkuUPeZGCF9D3RRjqoRUiSgqJKD2WvZxz9mQY3",
+      "slot": 531409329,
       "cluster": "devnet",
-      "status": "failed",
-      "submitted_at": "2026-12-09T19:08:47.202+07:00"
+      "status": "confirmed",
+      "submitted_at": "2026-12-10T10:34:27.166+07:00"
+    },
+    {
+      "day": "2026-12-10",
+      "model_id": "recursive/flint-v1.1:free",
+      "hash": "dbe44e5df35666141b4577c3e3e1c235f346b9e2b3ef30fd1b1ae9a9a81de25e",
+      "tx_signature": "RFii8h2gUW4QKxXjqwu49hnKpacWZ1k1S45d89ebfyqcBLC2wEmmKSEaPpX6usXdEDxJhMfztJb4ZB9XZxyCm6U",
+      "slot": 531409332,
+      "cluster": "devnet",
+      "status": "confirmed",
+      "submitted_at": "2026-12-10T10:34:28.112+07:00"
     }
   ]
 }

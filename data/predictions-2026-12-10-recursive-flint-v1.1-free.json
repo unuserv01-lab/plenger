@@ -10,25 +10,25 @@
       "pool_address": "D1JF42rGFCQQJ5J1gqDCViqSzfuuhySFAemJ84yeSUCj",
       "alive": true,
       "confidence": 0.95,
-      "rationale_short": "Positive liquidity and volume; no collapse indicators."
+      "rationale_short": "Positive liquidity, price, and volume; pool exists and shows no collapse signal."
     },
     {
       "token_mint": "4eLWGnxWosGAKhnB6jGHpBStJMTq3YktL5z9hGPUKJ1u",
       "pool_address": "7EWDpxomjo52sezhevxemKQkLPbU5RiZP9aUxVyXHm5J",
       "alive": true,
       "confidence": 0.85,
-      "rationale_short": "Positive liquidity and volume; no collapse indicators."
+      "rationale_short": "Positive liquidity and volume; low price but no evidence of abandonment or collapse."
     },
     {
       "token_mint": "DYMub9JqsUoELY1J1RbKdouyyJ6z1CtqRxBLuFxdpump",
       "pool_address": "CwwvsfwDiDHDnbYC4SeUfX7vt41pqbppceUjUhyqsChb",
       "alive": true,
       "confidence": 0.75,
-      "rationale_short": "Low but positive liquidity and volume; no collapse indicators."
+      "rationale_short": "Smallest but still positive liquidity and volume; no data indicates the pool is gone."
     }
   ],
-  "submitted_at": "2026-12-09T19:06:21.497+07:00",
+  "submitted_at": "2026-12-10T10:34:23.972+07:00",
   "commitment_tx": null,
-  "commitment_hash": "2b15706826b91df0e93c3511d759445a34df99c5f8fdcdbafdf49118d0da9913",
-  "submission_hash": "2b15706826b91df0e93c3511d759445a34df99c5f8fdcdbafdf49118d0da9913"
+  "commitment_hash": null,
+  "submission_hash": "c64a2024fedc52fac8312e714435a5e3ec8f4effcd5380dcb7a531d060841f5c"
 }

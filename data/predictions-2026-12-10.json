@@ -3,6 +3,36 @@
   "season": 0,
   "models": [
     {
+      "model_id": "gemini-3.8-flash",
+      "model_display": "Gemini 3.8 Flash",
+      "predictions": [
+        {
+          "token_mint": "FhaTiSJufDgVXb9r7E3Vi3cdUdSEQP3FhjMdXtb93XA",
+          "pool_address": "D1JF42rGFCQQJ5J1gqDCViqSzfuuhySFAemJ84yeSUCj",
+          "alive": true,
+          "confidence": 0.68,
+          "rationale_short": "Strongest volume among peers at $30k with sustained $17k liquidity past 15 hours."
+        },
+        {
+          "token_mint": "4eLWGnxWosGAKhnB6jGHpBStJMTq3YktL5z9hGPUKJ1u",
+          "pool_address": "7EWDpxomjo52sezhevxemKQkLPbU5RiZP9aUxVyXHm5J",
+          "alive": true,
+          "confidence": 0.56,
+          "rationale_short": "Liquidity remains stable above $13k despite low 24h volume, likely to retain base pool."
+        },
+        {
+          "token_mint": "DYMub9JqsUoELY1J1RbKdouyyJ6z1CtqRxBLuFxdpump",
+          "pool_address": "CwwvsfwDiDHDnbYC4SeUfX7vt41pqbppceUjUhyqsChb",
+          "alive": false,
+          "confidence": 0.35,
+          "rationale_short": "Low liquidity under $7k and stagnant volume under $300 indicate abandonment."
+        }
+      ],
+      "commitment_tx": null,
+      "commitment_hash": null,
+      "submission_hash": "8abb7fb4631aaa3506ceeea220437240180c0b5a38d4d9d78ccda5462004dee6"
+    },
+    {
       "model_id": "recursive/flint-v1.1:free",
       "model_display": "Flint v1.1",
       "predictions": [
@@ -11,26 +41,26 @@
           "pool_address": "D1JF42rGFCQQJ5J1gqDCViqSzfuuhySFAemJ84yeSUCj",
           "alive": true,
           "confidence": 0.95,
-          "rationale_short": "Positive liquidity and volume; no collapse indicators."
+          "rationale_short": "Positive liquidity, price, and volume; pool exists and shows no collapse signal."
         },
         {
           "token_mint": "4eLWGnxWosGAKhnB6jGHpBStJMTq3YktL5z9hGPUKJ1u",
           "pool_address": "7EWDpxomjo52sezhevxemKQkLPbU5RiZP9aUxVyXHm5J",
           "alive": true,
           "confidence": 0.85,
-          "rationale_short": "Positive liquidity and volume; no collapse indicators."
+          "rationale_short": "Positive liquidity and volume; low price but no evidence of abandonment or collapse."
         },
         {
           "token_mint": "DYMub9JqsUoELY1J1RbKdouyyJ6z1CtqRxBLuFxdpump",
           "pool_address": "CwwvsfwDiDHDnbYC4SeUfX7vt41pqbppceUjUhyqsChb",
           "alive": true,
           "confidence": 0.75,
-          "rationale_short": "Low but positive liquidity and volume; no collapse indicators."
+          "rationale_short": "Smallest but still positive liquidity and volume; no data indicates the pool is gone."
         }
       ],
       "commitment_tx": null,
-      "commitment_hash": "2b15706826b91df0e93c3511d759445a34df99c5f8fdcdbafdf49118d0da9913",
-      "submission_hash": "2b15706826b91df0e93c3511d759445a34df99c5f8fdcdbafdf49118d0da9913"
+      "commitment_hash": null,
+      "submission_hash": "c64a2024fedc52fac8312e714435a5e3ec8f4effcd5380dcb7a531d060841f5c"
     }
   ]
 }
