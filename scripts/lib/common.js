@@ -9,7 +9,14 @@
  *     prediksi HANYA berisi {token_mint, pool_address, alive, confidence}.
  *   - rationale_short TIDAK masuk hash (C3 hanya menyebut 4 field di atas;
  *     rationale adalah tampilan saja). model_display/model_kind juga TIDAK
- *     masuk hash. submitted_at adalah waktu runner mengirim (ISO +07:00).
+ *     masuk hash. submitted_at adalah waktu runner mengirim (ditulis ISO
+ *     +07:00 oleh run-models.js) — TAPI sebelum hashing ia dinormalisasi
+ *     ke UTC format +00:00 (lihat normalizeSubmittedAt): PostgREST
+ *     mengembalikan timestamptz sebagai UTC, dan tanpa normalisasi string
+ *     yang berbeda untuk instan yang sama menghasilkan hash yang berbeda
+ *     (bug gladi bersih 10 Des 2026: hash memo on-chain != submission_hash
+ *     di file). submitted_at TETAP masuk hash (kontrak C3 §1) — yang
+ *     dikanonisasi hanya representasi stringnya.
  *   - Serialisasi: key diurutkan alfabetis rekursif, tanpa spasi/newline
  *     (canonical JSON, RFC 8785-style). Hash: SHA-256 hex lowercase.
  *
@@ -75,6 +82,21 @@ function sha256Hex(str) {
 }
 
 /**
+ * Normalisasi submitted_at ke satu representasi kanonis (UTC, format
+ * +00:00) sebelum hashing. `new Date()` mem-parse ISO dengan offset
+ * apa pun (+07:00, +00:00, Z) ke instan yang sama; toISOString()
+ * menulisnya kembali sebagai UTC. Tanpa ini, string yang berbeda untuk
+ * instan yang sama menghasilkan hash yang berbeda (bug gladi bersih
+ * 10 Des 2026). Nilai tak dikenal/kosong dikembalikan apa adanya.
+ */
+function normalizeSubmittedAt(value) {
+  if (typeof value !== 'string' || value === '') return value;
+  const d = new Date(value);
+  if (!Number.isFinite(d.getTime())) return value;
+  return d.toISOString().replace('Z', '+00:00');
+}
+
+/**
  * Objek submisi yang di-hash (C3): hanya field yang tercantum di kontrak.
  * @param {object} submission — objek C2 lengkap (boleh berisi field lain)
  * @returns {object} objek hashable
@@ -93,7 +115,7 @@ function canonicalSubmission(submission) {
     day: submission.day,
     model_id: submission.model_id,
     predictions,
-    submitted_at: submission.submitted_at,
+    submitted_at: normalizeSubmittedAt(submission.submitted_at),
   };
 }
 
@@ -118,6 +140,7 @@ module.exports = {
   nowWibIso,
   canonicalJson,
   sha256Hex,
+  normalizeSubmittedAt,
   canonicalSubmission,
   submissionHash,
   memoText,
