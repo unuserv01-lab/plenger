@@ -1,7 +1,10 @@
 # Plenger — ambil daftar token harian (kontrak C1 v1.0.0, BEKU)
 #
-# Jadwal: 02:00 UTC = 09:00 WIB — challenge hari D dibuka, daftar token
-# diambil dari CoinGecko dan dibekukan (C1).
+# Jadwal: 02:07 UTC = 09:07 WIB — challenge hari D dibuka, daftar token
+# diambil dari CoinGecko dan dibekukan (C1). Menit :07 (bukan :00) karena
+# GitHub menunda/melewatkan cron tepat di awal jam saat beban tinggi —
+# 10 Des 2026 KEDUA run terjadwal (02:00 + 04:00 UTC) tidak pernah
+# terpicu sama sekali, padahal workflow_dispatch manual jalan normal.
 #
 # Secrets yang dibutuhkan (diisi parent via Settings > Secrets and variables
 # > Actions — JANGAN pernah tulis nilai secret di file ini):
@@ -11,8 +14,9 @@ name: fetch-tokens
 
 on:
   schedule:
-    # 02:00 UTC setiap hari = 09:00 WIB
-    - cron: '0 2 * * *'
+    # 02:07 UTC setiap hari = 09:07 WIB (geser 7 menit dari :00 — lihat
+    # catatan jadwal di atas; jendela C1 tetap [D-1 09:00, D 09:00 WIB))
+    - cron: '7 2 * * *'
   workflow_dispatch:
 
 permissions:
