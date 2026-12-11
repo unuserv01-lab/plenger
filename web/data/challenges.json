@@ -1,4 +1,112 @@
 {
-  "challenges": [],
-  "updated_at": "2026-12-09T18:46:24.050+07:00"
+  "challenges": [
+    {
+      "day": "2026-12-10",
+      "status": "closed",
+      "tokens": [
+        {
+          "day": "2026-12-10",
+          "token_mint": "FhaTiSJufDgVXb9r7E3Vi3cdUdSEQP3FhjMdXtb93XA",
+          "pool_address": "D1JF42rGFCQQJ5J1gqDCViqSzfuuhySFAemJ84yeSUCj",
+          "symbol": "ALM",
+          "name": "ALM / SOL",
+          "pool_created_at": "2026-12-09T11:55:38Z",
+          "liquidity_usd_open": 17964.9783,
+          "price_usd_open": 0.00012773743787141307,
+          "fdv_usd_open": 122998.2962,
+          "volume_24h_open": 30018.6443873443,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        },
+        {
+          "day": "2026-12-10",
+          "token_mint": "4eLWGnxWosGAKhnB6jGHpBStJMTq3YktL5z9hGPUKJ1u",
+          "pool_address": "7EWDpxomjo52sezhevxemKQkLPbU5RiZP9aUxVyXHm5J",
+          "symbol": "RONDO",
+          "name": "RONDO / SOL",
+          "pool_created_at": "2026-12-09T11:56:28Z",
+          "liquidity_usd_open": 13149.8512,
+          "price_usd_open": 0.000006614379781343156,
+          "fdv_usd_open": 6588.740572,
+          "volume_24h_open": 1669.3151418596,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        },
+        {
+          "day": "2026-12-10",
+          "token_mint": "DYMub9JqsUoELY1J1RbKdouyyJ6z1CtqRxBLuFxdpump",
+          "pool_address": "CwwvsfwDiDHDnbYC4SeUfX7vt41pqbppceUjUhyqsChb",
+          "symbol": "$MFRG",
+          "name": "$MFRG / SOL",
+          "pool_created_at": "2026-12-09T11:56:14Z",
+          "liquidity_usd_open": 6958.113,
+          "price_usd_open": 0.0000028537277951900666,
+          "fdv_usd_open": 5425.535628,
+          "volume_24h_open": 289.2535920426,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        }
+      ],
+      "models": [
+        {
+          "model_id": "gemini-3.8-flash",
+          "model_display": "Gemini 3.8 Flash",
+          "predictions": [
+            {
+              "token_mint": "FhaTiSJufDgVXb9r7E3Vi3cdUdSEQP3FhjMdXtb93XA",
+              "alive": true,
+              "confidence": 0.68,
+              "rationale_short": "Strongest volume among peers at $30k with sustained $17k liquidity past 15 hours."
+            },
+            {
+              "token_mint": "4eLWGnxWosGAKhnB6jGHpBStJMTq3YktL5z9hGPUKJ1u",
+              "alive": true,
+              "confidence": 0.56,
+              "rationale_short": "Liquidity remains stable above $13k despite low 24h volume, likely to retain base pool."
+            },
+            {
+              "token_mint": "DYMub9JqsUoELY1J1RbKdouyyJ6z1CtqRxBLuFxdpump",
+              "alive": false,
+              "confidence": 0.35,
+              "rationale_short": "Low liquidity under $7k and stagnant volume under $300 indicate abandonment."
+            }
+          ],
+          "commitment_tx": null,
+          "commitment_hash": null
+        },
+        {
+          "model_id": "recursive/flint-v1.1:free",
+          "model_display": "Flint v1.1",
+          "predictions": [
+            {
+              "token_mint": "FhaTiSJufDgVXb9r7E3Vi3cdUdSEQP3FhjMdXtb93XA",
+              "alive": true,
+              "confidence": 0.95,
+              "rationale_short": "Positive liquidity, price, and volume; pool exists and shows no collapse signal."
+            },
+            {
+              "token_mint": "4eLWGnxWosGAKhnB6jGHpBStJMTq3YktL5z9hGPUKJ1u",
+              "alive": true,
+              "confidence": 0.85,
+              "rationale_short": "Positive liquidity and volume; low price but no evidence of abandonment or collapse."
+            },
+            {
+              "token_mint": "DYMub9JqsUoELY1J1RbKdouyyJ6z1CtqRxBLuFxdpump",
+              "alive": true,
+              "confidence": 0.75,
+              "rationale_short": "Smallest but still positive liquidity and volume; no data indicates the pool is gone."
+            }
+          ],
+          "commitment_tx": null,
+          "commitment_hash": null
+        }
+      ],
+      "outcomes": [],
+      "scores": []
+    }
+  ],
+  "updated_at": "2026-12-12T01:01:30.774+07:00"
 }
