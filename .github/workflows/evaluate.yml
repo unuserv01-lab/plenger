@@ -23,7 +23,7 @@ on:
   workflow_dispatch:
     inputs:
       day:
-        description: 'Hari challenge yang dievaluasi (YYYY-MM-DD, WIB; kosong = kemarin WIB)'
+        description: 'Hari challenge yang dievaluasi (YYYY-MM-DD, WIB; kosong = hari terakhir yang sudah lewat T+24)'
         required: false
         default: ''
 
@@ -74,7 +74,7 @@ jobs:
           else
             DAY="${{ inputs.day }}"
             if [ -z "$DAY" ]; then
-              DAY=$(TZ=Asia/Jakarta date -d "yesterday" +%F)
+              DAY=$(node -p "require('./scripts/lib/common').latestEvaluableDay()")
             fi
             git commit -m "evaluate: hasil evaluasi + skor hari ${DAY} (C4+C5)"
             git push

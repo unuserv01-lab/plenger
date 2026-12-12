@@ -1,21 +1,20 @@
 #!/usr/bin/env node
 /**
- * fetch-tokens.js — Plenger Hari 1 (kontrak C1 v1.0.0, BEKU)
+ * fetch-tokens.js — Plenger Hari 1 (kontrak C1 v1.1.0, BEKU)
  *
- * Mengambil pool baru Solana dari CoinGecko Pro API (GeckoTerminal
- * new_pools), menyaringnya sesuai C1, dan menyimpan daftar token
- * challenge hari D.
+ * Mengambil pool baru Solana dari CoinGecko Pro API (endpoint Megafilter,
+ * GET /onchain/pools/megafilter), menyaringnya sesuai C1, dan menyimpan
+ * daftar token challenge hari D.
  *
  * Jendela challenge: [D-1 09:00 WIB, D 09:00 WIB) berdasarkan
- * pool_created_at. Filter: reserve_in_usd >= $5.000. Dedupe per
- * pool address. Urut likuiditas menurun, maks 20 token.
+ * pool_created_at. Filter: reserve_in_usd >= $5.000. Dedupe per pool
+ * address dan per token mint. Urut likuiditas menurun, maks 20 token.
  * 0 token lolos = hari "skipped", BUKAN error (exit 0).
  *
- * Paginasi (verifikasi live 9 Des 2026): laju pool baru Solana ~14/menit,
- * halaman 1 (20 pool) hanya mencakup 87 detik — jadi pemindaian jalan
- * sampai pool_created_at < awal jendela ATAU --max-pages (default 1500),
- * dengan log progres tiap 50 halaman. Estimasi ~1000 panggilan/hari,
- * dalam batas Analyst (500/menit), durasi ~3–5 menit.
+ * Megafilter menyaring likuiditas + umur pool dan mengurutkan di sisi
+ * server, jadi cukup beberapa panggilan (bukan ~1000 halaman new_pools
+ * seperti v1.0.0). Umur pool dihitung relatif terhadap SEKARANG, maka
+ * jendela WIB yang persis tetap disaring ulang di sini.
  *
  * Env vars (server-side saja, JANGAN pernah di-log nilainya):
  *   COINGECKO_API_KEY   — wajib, kecuali mode --fixture
@@ -35,13 +34,13 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const API_BASE = 'https://pro-api.coingecko.com/api/v3';
-const NEW_POOLS_PATH = '/onchain/networks/solana/new_pools';
-const DEFAULT_MAX_PAGES = 1500; // laju pool baru ~14/menit -> jendela 24 jam ≈ ~1000 halaman (verifikasi live 9 Des 2026)
-const PROGRESS_EVERY_PAGES = 50;
+const MEGAFILTER_PATH = '/onchain/pools/megafilter';
+const DEFAULT_MAX_PAGES = 25; // 20 pool per halaman; biasanya selesai dalam 1-3 halaman
 const MAX_TOKENS = 20;
 const MIN_LIQUIDITY_USD = 5000;
-const MAX_RETRIES = 2; // total percobaan = 1 + 2 retry
-const RETRY_DELAYS_MS = [1000, 3000]; // backoff retry ke-1, ke-2 (429/5xx)
+const RETRY_DELAYS_MS = [2000, 5000, 15000, 30000, 60000]; // backoff (408/429/5xx/timeout/jaringan)
+const MAX_RETRIES = RETRY_DELAYS_MS.length; // total percobaan = 1 + MAX_RETRIES
+const REQUEST_TIMEOUT_MS = 30_000;
 const WIB_OFFSET_MINUTES = 7 * 60; // WIB = UTC+7
 
 // ---------------------------------------------------------------------------
@@ -67,8 +66,8 @@ function parseArgs(argv) {
         '  --day       Hari challenge (default: hari ini WIB)\n' +
         '  --fixture   Jalankan dengan file fixture lokal (tanpa kunci API, satu halaman)\n' +
         '  --out       Path file JSON hasil (default: data/tokens-<day>.json)\n' +
-        `  --max-pages Batas halaman new_pools yang dipindai (default: ${DEFAULT_MAX_PAGES});\n` +
-        '              pemindaian berhenti lebih awal bila pool_created_at sudah lebih tua dari jendela'
+        `  --max-pages Batas halaman megafilter (default: ${DEFAULT_MAX_PAGES}); berhenti lebih awal\n` +
+        '              bila sudah dapat 20 token atau halaman kosong'
       );
       process.exit(0);
     } else {
@@ -112,20 +111,38 @@ async function sleep(ms) {
 }
 
 /**
- * GET satu halaman new_pools. Retry 2x dengan backoff (1 dtk, 3 dtk)
- * HANYA pada 429 / 5xx / galat jaringan. Error lain (mis. 401 kunci
- * salah, 4xx lain, respons tak berbentuk) langsung dilempar tanpa retry.
+ * URL megafilter untuk jendela challenge. pool_created_hour_* = umur pool
+ * dalam jam relatif terhadap sekarang (boleh desimal); diberi kelonggaran
+ * 0,1 jam karena jendela persis disaring lagi di filterPools().
+ */
+function megafilterUrl(window, page, nowMs = Date.now()) {
+  const hoursSince = (date) => (nowMs - date.getTime()) / 3_600_000;
+  const params = new URLSearchParams({
+    networks: 'solana',
+    reserve_in_usd_min: String(MIN_LIQUIDITY_USD),
+    pool_created_hour_min: Math.max(0, hoursSince(window.end) - 0.1).toFixed(2),
+    pool_created_hour_max: Math.max(0, hoursSince(window.start) + 0.1).toFixed(2),
+    sort: 'reserve_in_usd_desc',
+    page: String(page),
+  });
+  return `${API_BASE}${MEGAFILTER_PATH}?${params}`;
+}
+
+/**
+ * GET satu halaman megafilter. Retry dengan backoff (RETRY_DELAYS_MS)
+ * HANYA pada 408 / 429 / 5xx / timeout / galat jaringan. Error lain (mis.
+ * 401 kunci salah, respons tak berbentuk) langsung dilempar.
  * TIDAK PERNAH me-log nilai kunci API.
  */
-async function fetchNewPoolsPage(apiKey, page) {
-  const url = `${API_BASE}${NEW_POOLS_PATH}?page=${page}`;
-  let lastError = null;
-  for (let attempt = 1; attempt <= 1 + MAX_RETRIES; attempt++) {
+async function fetchPoolsPage(apiKey, window, page) {
+  const url = megafilterUrl(window, page);
+  for (let attempt = 1; ; attempt++) {
     try {
       const res = await fetch(url, {
         headers: { 'x-cg-pro-api-key': apiKey, accept: 'application/json' },
+        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
       });
-      if (res.status === 429 || res.status >= 500) {
+      if (res.status === 408 || res.status === 429 || res.status >= 500) {
         throw Object.assign(
           new Error(`CoinGecko HTTP ${res.status} ${res.statusText}`),
           { retryable: true }
@@ -140,77 +157,40 @@ async function fetchNewPoolsPage(apiKey, page) {
       }
       return json.data;
     } catch (err) {
-      lastError = err;
-      const retryable = err.retryable === true || err instanceof TypeError; // TypeError = galat jaringan fetch
-      if (retryable && attempt <= MAX_RETRIES) {
-        const delay = RETRY_DELAYS_MS[attempt - 1];
-        console.error(
-          `Percobaan ${attempt} halaman ${page} gagal (${err.message}); retry ${attempt}/${MAX_RETRIES} setelah ${delay} ms ...`
-        );
-        await sleep(delay);
-      } else {
-        throw err;
+      const retryable = err.retryable === true || err instanceof TypeError || err.name === 'TimeoutError';
+      if (!retryable || attempt > MAX_RETRIES) {
+        throw new Error(`${err.message} (halaman ${page}, percobaan ${attempt})`);
       }
+      const delay = RETRY_DELAYS_MS[attempt - 1];
+      console.error(
+        `Percobaan ${attempt} halaman ${page} gagal (${err.message}); retry ${attempt}/${MAX_RETRIES} setelah ${delay} ms ...`
+      );
+      await sleep(delay);
     }
   }
-  throw lastError;
 }
 
 /**
- * Pindai semua halaman new_pools sampai pool_created_at lebih tua dari
- * awal jendela ATAU batas --max-pages tercapai. Laju pool baru Solana
- * sangat tinggi (~14/menit, verifikasi live 9 Des 2026: halaman 1 =
- * 20 pool hanya mencakup 87 detik), jadi jendela 24 jam ≈ ~1000 halaman.
- * Log progres tiap 50 halaman. Kembalikan { pools, pagesScanned }.
+ * Ambil halaman megafilter (urut likuiditas menurun) sampai 20 token lolos
+ * filter C1, halaman kosong, atau --max-pages. Kembalikan { pools, pagesScanned }.
  */
 async function fetchAllPools(apiKey, window, maxPages) {
   const pools = [];
-  const seenAddresses = new Set();
-  let passedSoFar = 0;
-  let oldestSoFar = null;
   let pagesScanned = 0;
 
   for (let page = 1; page <= maxPages; page++) {
-    const pagePools = await fetchNewPoolsPage(apiKey, page);
+    const pagePools = await fetchPoolsPage(apiKey, window, page);
     pagesScanned = page;
     if (pagePools.length === 0) break;
-
-    for (const p of pagePools) {
-      const attrs = p.attributes || {};
-      const createdAt = new Date(attrs.pool_created_at);
-      if (Number.isFinite(createdAt.getTime())) {
-        if (!oldestSoFar || createdAt < oldestSoFar) oldestSoFar = createdAt;
-      }
-      // Hitung lolos filter sejauh ini (jendela + likuiditas + dedupe),
-      // sekadar untuk log progres — filter final tetap di filterPools().
-      const liq = Number(attrs.reserve_in_usd);
-      const addr = attrs.address || p.id;
-      if (
-        Number.isFinite(createdAt.getTime()) &&
-        createdAt >= window.start && createdAt < window.end &&
-        Number.isFinite(liq) && liq >= MIN_LIQUIDITY_USD &&
-        addr && !seenAddresses.has(addr)
-      ) {
-        seenAddresses.add(addr);
-        passedSoFar++;
-      }
-    }
     pools.push(...pagePools);
-
-    if (page % PROGRESS_EVERY_PAGES === 0) {
-      console.log(
-        `Progres: halaman ${page}, pool_created_at tertua sejauh ini ` +
-        `${oldestSoFar ? oldestSoFar.toISOString() : '(tidak diketahui)'}, ` +
-        `lolos filter sejauh ini ${passedSoFar}`
-      );
-    }
-
-    // new_pools terurut terbaru dulu: bila pool tertua halaman ini sudah
-    // lebih tua dari awal jendela, tidak ada lagi pool dalam jendela.
-    const oldestThisPage = pagePools
-      .map((p) => new Date(p.attributes?.pool_created_at).getTime())
-      .filter((t) => Number.isFinite(t));
-    if (oldestThisPage.length > 0 && Math.max(...oldestThisPage) < window.start.getTime()) break;
+    const passed = filterPools(pools, window).tokens.length;
+    console.log(`Halaman ${page}: ${pagePools.length} pool, lolos filter sejauh ini ${passed}`);
+    if (passed >= MAX_TOKENS) break;
+  }
+  // Solana selalu punya pool baru: 0 hasil mentah berarti query/API
+  // bermasalah, jangan diam-diam dianggap hari "skipped".
+  if (pools.length === 0) {
+    throw new Error('Megafilter mengembalikan 0 pool — periksa parameter/API');
   }
   return { pools, pagesScanned };
 }
@@ -225,9 +205,16 @@ async function fetchAllPools(apiKey, window, maxPages) {
 function filterPools(pools, window) {
   const tokens = [];
   const seenPoolAddress = new Set();
+  const seenMint = new Set();
   const discarded = { too_old: 0, too_new: 0, low_liquidity: 0, duplicate: 0, invalid: 0 };
 
-  for (const pool of pools) {
+  // Likuiditas tertinggi dulu, supaya pool yang dipertahankan saat dedupe
+  // token mint adalah yang paling likuid.
+  const sorted = [...pools].sort(
+    (a, b) => Number(b.attributes?.reserve_in_usd || 0) - Number(a.attributes?.reserve_in_usd || 0)
+  );
+
+  for (const pool of sorted) {
     const attrs = pool.attributes || {};
     const address = attrs.address || pool.id || null;
     const createdAt = new Date(attrs.pool_created_at);
@@ -241,11 +228,17 @@ function filterPools(pools, window) {
     if (createdAt >= window.end) { discarded.too_new++; continue; }
     if (liquidity < MIN_LIQUIDITY_USD) { discarded.low_liquidity++; continue; }
     if (seenPoolAddress.has(address)) { discarded.duplicate++; continue; }
-    seenPoolAddress.add(address);
 
     // token_mint: relationships.base_token.data.id = "solana_<mint>"
     const baseTokenId = pool.relationships?.base_token?.data?.id || '';
     const tokenMint = baseTokenId.replace(/^solana_/, '') || null;
+
+    // C1 §3: mint valid + data pool terbaca (harga dipakai evaluasi C4).
+    if (!tokenMint || !(Number(attrs.base_token_price_usd) > 0)) { discarded.invalid++; continue; }
+    // Kunci tabel tokens/predictions = (day, token_mint): satu token sekali.
+    if (seenMint.has(tokenMint)) { discarded.duplicate++; continue; }
+    seenPoolAddress.add(address);
+    seenMint.add(tokenMint);
 
     tokens.push({
       // day diisi pemanggil
@@ -262,15 +255,14 @@ function filterPools(pools, window) {
       price_usd_open: attrs.base_token_price_usd != null ? Number(attrs.base_token_price_usd) : null,
       fdv_usd_open: attrs.fdv_usd != null ? Number(attrs.fdv_usd) : null,
       volume_24h_open: attrs.volume_usd?.h24 != null ? Number(attrs.volume_usd.h24) : null,
-      // Tidak tersedia di new_pools — dicatat null, JANGAN diarang.
+      // Tidak tersedia di respons pool — dicatat null, JANGAN diarang.
       mint_authority: null,
       freeze_authority: null,
       gt_score: null,
     });
   }
 
-  // Urut likuiditas menurun, maks 20 (C1).
-  tokens.sort((a, b) => b.liquidity_usd_open - a.liquidity_usd_open);
+  // Sudah urut likuiditas menurun; maks 20 (C1).
   return { tokens: tokens.slice(0, MAX_TOKENS), discarded };
 }
 
@@ -336,7 +328,7 @@ async function main() {
       rawPools = scanned.pools;
       pagesScanned = scanned.pagesScanned;
     } catch (err) {
-      console.error(`Error: gagal mengambil data CoinGecko setelah ${1 + MAX_RETRIES} percobaan: ${err.message}`);
+      console.error(`Error: gagal mengambil data CoinGecko: ${err.message}`);
       process.exit(1);
     }
   }

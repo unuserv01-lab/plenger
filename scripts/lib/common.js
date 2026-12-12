@@ -36,6 +36,16 @@ function todayWib() {
 }
 
 /**
+ * Hari challenge terbaru yang sudah lewat T+24 (09:00 WIB hari D+1), untuk
+ * default evaluate/score. Tahan cron GitHub yang telat melewati tengah
+ * malam: run yang baru jalan 01:00 WIB tetap menilai hari yang benar.
+ */
+function latestEvaluableDay(nowMs = Date.now()) {
+  // 09:00 WIB = 02:00 UTC: geser 2 jam, lalu ambil tanggal "kemarin".
+  return new Date(nowMs - (2 + 24) * 3_600_000).toISOString().slice(0, 10);
+}
+
+/**
  * Jendela challenge C1 untuk hari D: [D-1 09:00 WIB, D 09:00 WIB).
  * 09:00 WIB = 02:00 UTC.
  */
@@ -136,6 +146,7 @@ function sleep(ms) {
 module.exports = {
   WIB_OFFSET_MINUTES,
   todayWib,
+  latestEvaluableDay,
   challengeWindow,
   nowWibIso,
   canonicalJson,

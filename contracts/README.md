@@ -33,3 +33,4 @@ ternyata salah, ajukan re-freeze dan naikkan versi.
 | Versi | Tanggal | Catatan |
 |-------|---------|---------|
 | v1.0.0 | 9 Des 2026 | Pembekuan awal Fase 0 |
+| v1.1.0 (C1 saja) | 12 Des 2026 | Daftar token pindah dari `new_pools` ke Megafilter setelah pemindaian gagal (HTTP 408); dedupe per token mint. C2–C5 tetap v1.0.0 |

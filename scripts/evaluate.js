@@ -21,7 +21,7 @@
  * tidak konsisten, jangan hukum model: unknown_pool_not_found.
  *
  * Retry: 3x (total 4 percobaan) jeda 5 menit (300.000 ms) untuk galat
- * retryable (429 / 5xx / galat jaringan / respons kosong) sebelum
+ * retryable (408 / 429 / 5xx / timeout / jaringan / respons kosong) sebelum
  * menyatakan unknown. Di mode fixture, jeda boleh dipersingkat via
  * env EVAL_RETRY_DELAY_MS (untuk testing saja).
  *
@@ -42,7 +42,7 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
-const { todayWib, nowWibIso, sleep } = require('./lib/common');
+const { latestEvaluableDay, nowWibIso, sleep } = require('./lib/common');
 
 const API_BASE = 'https://pro-api.coingecko.com/api/v3';
 const POOL_PATH = (poolAddress) =>
@@ -66,7 +66,7 @@ function parseArgs(argv) {
     else if (a === '--help' || a === '-h') {
       console.log(
         'Penggunaan: node scripts/evaluate.js [--day YYYY-MM-DD] [--fixture <path>] [--out <path>]\n' +
-        '  --day       Hari challenge yang DIEVALUASI (default: kemarin WIB)\n' +
+        '  --day       Hari challenge yang DIEVALUASI (default: hari terakhir yang sudah lewat T+24)\n' +
         '  --fixture   Jalankan dengan file fixture lokal (tanpa kunci API)\n' +
         '  --out       Path file JSON hasil (default: data/outcomes-<day>.json)'
       );
@@ -81,14 +81,6 @@ function parseArgs(argv) {
     process.exit(2);
   }
   return args;
-}
-
-/** Kemarin dalam WIB, format YYYY-MM-DD (evaluasi jalan D+1 09:00 WIB). */
-function yesterdayWib() {
-  const today = todayWib();
-  const d = new Date(`${today}T00:00:00Z`);
-  d.setUTCDate(d.getUTCDate() - 1);
-  return d.toISOString().slice(0, 10);
 }
 
 function retryDelayMs() {
@@ -155,12 +147,13 @@ async function fetchPoolLive(apiKey, poolAddress) {
     try {
       const res = await fetch(url, {
         headers: { 'x-cg-pro-api-key': apiKey, accept: 'application/json' },
+        signal: AbortSignal.timeout(30_000),
       });
       if (res.status === 401 || res.status === 403) {
         throw new Error(`CoinGecko HTTP ${res.status} ${res.statusText} (periksa kunci API)`);
       }
       if (res.status === 404) return { kind: 'not_found' };
-      if (res.status === 429 || res.status >= 500) {
+      if (res.status === 408 || res.status === 429 || res.status >= 500) {
         throw Object.assign(
           new Error(`CoinGecko HTTP ${res.status} ${res.statusText}`),
           { retryable: true }
@@ -185,7 +178,7 @@ async function fetchPoolLive(apiKey, poolAddress) {
       };
     } catch (err) {
       lastError = err;
-      const retryable = err.retryable === true || err instanceof TypeError;
+      const retryable = err.retryable === true || err instanceof TypeError || err.name === 'TimeoutError';
       if (retryable && attempt <= MAX_RETRIES) {
         const delay = retryDelayMs();
         console.error(
@@ -363,7 +356,7 @@ async function upsertToSupabase(outcomes) {
 // ---------------------------------------------------------------------------
 async function main() {
   const args = parseArgs(process.argv.slice(2));
-  const day = args.day || yesterdayWib();
+  const day = args.day || latestEvaluableDay();
   const outPath = args.out || path.join('data', `outcomes-${day}.json`);
   const evaluatedAt = nowWibIso();
 
@@ -389,7 +382,10 @@ async function main() {
       console.error('Error: COINGECKO_API_KEY tidak diset. Set env var tersebut atau jalankan dengan --fixture.');
       process.exit(1);
     }
-    tokens = (await loadTokensFromSupabase(day)) || loadTokensFromFile(day);
+    // Supabase kosong untuk hari itu (array []) -> jatuh ke file lokal; bila
+    // file juga tidak ada, gagal dengan jelas (jangan tulis evaluasi 0 token).
+    const rows = await loadTokensFromSupabase(day);
+    tokens = rows && rows.length > 0 ? rows : loadTokensFromFile(day);
     source = 'coingecko-live';
     console.log(`Mode live: ${tokens.length} token hari ${day} (CoinGecko Pro API)`);
     // Simpan apiKey untuk pemakaian di bawah tanpa pernah me-log nilainya.

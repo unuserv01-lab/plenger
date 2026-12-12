@@ -1,4 +1,4 @@
-# Plenger — ambil daftar token harian (kontrak C1 v1.0.0, BEKU)
+# Plenger — ambil daftar token harian (kontrak C1 v1.1.0, BEKU)
 #
 # Jadwal: 02:07 UTC = 09:07 WIB — challenge hari D dibuka, daftar token
 # diambil dari CoinGecko dan dibekukan (C1). Menit :07 (bukan :00) karena
@@ -18,6 +18,11 @@ on:
     # catatan jadwal di atas; jendela C1 tetap [D-1 09:00, D 09:00 WIB))
     - cron: '7 2 * * *'
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Uji saja: ambil dari CoinGecko, TANPA tulis Supabase dan TANPA commit'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -41,14 +46,14 @@ jobs:
       - name: Fetch tokens hari ini
         env:
           COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
-        run: node scripts/fetch-tokens.js
+          SUPABASE_URL: ${{ !inputs.dry_run && secrets.SUPABASE_URL || '' }}
+          SUPABASE_SERVICE_KEY: ${{ !inputs.dry_run && secrets.SUPABASE_SERVICE_KEY || '' }}
+        run: node scripts/fetch-tokens.js ${{ inputs.dry_run && '--out /tmp/tokens-dry-run.json' || '' }}
 
       # Data harian HARUS kembali ke repo: workflow evaluate besok membaca
       # file lokal data/*.json (build-web-data.js tidak punya mode Supabase).
       - name: Commit data kembali ke main
-        if: always()
+        if: ${{ always() && !inputs.dry_run }}
         run: |
           git config user.name "plenger-bot"
           git config user.email "plenger-bot@users.noreply.github.com"

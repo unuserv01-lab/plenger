@@ -1,14 +1,27 @@
-# C1 — Daftar Token Harian (Token List) v1.0.0
+# C1 — Daftar Token Harian (Token List) v1.1.0
 
-**Status: BEKU — 9 Des 2026.**
+**Status: BEKU — re-freeze v1.1.0, 12 Des 2026 (v1.0.0: 9 Des 2026).**
+
+## Perubahan v1.1.0 (dicatat terbuka)
+
+- **Endpoint daftar token:** `new_pools` diganti Megafilter.
+- **Alasan:** jendela 24 jam butuh ~1000 halaman `new_pools`; run
+  `fetch-tokens` 12 Des 2026 gagal (HTTP 408).
+- **Dedupe:** selain per pool address, juga per token mint (pool paling
+  likuid yang dipakai), karena tabel `tokens` berkunci `(day, token_mint)`.
+- **Token tanpa mint atau tanpa harga > 0 dibuang.**
+- **Tidak berubah:** jendela WIB, ambang $5.000, maks 20, urutan likuiditas.
+- **Siklus 10 Des** dibuat di bawah v1.0.0 (hanya halaman 1 `new_pools`,
+  3 token), bukan pemindaian jendela penuh.
 
 ## Sumber data
 
 - **CoinGecko Pro API (Analyst plan)**, base URL `https://pro-api.coingecko.com/api/v3`,
   header `x-cg-pro-api-key`. Kunci HANYA server-side (environment variable
   `COINGECKO_API_KEY`). Tidak pernah di repo/front-end/log/chat.
-- Endpoint utama: `GET /onchain/networks/solana/new_pools`
-  (pool baru di Solana, data GeckoTerminal via CoinGecko API).
+- Endpoint utama: `GET /onchain/pools/megafilter` dengan `networks=solana`,
+  `reserve_in_usd_min=5000`, `pool_created_hour_min/max` (mencakup jendela
+  WIB), `sort=reserve_in_usd_desc`. Jendela persis disaring ulang di runner.
 - Endpoint pendukung (enrichment + evaluasi): `GET /onchain/networks/solana/pools/{pool_address}`
   dan `GET /onchain/networks/solana/tokens/{token_address}`.
 - **Catatan verifikasi:** endpoint di atas adalah yang direncanakan dari dokumentasi

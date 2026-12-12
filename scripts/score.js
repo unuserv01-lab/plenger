@@ -54,7 +54,7 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
-const { todayWib, nowWibIso } = require('./lib/common');
+const { todayWib, latestEvaluableDay, nowWibIso } = require('./lib/common');
 
 // Roster Season 0 (docs/roster-season0.md, BEKU) — dipakai sebagai
 // model_display bila tabel `models` Supabase tidak tersedia.
@@ -82,7 +82,7 @@ function parseArgs(argv) {
     else if (a === '--help' || a === '-h') {
       console.log(
         'Penggunaan: node scripts/score.js [--day YYYY-MM-DD] [--fixture-dir <dir>] [--out <path>] [--data-dir <dir>] [--web-data-dir <dir>]\n' +
-        '  --day          Hari challenge yang dinilai (default: kemarin WIB)\n' +
+        '  --day          Hari challenge yang dinilai (default: hari terakhir yang sudah lewat T+24)\n' +
         '  --fixture-dir  Direktori berisi predictions-<day>.json + outcomes-<day>.json lokal\n' +
         '  --out          Path file skor harian (default: data/scores-<day>.json)\n' +
         '  --data-dir     Direktori data harian untuk leaderboard kumulatif (default: data)\n' +
@@ -99,14 +99,6 @@ function parseArgs(argv) {
     process.exit(2);
   }
   return args;
-}
-
-/** Kemarin dalam WIB, format YYYY-MM-DD (skor jalan D+1 09:00 WIB). */
-function yesterdayWib() {
-  const today = todayWib();
-  const d = new Date(`${today}T00:00:00Z`);
-  d.setUTCDate(d.getUTCDate() - 1);
-  return d.toISOString().slice(0, 10);
 }
 
 /** Bulatkan ke 6 desimal (deterministik untuk perbandingan uji). */
@@ -366,7 +358,7 @@ async function upsertScoresToSupabase(sb, day, models) {
 // ---------------------------------------------------------------------------
 async function main() {
   const args = parseArgs(process.argv.slice(2));
-  const day = args.day || yesterdayWib();
+  const day = args.day || latestEvaluableDay();
   const outPath = args.out || path.join(args.dataDir, `scores-${day}.json`);
   const computedAt = nowWibIso();
   const sb = supabaseEnv();

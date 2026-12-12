@@ -1,4 +1,10 @@
-# fetch-tokens.js — Catatan (Plenger Hari 1, kontrak C1 v1.0.0)
+# fetch-tokens.js — Catatan (Plenger Hari 1, kontrak C1 v1.1.0)
+
+> **12 Des 2026 — v1.1.0:** sumber daftar token sekarang
+> `GET /onchain/pools/megafilter` (lihat `contracts/C1-tokens.md`). Retry
+> mencakup 408 dan timeout 30 dtk, `--max-pages` default 25. Catatan
+> `new_pools` di bawah adalah riwayat v1.0.0. Megafilter **belum** diuji
+> live saat ditulis. Uji lewat workflow `fetch-tokens` dengan `dry_run`.
 
 Script: `scripts/fetch-tokens.js` — Node.js ≥ 20, plain JavaScript,
 hanya `fetch` bawaan Node (tanpa dependensi tambahan).
