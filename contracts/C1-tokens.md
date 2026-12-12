@@ -1,6 +1,15 @@
-# C1 — Daftar Token Harian (Token List) v1.1.0
+# C1 — Daftar Token Harian (Token List) v1.2.0
 
-**Status: BEKU — re-freeze v1.1.0, 12 Des 2026 (v1.0.0: 9 Des 2026).**
+**Status: BEKU — re-freeze v1.2.0, 12 Des 2026 (v1.0.0: 9 Des 2026).**
+
+## Perubahan v1.2.0 (dicatat terbuka)
+
+- **Token harus baru, bukan hanya pool-nya:** token ditolak bila salah satu
+  dari 20 pool teratasnya dibuat sebelum awal jendela, atau bila data
+  pool-nya tidak tersedia. Cek:
+  `GET /onchain/networks/solana/tokens/{mint}/pools`.
+- **Alasan:** dry run v1.1.0 menghasilkan pool baru milik koin besar.
+- Batasan: hanya pool yang dikembalikan halaman pertama yang diperiksa.
 
 ## Perubahan v1.1.0 (dicatat terbuka)
 

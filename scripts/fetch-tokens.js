@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * fetch-tokens.js — Plenger Hari 1 (kontrak C1 v1.1.0, BEKU)
+ * fetch-tokens.js — Plenger Hari 1 (kontrak C1 v1.2.0, BEKU)
  *
  * Mengambil pool baru Solana dari CoinGecko Pro API (endpoint Megafilter,
  * GET /onchain/pools/megafilter), menyaringnya sesuai C1, dan menyimpan
@@ -8,7 +8,9 @@
  *
  * Jendela challenge: [D-1 09:00 WIB, D 09:00 WIB) berdasarkan
  * pool_created_at. Filter: reserve_in_usd >= $5.000. Dedupe per pool
- * address dan per token mint. Urut likuiditas menurun, maks 20 token.
+ * address dan per token mint. Token harus BARU: tidak boleh punya pool
+ * yang dibuat sebelum awal jendela (kalau tidak, pool baru milik koin
+ * besar seperti SOL/USDC ikut lolos). Urut likuiditas menurun, maks 20.
  * 0 token lolos = hari "skipped", BUKAN error (exit 0).
  *
  * Megafilter menyaring likuiditas + umur pool dan mengurutkan di sisi
@@ -35,7 +37,7 @@ const path = require('node:path');
 
 const API_BASE = 'https://pro-api.coingecko.com/api/v3';
 const MEGAFILTER_PATH = '/onchain/pools/megafilter';
-const DEFAULT_MAX_PAGES = 25; // 20 pool per halaman; biasanya selesai dalam 1-3 halaman
+const DEFAULT_MAX_PAGES = 50; // 20 pool per halaman; token lama ikut terbuang, jadi perlu ruang
 const MAX_TOKENS = 20;
 const MIN_LIQUIDITY_USD = 5000;
 const RETRY_DELAYS_MS = [2000, 5000, 15000, 30000, 60000]; // backoff (408/429/5xx/timeout/jaringan)
@@ -129,19 +131,19 @@ function megafilterUrl(window, page, nowMs = Date.now()) {
 }
 
 /**
- * GET satu halaman megafilter. Retry dengan backoff (RETRY_DELAYS_MS)
- * HANYA pada 408 / 429 / 5xx / timeout / galat jaringan. Error lain (mis.
- * 401 kunci salah, respons tak berbentuk) langsung dilempar.
+ * GET CoinGecko. Retry dengan backoff (RETRY_DELAYS_MS) HANYA pada 408 /
+ * 429 / 5xx / timeout / galat jaringan. 404 -> null. Error lain (mis. 401
+ * kunci salah, respons tak berbentuk) langsung dilempar.
  * TIDAK PERNAH me-log nilai kunci API.
  */
-async function fetchPoolsPage(apiKey, window, page) {
-  const url = megafilterUrl(window, page);
+async function getData(apiKey, url, label) {
   for (let attempt = 1; ; attempt++) {
     try {
       const res = await fetch(url, {
         headers: { 'x-cg-pro-api-key': apiKey, accept: 'application/json' },
         signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
       });
+      if (res.status === 404) return null;
       if (res.status === 408 || res.status === 429 || res.status >= 500) {
         throw Object.assign(
           new Error(`CoinGecko HTTP ${res.status} ${res.statusText}`),
@@ -159,11 +161,11 @@ async function fetchPoolsPage(apiKey, window, page) {
     } catch (err) {
       const retryable = err.retryable === true || err instanceof TypeError || err.name === 'TimeoutError';
       if (!retryable || attempt > MAX_RETRIES) {
-        throw new Error(`${err.message} (halaman ${page}, percobaan ${attempt})`);
+        throw new Error(`${err.message} (${label}, percobaan ${attempt})`);
       }
       const delay = RETRY_DELAYS_MS[attempt - 1];
       console.error(
-        `Percobaan ${attempt} halaman ${page} gagal (${err.message}); retry ${attempt}/${MAX_RETRIES} setelah ${delay} ms ...`
+        `Percobaan ${attempt} ${label} gagal (${err.message}); retry ${attempt}/${MAX_RETRIES} setelah ${delay} ms ...`
       );
       await sleep(delay);
     }
@@ -171,28 +173,50 @@ async function fetchPoolsPage(apiKey, window, page) {
 }
 
 /**
- * Ambil halaman megafilter (urut likuiditas menurun) sampai 20 token lolos
- * filter C1, halaman kosong, atau --max-pages. Kembalikan { pools, pagesScanned }.
+ * C1 v1.2.0: token baru = tidak ada pool-nya yang dibuat sebelum awal
+ * jendela. Yang dicek 20 pool teratas token tsb. Tanpa data pool = tidak
+ * bisa diverifikasi = ditolak.
+ */
+async function isNewToken(apiKey, tokenMint, window) {
+  const url = `${API_BASE}/onchain/networks/solana/tokens/${encodeURIComponent(tokenMint)}/pools?page=1`;
+  const pools = await getData(apiKey, url, `token ${tokenMint.slice(0, 8)}`);
+  if (!pools || pools.length === 0) return false;
+  return !pools.some(
+    (p) => new Date(p.attributes?.pool_created_at).getTime() < window.start.getTime()
+  );
+}
+
+/**
+ * Ambil halaman megafilter (urut likuiditas menurun) dan cek umur token
+ * tiap kandidat, sampai 20 token baru, halaman kosong, atau --max-pages.
+ * Kembalikan { pools, pagesScanned, isNew: Map<mint, boolean> }.
  */
 async function fetchAllPools(apiKey, window, maxPages) {
   const pools = [];
+  const isNew = new Map();
   let pagesScanned = 0;
+  let newCount = 0;
 
-  for (let page = 1; page <= maxPages; page++) {
-    const pagePools = await fetchPoolsPage(apiKey, window, page);
+  for (let page = 1; page <= maxPages && newCount < MAX_TOKENS; page++) {
+    const pagePools = await getData(apiKey, megafilterUrl(window, page), `halaman ${page}`);
     pagesScanned = page;
-    if (pagePools.length === 0) break;
+    if (!pagePools || pagePools.length === 0) break;
     pools.push(...pagePools);
-    const passed = filterPools(pools, window).tokens.length;
-    console.log(`Halaman ${page}: ${pagePools.length} pool, lolos filter sejauh ini ${passed}`);
-    if (passed >= MAX_TOKENS) break;
+    for (const t of filterPools(pools, window).tokens) {
+      if (newCount >= MAX_TOKENS) break;
+      if (isNew.has(t.token_mint)) continue;
+      const fresh = await isNewToken(apiKey, t.token_mint, window);
+      isNew.set(t.token_mint, fresh);
+      if (fresh) newCount++;
+    }
+    console.log(`Halaman ${page}: ${pagePools.length} pool, token baru sejauh ini ${newCount}`);
   }
   // Solana selalu punya pool baru: 0 hasil mentah berarti query/API
   // bermasalah, jangan diam-diam dianggap hari "skipped".
   if (pools.length === 0) {
     throw new Error('Megafilter mengembalikan 0 pool — periksa parameter/API');
   }
-  return { pools, pagesScanned };
+  return { pools, pagesScanned, isNew };
 }
 
 // ---------------------------------------------------------------------------
@@ -262,8 +286,8 @@ function filterPools(pools, window) {
     });
   }
 
-  // Sudah urut likuiditas menurun; maks 20 (C1).
-  return { tokens: tokens.slice(0, MAX_TOKENS), discarded };
+  // Sudah urut likuiditas menurun; batas 20 diterapkan pemanggil.
+  return { tokens, discarded };
 }
 
 // ---------------------------------------------------------------------------
@@ -313,6 +337,7 @@ async function main() {
   }
 
   let rawPools;
+  let isNew = null; // null = mode fixture (tanpa cek umur token)
   let pagesScanned = 0;
   const scanStartMs = Date.now();
   if (args.fixture) {
@@ -334,6 +359,7 @@ async function main() {
       const scanned = await fetchAllPools(apiKey, window, args.maxPages);
       rawPools = scanned.pools;
       pagesScanned = scanned.pagesScanned;
+      isNew = scanned.isNew;
     } catch (err) {
       console.error(`Error: gagal mengambil data CoinGecko: ${err.message}`);
       process.exit(1);
@@ -342,7 +368,15 @@ async function main() {
   const scanSeconds = Number(((Date.now() - scanStartMs) / 1000).toFixed(1));
 
   const fetchedCount = rawPools.length;
-  const { tokens, discarded } = filterPools(rawPools, window);
+  const { tokens: candidates, discarded } = filterPools(rawPools, window);
+  const oldTokens = isNew ? candidates.filter((t) => isNew.get(t.token_mint) === false) : [];
+  discarded.old_token = oldTokens.length;
+  const tokens = candidates
+    .filter((t) => !isNew || isNew.get(t.token_mint) === true)
+    .slice(0, MAX_TOKENS);
+  if (oldTokens.length > 0) {
+    console.log(`Ditolak karena token lama: ${oldTokens.slice(0, 15).map((t) => t.symbol || t.token_mint.slice(0, 8)).join(', ')}`);
+  }
   const finalTokens = tokens.map((t) => ({ day, ...t }));
   const status = finalTokens.length === 0 ? 'skipped' : 'open';
 
@@ -380,7 +414,7 @@ async function main() {
   console.log(
     `Terbuang: terlalu tua ${discarded.too_old}, terlalu baru ${discarded.too_new}, ` +
     `likuiditas < $${MIN_LIQUIDITY_USD} ada ${discarded.low_liquidity}, ` +
-    `duplikat ${discarded.duplicate}, tidak valid ${discarded.invalid}`
+    `duplikat ${discarded.duplicate}, tidak valid ${discarded.invalid}, token lama ${discarded.old_token}`
   );
   if (finalTokens.length === 0) {
     console.log('Tidak ada token lolos — hari dilewati (skipped), bukan error.');
