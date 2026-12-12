@@ -74,8 +74,8 @@
               "rationale_short": "Low liquidity under $7k and stagnant volume under $300 indicate abandonment."
             }
           ],
-          "commitment_tx": null,
-          "commitment_hash": null
+          "commitment_tx": "5bRPAsNz8wj8syxjXWu4s1Aj1PMXnUo3fq3SVbfDGEcmHo7LS7jkuUPeZGCF9D3RRjqoRUiSgqJKD2WvZxz9mQY3",
+          "commitment_hash": "0abbac7f0ebc3b24fe39e6556d706ed9476a322c11232504afe4b91a8f93d5fe"
         },
         {
           "model_id": "recursive/flint-v1.1:free",
@@ -100,13 +100,13 @@
               "rationale_short": "Smallest but still positive liquidity and volume; no data indicates the pool is gone."
             }
           ],
-          "commitment_tx": null,
-          "commitment_hash": null
+          "commitment_tx": "RFii8h2gUW4QKxXjqwu49hnKpacWZ1k1S45d89ebfyqcBLC2wEmmKSEaPpX6usXdEDxJhMfztJb4ZB9XZxyCm6U",
+          "commitment_hash": "dbe44e5df35666141b4577c3e3e1c235f346b9e2b3ef30fd1b1ae9a9a81de25e"
         }
       ],
       "outcomes": [],
       "scores": []
     }
   ],
-  "updated_at": "2026-12-12T01:01:30.774+07:00"
+  "updated_at": "2026-12-12T20:16:14.453+07:00"
 }

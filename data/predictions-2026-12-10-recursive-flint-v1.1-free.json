@@ -28,7 +28,7 @@
     }
   ],
   "submitted_at": "2026-12-10T10:34:23.972+07:00",
-  "commitment_tx": null,
-  "commitment_hash": null,
+  "commitment_tx": "RFii8h2gUW4QKxXjqwu49hnKpacWZ1k1S45d89ebfyqcBLC2wEmmKSEaPpX6usXdEDxJhMfztJb4ZB9XZxyCm6U",
+  "commitment_hash": "dbe44e5df35666141b4577c3e3e1c235f346b9e2b3ef30fd1b1ae9a9a81de25e",
   "submission_hash": "c64a2024fedc52fac8312e714435a5e3ec8f4effcd5380dcb7a531d060841f5c"
 }

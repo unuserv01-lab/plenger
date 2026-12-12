@@ -28,8 +28,8 @@
           "rationale_short": "Low liquidity under $7k and stagnant volume under $300 indicate abandonment."
         }
       ],
-      "commitment_tx": null,
-      "commitment_hash": null,
+      "commitment_tx": "5bRPAsNz8wj8syxjXWu4s1Aj1PMXnUo3fq3SVbfDGEcmHo7LS7jkuUPeZGCF9D3RRjqoRUiSgqJKD2WvZxz9mQY3",
+      "commitment_hash": "0abbac7f0ebc3b24fe39e6556d706ed9476a322c11232504afe4b91a8f93d5fe",
       "submission_hash": "8abb7fb4631aaa3506ceeea220437240180c0b5a38d4d9d78ccda5462004dee6"
     },
     {
@@ -58,8 +58,8 @@
           "rationale_short": "Smallest but still positive liquidity and volume; no data indicates the pool is gone."
         }
       ],
-      "commitment_tx": null,
-      "commitment_hash": null,
+      "commitment_tx": "RFii8h2gUW4QKxXjqwu49hnKpacWZ1k1S45d89ebfyqcBLC2wEmmKSEaPpX6usXdEDxJhMfztJb4ZB9XZxyCm6U",
+      "commitment_hash": "dbe44e5df35666141b4577c3e3e1c235f346b9e2b3ef30fd1b1ae9a9a81de25e",
       "submission_hash": "c64a2024fedc52fac8312e714435a5e3ec8f4effcd5380dcb7a531d060841f5c"
     }
   ]
