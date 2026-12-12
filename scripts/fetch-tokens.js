@@ -1,16 +1,18 @@
 #!/usr/bin/env node
 /**
- * fetch-tokens.js — Plenger Hari 1 (kontrak C1 v1.2.0, BEKU)
+ * fetch-tokens.js — Plenger Hari 1 (kontrak C1 v1.3.0, BEKU)
  *
  * Mengambil pool baru Solana dari CoinGecko Pro API (endpoint Megafilter,
  * GET /onchain/pools/megafilter), menyaringnya sesuai C1, dan menyimpan
  * daftar token challenge hari D.
  *
  * Jendela challenge: [D-1 09:00 WIB, D 09:00 WIB) berdasarkan
- * pool_created_at. Filter: reserve_in_usd >= $5.000. Dedupe per pool
+ * pool_created_at. Filter: reserve_in_usd $5.000 - $5.000.000, volume 24 jam
+ * >= $10.000, transaksi 24 jam >= 100. Dedupe per pool
  * address dan per token mint. Token harus BARU: tidak boleh punya pool
  * yang dibuat sebelum awal jendela (kalau tidak, pool baru milik koin
- * besar seperti SOL/USDC ikut lolos). Urut likuiditas menurun, maks 20.
+ * besar seperti SOL/USDC ikut lolos). Urut volume 24 jam menurun, maks 20.
+ * (Urut likuiditas membuat daftar dikuasai token tiruan berlikuiditas palsu.)
  * 0 token lolos = hari "skipped", BUKAN error (exit 0).
  *
  * Megafilter menyaring likuiditas + umur pool dan mengurutkan di sisi
@@ -40,6 +42,10 @@ const MEGAFILTER_PATH = '/onchain/pools/megafilter';
 const DEFAULT_MAX_PAGES = 50; // 20 pool per halaman; token lama ikut terbuang, jadi perlu ruang
 const MAX_TOKENS = 20;
 const MIN_LIQUIDITY_USD = 5000;
+// Token berumur < 24 jam dengan likuiditas di atas ini praktis pasti palsu.
+const MAX_LIQUIDITY_USD = 5_000_000;
+const MIN_VOLUME_24H_USD = 10_000;
+const MIN_TX_24H = 100;
 const RETRY_DELAYS_MS = [2000, 5000, 15000, 30000, 60000]; // backoff (408/429/5xx/timeout/jaringan)
 const MAX_RETRIES = RETRY_DELAYS_MS.length; // total percobaan = 1 + MAX_RETRIES
 const REQUEST_TIMEOUT_MS = 30_000;
@@ -122,9 +128,13 @@ function megafilterUrl(window, page, nowMs = Date.now()) {
   const params = new URLSearchParams({
     networks: 'solana',
     reserve_in_usd_min: String(MIN_LIQUIDITY_USD),
+    reserve_in_usd_max: String(MAX_LIQUIDITY_USD),
+    h24_volume_usd_min: String(MIN_VOLUME_24H_USD),
+    tx_count_min: String(MIN_TX_24H),
+    tx_count_duration: '24h',
     pool_created_hour_min: Math.max(0, hoursSince(window.end) - 0.1).toFixed(2),
     pool_created_hour_max: Math.max(0, hoursSince(window.start) + 0.1).toFixed(2),
-    sort: 'reserve_in_usd_desc',
+    sort: 'h24_volume_usd_desc',
     page: String(page),
   });
   return `${API_BASE}${MEGAFILTER_PATH}?${params}`;
@@ -187,7 +197,7 @@ async function isNewToken(apiKey, tokenMint, window) {
 }
 
 /**
- * Ambil halaman megafilter (urut likuiditas menurun) dan cek umur token
+ * Ambil halaman megafilter (urut volume 24 jam menurun) dan cek umur token
  * tiap kandidat, sampai 20 token baru, halaman kosong, atau --max-pages.
  * Kembalikan { pools, pagesScanned, isNew: Map<mint, boolean> }.
  */
@@ -230,13 +240,13 @@ function filterPools(pools, window) {
   const tokens = [];
   const seenPoolAddress = new Set();
   const seenMint = new Set();
-  const discarded = { too_old: 0, too_new: 0, low_liquidity: 0, duplicate: 0, invalid: 0 };
+  const discarded = { too_old: 0, too_new: 0, low_liquidity: 0, fake_liquidity: 0, duplicate: 0, invalid: 0 };
 
-  // Likuiditas tertinggi dulu, supaya pool yang dipertahankan saat dedupe
-  // token mint adalah yang paling likuid.
-  const sorted = [...pools].sort(
-    (a, b) => Number(b.attributes?.reserve_in_usd || 0) - Number(a.attributes?.reserve_in_usd || 0)
-  );
+  // Volume 24 jam tertinggi dulu (likuiditas sebagai penentu seri), supaya
+  // pool yang dipertahankan saat dedupe token mint adalah yang paling aktif.
+  const vol = (p) => Number(p.attributes?.volume_usd?.h24 || 0);
+  const liq = (p) => Number(p.attributes?.reserve_in_usd || 0);
+  const sorted = [...pools].sort((a, b) => vol(b) - vol(a) || liq(b) - liq(a));
 
   for (const pool of sorted) {
     const attrs = pool.attributes || {};
@@ -251,6 +261,7 @@ function filterPools(pools, window) {
     if (createdAt < window.start) { discarded.too_old++; continue; }
     if (createdAt >= window.end) { discarded.too_new++; continue; }
     if (liquidity < MIN_LIQUIDITY_USD) { discarded.low_liquidity++; continue; }
+    if (liquidity > MAX_LIQUIDITY_USD) { discarded.fake_liquidity++; continue; }
     if (seenPoolAddress.has(address)) { discarded.duplicate++; continue; }
 
     // token_mint: relationships.base_token.data.id = "solana_<mint>"
@@ -286,7 +297,7 @@ function filterPools(pools, window) {
     });
   }
 
-  // Sudah urut likuiditas menurun; batas 20 diterapkan pemanggil.
+  // Sudah urut volume menurun; batas 20 diterapkan pemanggil.
   return { tokens, discarded };
 }
 
@@ -414,6 +425,7 @@ async function main() {
   console.log(
     `Terbuang: terlalu tua ${discarded.too_old}, terlalu baru ${discarded.too_new}, ` +
     `likuiditas < $${MIN_LIQUIDITY_USD} ada ${discarded.low_liquidity}, ` +
+    `likuiditas > $${MAX_LIQUIDITY_USD} ada ${discarded.fake_liquidity}, ` +
     `duplikat ${discarded.duplicate}, tidak valid ${discarded.invalid}, token lama ${discarded.old_token}`
   );
   if (finalTokens.length === 0) {
@@ -423,7 +435,7 @@ async function main() {
     for (const t of finalTokens) {
       const mintShort = t.token_mint ? t.token_mint.slice(0, 8) : '(tanpa mint)';
       const label = t.symbol || t.name || '(tanpa nama)';
-      console.log(`  - ${label} | mint ${mintShort} | likuiditas $${t.liquidity_usd_open.toLocaleString('en-US')}`);
+      console.log(`  - ${label} | mint ${mintShort} | likuiditas $${t.liquidity_usd_open.toLocaleString('en-US')} | volume 24j $${Number(t.volume_24h_open || 0).toLocaleString('en-US')}`);
     }
   }
   console.log(`Hasil ditulis ke: ${outPath}`);

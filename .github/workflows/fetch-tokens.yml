@@ -1,4 +1,4 @@
-# Plenger — ambil daftar token harian (kontrak C1 v1.2.0, BEKU)
+# Plenger — ambil daftar token harian (kontrak C1 v1.3.0, BEKU)
 #
 # Jadwal: 02:07 UTC = 09:07 WIB — challenge hari D dibuka, daftar token
 # diambil dari CoinGecko dan dibekukan (C1). Menit :07 (bukan :00) karena

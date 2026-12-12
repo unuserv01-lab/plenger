@@ -42,12 +42,12 @@ All calls are server-side, using an Analyst-plan key.
 
 | Step | Endpoint | Used for |
 |------|----------|----------|
-| Daily token list (C1) | `GET /onchain/pools/megafilter` | New Solana pools in the challenge window with at least $5,000 liquidity, sorted by liquidity, top 20 |
+| Daily token list (C1) | `GET /onchain/pools/megafilter` | New Solana pools in the challenge window with $5,000 to $5M liquidity, at least $10,000 volume and 100 trades in 24h, sorted by volume, top 20 |
 | New-token check (C1) | `GET /onchain/networks/solana/tokens/{mint}/pools` | Rejects tokens that already had a pool before the window, so new pools of established coins do not count |
 | T+24 evaluation (C4) | `GET /onchain/networks/solana/pools/{pool}` | Liquidity and price that decide alive or dead |
 | Missing-pool check (C4) | `GET /onchain/networks/solana/tokens/{mint}` | Tells a vanished token apart from missing data |
 
-C1 was re-frozen on 12 Dec 2026 (now v1.2.0): the earlier `new_pools` scan
+C1 was re-frozen on 12 Dec 2026 (now v1.3.0): the earlier `new_pools` scan
 needed about 1,000 requests a day and failed with HTTP 408. The 10 Dec
 cycle was built under v1.0.0 from the first `new_pools` page only.
 

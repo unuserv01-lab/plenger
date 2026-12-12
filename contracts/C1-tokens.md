@@ -1,6 +1,20 @@
-# C1 — Daftar Token Harian (Token List) v1.2.0
+# C1 — Daftar Token Harian (Token List) v1.3.0
 
-**Status: BEKU — re-freeze v1.2.0, 12 Des 2026 (v1.0.0: 9 Des 2026).**
+**Status: BEKU — re-freeze v1.3.0, 12 Des 2026 (v1.0.0: 9 Des 2026).**
+
+## Perubahan v1.3.0 (menggantikan aturan urutan dan filter di bawah)
+
+| Aturan | Nilai beku |
+|--------|-----------|
+| Likuiditas pool | $5.000 sampai $5.000.000 |
+| Volume 24 jam | ≥ $10.000 |
+| Transaksi 24 jam | ≥ 100 |
+| Urutan, maks 20 | volume 24 jam, tertinggi dulu |
+
+- **Alasan:** dry run v1.2.0 didominasi token baru yang meniru nama koin
+  besar dengan likuiditas ratusan juta sampai miliaran dolar.
+- Batasan: volume bisa dimanipulasi (wash trading); filter ini tidak
+  menjamin semua token tiruan terbuang.
 
 ## Perubahan v1.2.0 (dicatat terbuka)
 
@@ -57,13 +71,13 @@ Harga token ilikuid gampang dimanipulasi, jadi filter ini WAJIB:
 | Filter | Nilai beku | Alasan |
 |--------|-----------|--------|
 | Likuiditas pool saat buka (reserve USD) | **≥ $5.000** | Di bawah ini harga terlalu gampang digerakkan satu transaksi |
-| Likuiditas pool saat buka (reserve USD) | **tidak ada batas atas** | Token besar tetap boleh ikut |
+| Likuiditas pool saat buka (reserve USD) | **≤ $5.000.000** (v1.3.0) | Di atas ini, untuk token < 24 jam, praktis pasti palsu |
 | Mint authority / freeze authority | **dicatat, tidak digugurkan** | Transparansi saja; pencabutan authority bukan syarat Season 0 (terlalu ketat untuk long tail) |
 | GT Score / `good_gt_score` | **dicatat bila tersedia** | Bukan filter Season 0 |
 
 ## Ukuran daftar harian
 
-- **Maksimal 20 token per hari**, diurutkan dari likuiditas tertinggi.
+- **Maksimal 20 token per hari**, diurutkan dari volume 24 jam tertinggi (v1.3.0).
   Batas ini supaya tugas tiap model tetap terbatas dan biaya API kecil.
 - **Minimal 3 token** untuk membuka challenge hari itu.
   - Bila token lolos filter hanya 1–2, challenge tetap jalan dengan yang ada
