@@ -514,6 +514,13 @@ async function main() {
   }
   if (args.allowLate) console.log('PERINGATAN: --allow-late aktif (hanya untuk testing) — deadline C2 dilewati.');
 
+  // Prediksi yang sudah tersimpan tidak boleh ditimpa oleh run kedua.
+  const existing = path.join(DATA_DIR, `predictions-${day}.json`);
+  if (!args.out && !args.responsesDir && !args.fixtureTokens && fs.existsSync(existing)) {
+    console.log(`${existing} sudah ada — prediksi hari ${day} tidak dijalankan ulang.`);
+    return;
+  }
+
   const tokens = await loadTokens(args, day);
   const template = fs.readFileSync(PROMPT_PATH, 'utf8');
   const prompt = buildPrompt(template, day, tokens);

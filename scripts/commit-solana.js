@@ -419,6 +419,17 @@ async function main() {
     return;
   }
 
+  // Commit yang sudah terkonfirmasi tidak dikirim ulang: memo pertama adalah
+  // bukti waktunya, run kedua akan menimpanya dengan cap waktu lebih baru.
+  const done = path.join(DATA_DIR, `commitments-${day}.json`);
+  if (!args.out && !args.model && !args.fixturePredictions && fs.existsSync(done)) {
+    const list = JSON.parse(fs.readFileSync(done, 'utf8')).commitments || [];
+    if (list.length > 0 && list.every((r) => r.status === 'confirmed')) {
+      console.log(`${done} sudah terkonfirmasi semua — tidak di-commit ulang.`);
+      return;
+    }
+  }
+
   const submissions = await loadPredictions(args, day);
   const records = [];
   for (const sub of submissions) {

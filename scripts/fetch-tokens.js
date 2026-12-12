@@ -305,6 +305,13 @@ async function main() {
   const window = challengeWindow(day);
   const outPath = args.out || path.join('data', `tokens-${day}.json`);
 
+  // C1: daftar hari D dibekukan sekali. Run kedua (mis. cron telat setelah
+  // dipicu manual) tidak boleh menimpanya.
+  if (!args.fixture && !args.out && fs.existsSync(outPath)) {
+    console.log(`${outPath} sudah ada — daftar hari ${day} sudah beku, tidak diambil ulang.`);
+    return;
+  }
+
   let rawPools;
   let pagesScanned = 0;
   const scanStartMs = Date.now();
