@@ -136,10 +136,11 @@ CREATE POLICY "public_read" ON public.outcomes    FOR SELECT USING (true);
 CREATE POLICY "public_read" ON public.scores      FOR SELECT USING (true);
 
 -- ---------------------------------------------------------------------------
--- Seed: roster Season 0 (3 model, terverifikasi Fase 0 — docs/roster-season0.md)
+-- Seed: roster Season 0 (3 LLM + 1 model kontrol aturan sejak 13 Des 2026 — docs/roster-season0.md)
 -- ---------------------------------------------------------------------------
 INSERT INTO public.models (model_id, model_display, model_kind, provider, active) VALUES
   ('gemini-3.8-flash',           'Gemini 3.8 Flash', 'llm', 'gemini',    true),
-  ('google/gemma-4-31b-it:free', 'Gemma 4 31B',      'llm', 'openrouter', true),
-  ('recursive/flint-v1.1:free',  'Flint v1.1',       'llm', 'openrouter', true)
+  ('google/gemma-4-31b-it:free', 'Gemma 4 31B',      'llm',  'gemini',     true),
+  ('recursive/flint-v1.1:free',  'Flint v1.1',       'llm',  'openrouter', true),
+  ('liquidity-rule-v1',          'Liquidity Rule (control)', 'rule', 'rule', true)
 ON CONFLICT (model_id) DO NOTHING;
