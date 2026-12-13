@@ -1,0 +1,153 @@
+{
+  "season": 0,
+  "day": "2026-12-13",
+  "model_id": "gemini-3.8-flash",
+  "model_display": "Gemini 3.8 Flash",
+  "model_kind": "llm",
+  "predictions": [
+    {
+      "token_mint": "DvrgSSu3GgyaVUDwbCMpZX7ftR9fS1MiEwM6mncpump",
+      "pool_address": "ExCcncVzKwvpa8V76YJXUCCAMqTShdEA2Xpir9DxUx8J",
+      "alive": true,
+      "confidence": 0.95,
+      "rationale_short": "Extremely high liquidity exceeding $3M with steady volume and 18h age indicates strong pool sustainability."
+    },
+    {
+      "token_mint": "we7rx3m7DAwF9sZ685h2dXzd81H72Jnjkeiuh6Xpump",
+      "pool_address": "FQNzsixy5G6hdEZiG4fVrG8MzgcwuaF12pDEwHYCoKu5",
+      "alive": true,
+      "confidence": 0.92,
+      "rationale_short": "Deep liquidity above $1.8M and robust trading activity support pool survival over the next 24 hours."
+    },
+    {
+      "token_mint": "AsaHiHGqJPhkDYvNuAS9qeiV2RjL5DPsajKB5hKBYqm",
+      "pool_address": "Cu4mXnmmjRpiGkCxzzdtMxvtxmW5YxHJwZBbPVqB7JU3",
+      "alive": true,
+      "confidence": 0.88,
+      "rationale_short": "Near $1M in liquidity and massive volume of $4.7M across 12 hours show strong market depth."
+    },
+    {
+      "token_mint": "9h3RGJuV4reMdpWmohhR3A2voNhCJjcQc6Qi9sTUpump",
+      "pool_address": "26WeTC3TRPT86PQVge6A1yTRQvmxDnhfQ7T2HV7Qf5HP",
+      "alive": true,
+      "confidence": 0.75,
+      "rationale_short": "Healthy $190k liquidity and $2.3M volume over 12.9 hours provide a solid buffer against sudden pool drainage."
+    },
+    {
+      "token_mint": "Hrk7z2xTbgqRbacP127d3qRNz4ehFjNinoaNJaGvZjEQ",
+      "pool_address": "FzbwqPLGCn6Pa49hzaQPzsUoKMHVMjvhxdnhAbbaikQy",
+      "alive": true,
+      "confidence": 0.7,
+      "rationale_short": "Survived over 20 hours with strong liquidity over $160k despite elevated volume churn."
+    },
+    {
+      "token_mint": "AkCACaiHxhgNS8B14KkduU59EC732T6mLBhJ8zagE8QP",
+      "pool_address": "2jWc4xz9YVqB6hv4YUsVrRWar9vryknRnuDGrWFrudzU",
+      "alive": false,
+      "confidence": 0.45,
+      "rationale_short": "Under 1 hour old with high initial churn; extremely vulnerable to post-launch liquidity withdrawal."
+    },
+    {
+      "token_mint": "2aSPDYz236T8RTYK9HSfpDi74d75nCmEwn1GmcY6Y26p",
+      "pool_address": "4uKbmpCbA1dfJvZFqLD55tWdxwEEo2VpCGJssB2x7EDt",
+      "alive": false,
+      "confidence": 0.4,
+      "rationale_short": "Massive volume-to-liquidity ratio in just 1.4 hours signals rapid speculative churn prone to sudden collapse."
+    },
+    {
+      "token_mint": "Ao1zgA9fKdnLC5W4mcZ8Km2VNe22QSsfgEdXrD5cVoz6",
+      "pool_address": "DeTtjnnKozwunVNURxfFwbDCj3j6NTATnFwbNJkaUkum",
+      "alive": false,
+      "confidence": 0.42,
+      "rationale_short": "Fresh 1-hour pool exhibiting speculative volume spike, carrying high early-stage abandonment risk."
+    },
+    {
+      "token_mint": "Bty4ihHpFub6Sz6n53Gn1PrthrDWDz9JVZmy3XbCT6Xv",
+      "pool_address": "5K7Jvj7p4moXnKWcBzDBqhU3y2YHwifsg6Vo5Yryp43W",
+      "alive": true,
+      "confidence": 0.68,
+      "rationale_short": "Consistent trading over 17.6 hours with $116k liquidity maintained against heavy turnover."
+    },
+    {
+      "token_mint": "3yEaiiDXzAsvSkEpoksMH6UPMhoMym1bwDTfqyd4pump",
+      "pool_address": "12y22NrWKkEM7evms59xr8VFcBoLu1aqspmtv77DQXv2",
+      "alive": true,
+      "confidence": 0.65,
+      "rationale_short": "Pool has survived past 21 hours with sustained $110k liquidity and significant trading flow."
+    },
+    {
+      "token_mint": "CypuKqm7FoA7HBkSYHb6JWrndNykfms2b6KAbPNPhjrM",
+      "pool_address": "8b7N55yTTcoCxKFSmYzEUJqGvCJ6UDPGojNKX8dx8kLh",
+      "alive": false,
+      "confidence": 0.38,
+      "rationale_short": "Very young 1.1h pool with extreme volume turnover, high probability of rapid liquidity decay."
+    },
+    {
+      "token_mint": "BxmwjGr9L1M5ZtQZEMSbyHc5NKB6axTQtVXKQ1EVfUyd",
+      "pool_address": "4GKRTKo6MYGEhNa7J2Px2ePed5ZKuZifzg9sPnUyoRUt",
+      "alive": true,
+      "confidence": 0.62,
+      "rationale_short": "Stable 13.5h pool age with balanced volume-to-liquidity ratio supporting 24h continuity."
+    },
+    {
+      "token_mint": "1Wmd9p2rmhjD9s4DNwyKLbaohzLUgqPMxxejaGQfhtL",
+      "pool_address": "5tEYKKUvgBui5dryftBXM4P4NqCaRy6yxWf5UTdxgHGH",
+      "alive": false,
+      "confidence": 0.35,
+      "rationale_short": "Only 1.0 hour old with disproportionately high turnover; high risk of fast dry-up."
+    },
+    {
+      "token_mint": "CKonCoALJ76qjGDy8j4p9sJHV82HV26ZzxsFA7HHXrVY",
+      "pool_address": "25XRLnXP379uSUAQcjWgp197NsKvqSDiBAxKevpyWJoE",
+      "alive": false,
+      "confidence": 0.33,
+      "rationale_short": "Pool is under an hour old with modest liquidity and near-zero unit price, vulnerable to abandonment."
+    },
+    {
+      "token_mint": "9TgEPgYkzwYHfm4fE7wuuYCqg5pAtKnb1dpq9pLgPCZZ",
+      "pool_address": "2drKgCaA216TyGHDqRMLQ9cKmw7q8BEUeUTPyKqhZScJ",
+      "alive": true,
+      "confidence": 0.54,
+      "rationale_short": "Has sustained trading for over 17 hours, maintaining viable pool operations despite low liquidity relative to volume."
+    },
+    {
+      "token_mint": "8ZjA9NDQYwp4ekPLuiPk7K8jKvuNW7YKUiaYYDKY3QB9",
+      "pool_address": "4QNPHRToed63LdB5WzM1uBcZvPpsTXKj7wJ3ohgmV9Rb",
+      "alive": true,
+      "confidence": 0.58,
+      "rationale_short": "Pool has survived a full 24-hour cycle with steady activity, indicating durability."
+    },
+    {
+      "token_mint": "97FCbGhuZRr8tkAH1YK5A5rLKJXzniRA6oQWizRrETCH",
+      "pool_address": "AYvh3uiCUGTsrhgzBL6gqCRhbmLCpSqsztyc2qo8Xrhk",
+      "alive": false,
+      "confidence": 0.42,
+      "rationale_short": "Thinning $34k liquidity after 20 hours leaves the pool susceptible to fatal liquidity drain."
+    },
+    {
+      "token_mint": "5omBXPt7uQ45snrhyB5kTkDHPhZ3N5SdHipLkwmHWUH9",
+      "pool_address": "CbZX44qBN83xhhaiGh6DY9WsBbvWhkwVUdLZ2SLABW4G",
+      "alive": false,
+      "confidence": 0.38,
+      "rationale_short": "Low $25k liquidity with massive volume ratio past 20 hours suggests imminent liquidity depletion."
+    },
+    {
+      "token_mint": "AejoXuZM4ATs1bv2wk8iKiBUKNoBnxnnS4bzUDPxpump",
+      "pool_address": "5YKGbzxj6pu3tvoFXi4hvNfA8hNWKhq7ruFqvsco5kh4",
+      "alive": false,
+      "confidence": 0.3,
+      "rationale_short": "Low liquidity of $22k after just 4.6 hours shows sharp risk of total liquidity collapse."
+    },
+    {
+      "token_mint": "AUNQGCVWy4kXuaYmrpx9qgNibc3Ze2fS5oPnUTQiDBEo",
+      "pool_address": "6uqhPBq53KRT2V4BTfTFg39SU8nw26ycEQrv9L7SB1cK",
+      "alive": false,
+      "confidence": 0.28,
+      "rationale_short": "Marginal $20k liquidity against over $2.1M volume indicates high capital extraction and fading lifespan."
+    }
+  ],
+  "submitted_at": "2026-12-13T09:22:44.563+07:00",
+  "commitment_tx": "34NCVLfkH4FdeN3nN91dAyr9412RBWV72PN9cnSnvwqY9Mm53M1TYPNQkmT8QU1SaQPM3eLPwDBhPhCtaP2qcnaX",
+  "commitment_hash": "6456faf2dc812b59cb4516298f08fc111166d6596360b715c23b0c9629e71690",
+  "submission_hash": "6456faf2dc812b59cb4516298f08fc111166d6596360b715c23b0c9629e71690"
+}
