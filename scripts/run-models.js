@@ -7,12 +7,17 @@
  * CoinGecko hari itu, memanggil API model, memvalidasi jawaban secara ketat,
  * lalu menyimpan satu submisi per model.
  *
- * Roster (docs/roster-season0.md, BEKU):
- *   - gemini-3.8-flash            (Gemini, timeout 180 dtk, retry 2x khusus 503)
- *   - google/gemma-4-31b-it:free  (OpenRouter, timeout 120 dtk, retry 2x khusus 429/5xx)
- *   - recursive/flint-v1.1:free  (OpenRouter, timeout 120 dtk, retry 2x khusus 429/5xx)
+ * Roster (docs/roster-season0.md; perubahan 13 Des 2026 dicatat di sana):
+ *   - gemini-3.8-flash            (Gemini API, timeout 180 dtk)
+ *   - google/gemma-4-31b-it:free  (model sama, kini via Gemini API sebagai
+ *                                  gemma-4-31b-it — OpenRouter 429 berulang;
+ *                                  timeout 300 dtk)
+ *   - recursive/flint-v1.1:free  (OpenRouter, batch 5 token/panggilan,
+ *                                  reasoning effort rendah, timeout 600 dtk)
+ *   - liquidity-rule-v1           (model kontrol aturan likuiditas, tanpa API;
+ *                                  ditambah 13 Des 2026 sebelum token 14 Des)
  *
- * Hemat: 1 panggilan per model per hari. Model yang gagal = gagal hari itu
+ * Model yang gagal = gagal hari itu
  * (log jelas, lanjut ke model lain). Bila SEMUA model gagal: exit 1.
  *
  * Deadline C2: submisi setelah 12:00 WIB hari D ditolak (kecuali --allow-late,
@@ -67,18 +72,34 @@ const ROSTER = [
     timeout_ms: 180_000,
   },
   {
+    // model_id dipertahankan dari roster awal supaya riwayat tetap satu
+    // identitas; yang berubah hanya jalurnya (OpenRouter -> Gemini API,
+    // 13 Des 2026, karena OpenRouter membalas HTTP 429 berulang).
     model_id: 'google/gemma-4-31b-it:free',
+    api_model_id: 'gemma-4-31b-it',
     model_display: 'Gemma 4 31B IT',
     model_kind: 'llm',
-    provider: 'openrouter',
-    timeout_ms: 120_000,
+    provider: 'gemini',
+    timeout_ms: 300_000,
   },
   {
     model_id: 'recursive/flint-v1.1:free',
     model_display: 'Flint v1.1',
     model_kind: 'llm',
     provider: 'openrouter',
-    timeout_ms: 120_000,
+    timeout_ms: 600_000,
+    batch_size: 5,
+    reasoning_effort: 'low',
+  },
+  {
+    // Model kontrol (13 Des 2026, sebelum token 14 Des tiba): aturan
+    // likuiditas tetap, bukan LLM. Pembanding jujur — apakah LLM bisa
+    // mengalahkan aturan sederhana? Ambang dikunci di rulePredictions().
+    model_id: 'liquidity-rule-v1',
+    model_display: 'Liquidity Rule (control)',
+    model_kind: 'rule',
+    provider: 'rule',
+    timeout_ms: 0,
   },
 ];
 
@@ -91,7 +112,7 @@ const RATIONALE_MAX = 140;
 // Argumen CLI
 // ---------------------------------------------------------------------------
 function parseArgs(argv) {
-  const args = { day: null, fixtureTokens: null, responsesDir: null, out: null, allowLate: false };
+  const args = { day: null, fixtureTokens: null, responsesDir: null, out: null, allowLate: false, only: null };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--day' && argv[i + 1]) args.day = argv[++i];
@@ -99,6 +120,7 @@ function parseArgs(argv) {
     else if (a === '--responses-dir' && argv[i + 1]) args.responsesDir = argv[++i];
     else if (a === '--out' && argv[i + 1]) args.out = argv[++i];
     else if (a === '--allow-late') args.allowLate = true;
+    else if (a === '--only' && argv[i + 1]) args.only = argv[++i];
     else if (a === '--help' || a === '-h') {
       console.log(
         'Penggunaan: node scripts/run-models.js [--day YYYY-MM-DD] [--fixture-tokens <path>] [--responses-dir <dir>] [--out <path>] [--allow-late]\n' +
@@ -107,7 +129,8 @@ function parseArgs(argv) {
         '  --responses-dir  Pakai balasan model yang sudah ditangkap, tanpa panggilan API live\n' +
         '  --out            Path file JSON hasil (default: data/predictions-<day>-<model>.json per model)\n' +
         '                   Bila --out dipakai dengan beberapa model, dipakai sebagai direktori tujuan.\n' +
-        '  --allow-late     Hanya untuk testing: izinkan jalan setelah 12:00 WIB hari D (C2)'
+        '  --allow-late     Hanya untuk testing: izinkan jalan setelah 12:00 WIB hari D (C2)\n' +
+        '  --only           Hanya jalankan model_id ini (testing/perbaikan)'
       );
       process.exit(0);
     } else {
@@ -256,7 +279,7 @@ async function fetchWithTimeout(url, options, timeoutMs) {
 async function callGemini(prompt, model) {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) throw new Error('GEMINI_API_KEY tidak diset');
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model.model_id}:generateContent`;
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model.api_model_id || model.model_id}:generateContent`;
   const body = JSON.stringify({
     contents: [{ parts: [{ text: prompt }] }],
     generationConfig: { responseMimeType: 'application/json' },
@@ -269,12 +292,16 @@ async function callGemini(prompt, model) {
         headers: { 'x-goog-api-key': apiKey, 'Content-Type': 'application/json' },
         body,
       }, model.timeout_ms);
-      if (res.status === 503) {
-        throw Object.assign(new Error(`Gemini HTTP 503 ${res.statusText}`), { retryable: true });
+      if (res.status === 429 || res.status >= 500) {
+        throw Object.assign(new Error(`Gemini HTTP ${res.status} ${res.statusText}`), { retryable: true });
       }
       if (!res.ok) throw new Error(`Gemini HTTP ${res.status} ${res.statusText}`);
       const json = await res.json();
-      const text = json.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('') || '';
+      // Gemma via Gemini API menyertakan part `thought: true` (penalaran
+      // internal) sebelum jawaban; hanya part non-thought yang jawaban.
+      const text = json.candidates?.[0]?.content?.parts
+        ?.filter((part) => !part.thought)
+        .map((part) => part.text || '').join('') || '';
       if (!text) throw new Error('Gemini mengembalikan balasan kosong (tanpa teks)');
       return text;
     } catch (err) {
@@ -305,6 +332,12 @@ async function callOpenRouter(prompt, model) {
     // "length"; verifikasi live 9 Des 2026); 8.000 berhasil (5.010 token
     // reasoning + jawaban JSON). 8000 aman untuk JSON prediksi <= 20 token.
     max_tokens: 8000,
+    // Flint: reasoning effort rendah + reasoning tidak dikembalikan,
+    // supaya token output tidak habis untuk penalaran (balasan kosong
+    // 13 Des 2026). Hanya dikirim bila roster memintanya.
+    ...(model.reasoning_effort
+      ? { reasoning: { effort: model.reasoning_effort, exclude: true } }
+      : {}),
   });
   let lastError = null;
   for (let attempt = 1; attempt <= 1 + MAX_RETRIES; attempt++) {
@@ -338,6 +371,27 @@ async function callOpenRouter(prompt, model) {
     }
   }
   throw lastError;
+}
+
+/**
+ * Model kontrol aturan likuiditas (dikunci 13 Des 2026, sebelum token
+ * 14 Des): P(alive) hanya dari likuiditas pembuka.
+ *   >= $50.000        -> 0.85 (alive)
+ *   $15.000–$49.999   -> 0.65 (alive)
+ *   <  $15.000        -> 0.35 (dead)
+ */
+function rulePredictions(tokens) {
+  return tokens.map((t) => {
+    const liq = Number(t.liquidity_usd_open);
+    const confidence = !Number.isFinite(liq) || liq < 15_000 ? 0.35 : liq >= 50_000 ? 0.85 : 0.65;
+    return {
+      token_mint: t.token_mint,
+      pool_address: t.pool_address,
+      alive: confidence >= 0.5,
+      confidence,
+      rationale_short: `Rule: opening liquidity $${Number.isFinite(liq) ? Math.round(liq) : 'n/a'} -> P(alive)=${confidence.toFixed(2)}`,
+    };
+  });
 }
 
 async function callModel(prompt, model) {
@@ -428,12 +482,34 @@ function validatePredictions(parsed, tokens) {
 // ---------------------------------------------------------------------------
 // Simpan ke Supabase (opsional, via REST + service_role key)
 // ---------------------------------------------------------------------------
-async function upsertPredictionsToSupabase(submission) {
+async function upsertPredictionsToSupabase(submission, model) {
   const url = process.env.SUPABASE_URL;
   const serviceKey = process.env.SUPABASE_SERVICE_KEY;
   if (!url || !serviceKey) {
     console.log('  SUPABASE_URL / SUPABASE_SERVICE_KEY tidak diset — lewati upsert Supabase (hanya file JSON lokal).');
     return false;
+  }
+  // Baris model harus ada dulu (predictions.model_id adalah FK ke models);
+  // model kontrol baru ditambah 13 Des 2026 belum ada di seed Supabase.
+  const modelRes = await fetch(`${url.replace(/\/$/, '')}/rest/v1/models?on_conflict=model_id`, {
+    method: 'POST',
+    headers: {
+      apikey: serviceKey,
+      Authorization: `Bearer ${serviceKey}`,
+      'Content-Type': 'application/json',
+      Prefer: 'resolution=merge-duplicates',
+    },
+    body: JSON.stringify([{
+      model_id: submission.model_id,
+      model_display: submission.model_display,
+      model_kind: submission.model_kind,
+      provider: model ? model.provider : 'unknown',
+      active: true,
+    }]),
+  });
+  if (!modelRes.ok) {
+    const body = await modelRes.text().catch(() => '');
+    throw new Error(`Upsert Supabase tabel models gagal: HTTP ${modelRes.status} ${body.slice(0, 200)}`);
   }
   const rows = submission.predictions.map((p) => ({
     day: submission.day,
@@ -524,7 +600,14 @@ async function main() {
     existingModels = JSON.parse(fs.readFileSync(existing, 'utf8')).models || [];
   }
   const existingIds = new Set(existingModels.map((m) => m.model_id));
-  const rosterToRun = ROSTER.filter((m) => !existingIds.has(m.model_id));
+  let rosterToRun = ROSTER.filter((m) => !existingIds.has(m.model_id));
+  if (args.only) {
+    rosterToRun = rosterToRun.filter((m) => m.model_id === args.only);
+    if (rosterToRun.length === 0) {
+      console.log(`--only ${args.only}: model tidak ada di roster atau sudah ada di file hari ${day} — tidak dijalankan.`);
+      return;
+    }
+  }
   if (existingModels.length > 0 && rosterToRun.length === 0) {
     console.log(`${existing} sudah berisi semua model roster — prediksi hari ${day} tidak dijalankan ulang.`);
     return;
@@ -546,15 +629,32 @@ async function main() {
     console.log(`\n[${model.model_id}] mulai...`);
     const startMs = Date.now();
     try {
-      let raw;
-      if (args.responsesDir) {
-        raw = readCapturedResponse(args.responsesDir, model);
+      let predictions;
+      if (model.provider === 'rule') {
+        predictions = validatePredictions({ predictions: rulePredictions(tokens) }, tokens);
+        console.log('  Model kontrol aturan likuiditas (tanpa panggilan API)');
+      } else if (args.responsesDir) {
+        const raw = readCapturedResponse(args.responsesDir, model);
         console.log(`  Balasan dibaca dari ${args.responsesDir}/${slug}.json (tanpa API live)`);
+        predictions = validatePredictions(extractJson(raw), tokens);
+      } else if (model.batch_size && tokens.length > model.batch_size) {
+        // Flint (13 Des 2026): 5 token per panggilan supaya reasoning
+        // tidak menghabiskan output; tiap batch divalidasi ketat, satu
+        // batch gagal = model gagal hari itu (tanpa prediksi parsial).
+        predictions = [];
+        for (let i = 0; i < tokens.length; i += model.batch_size) {
+          const chunk = tokens.slice(i, i + model.batch_size);
+          console.log(`  Batch ${i / model.batch_size + 1}/${Math.ceil(tokens.length / model.batch_size)}: ${chunk.length} token...`);
+          const raw = await callModel(buildPrompt(template, day, chunk), model);
+          predictions.push(...validatePredictions(extractJson(raw), chunk));
+        }
+        // Urutan akhir mengikuti daftar token hari itu.
+        const order = new Map(tokens.map((t, idx) => [t.token_mint, idx]));
+        predictions.sort((a, b) => order.get(a.token_mint) - order.get(b.token_mint));
       } else {
-        raw = await callModel(prompt, model);
+        const raw = await callModel(prompt, model);
+        predictions = validatePredictions(extractJson(raw), tokens);
       }
-      const parsed = extractJson(raw);
-      const predictions = validatePredictions(parsed, tokens);
       const submittedAt = nowWibIso();
       const submission = {
         season: 0,
@@ -578,7 +678,7 @@ async function main() {
       fs.writeFileSync(outPath, JSON.stringify(submission, null, 2) + '\n', 'utf8');
 
       try {
-        await upsertPredictionsToSupabase(submission);
+        await upsertPredictionsToSupabase(submission, model);
       } catch (err) {
         console.error(`  Error: ${err.message}`);
         process.exit(1);
@@ -615,6 +715,7 @@ async function main() {
         ...submissions.map((s) => ({
           model_id: s.model_id,
           model_display: s.model_display,
+          model_kind: s.model_kind,
           predictions: s.predictions,
           commitment_tx: s.commitment_tx,
           commitment_hash: s.commitment_hash,
@@ -627,9 +728,10 @@ async function main() {
     console.log(`File gabungan ditulis ke: ${combinedPath}`);
   }
 
-  const okCount = existingModels.length + results.filter((r) => r.ok).length;
+  const okCount = (args.only ? 0 : existingModels.length) + results.filter((r) => r.ok).length;
   const failCount = results.filter((r) => !r.ok).length;
-  console.log(`\nRingkasan hari ${day}: ${okCount}/${ROSTER.length} model berhasil, ${failCount} gagal.`);
+  const rosterTotal = args.only ? 1 : ROSTER.length;
+  console.log(`\nRingkasan hari ${day}: ${okCount}/${rosterTotal} model berhasil, ${failCount} gagal.`);
   for (const r of results) {
     console.log(`  - ${r.model_id}: ${r.ok ? `OK (${r.count} prediksi)` : `GAGAL (${r.error})`}`);
   }
