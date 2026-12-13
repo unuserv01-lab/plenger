@@ -515,10 +515,22 @@ async function main() {
   if (args.allowLate) console.log('PERINGATAN: --allow-late aktif (hanya untuk testing) — deadline C2 dilewati.');
 
   // Prediksi yang sudah tersimpan tidak boleh ditimpa oleh run kedua.
+  // Run ulang parsial (13 Des 2026): model yang sudah ada di file gabungan
+  // dilewati persis apa adanya, hanya model roster yang belum ada yang
+  // dijalankan, lalu hasilnya digabung. Tidak ada prediksi lama yang dihapus.
   const existing = path.join(DATA_DIR, `predictions-${day}.json`);
-  if (!args.out && !args.responsesDir && !args.fixtureTokens && fs.existsSync(existing)) {
-    console.log(`${existing} sudah ada — prediksi hari ${day} tidak dijalankan ulang.`);
+  let existingModels = [];
+  if (!args.out && fs.existsSync(existing)) {
+    existingModels = JSON.parse(fs.readFileSync(existing, 'utf8')).models || [];
+  }
+  const existingIds = new Set(existingModels.map((m) => m.model_id));
+  const rosterToRun = ROSTER.filter((m) => !existingIds.has(m.model_id));
+  if (existingModels.length > 0 && rosterToRun.length === 0) {
+    console.log(`${existing} sudah berisi semua model roster — prediksi hari ${day} tidak dijalankan ulang.`);
     return;
+  }
+  if (existingModels.length > 0) {
+    console.log(`Run ulang parsial hari ${day}: sudah ada ${[...existingIds].join(', ')}; menjalankan ${rosterToRun.map((m) => m.model_id).join(', ')}.`);
   }
 
   const tokens = await loadTokens(args, day);
@@ -529,7 +541,7 @@ async function main() {
 
   const results = [];
   const submissions = []; // submisi lengkap model yang berhasil (untuk file gabungan harian)
-  for (const model of ROSTER) {
+  for (const model of rosterToRun) {
     const slug = modelFileSlug(model.model_id);
     console.log(`\n[${model.model_id}] mulai...`);
     const startMs = Date.now();
@@ -598,23 +610,26 @@ async function main() {
     const combined = {
       day,
       season: 0,
-      models: submissions.map((s) => ({
-        model_id: s.model_id,
-        model_display: s.model_display,
-        predictions: s.predictions,
-        commitment_tx: s.commitment_tx,
-        commitment_hash: s.commitment_hash,
-        submission_hash: s.submission_hash,
-      })),
+      models: [
+        ...existingModels,
+        ...submissions.map((s) => ({
+          model_id: s.model_id,
+          model_display: s.model_display,
+          predictions: s.predictions,
+          commitment_tx: s.commitment_tx,
+          commitment_hash: s.commitment_hash,
+          submission_hash: s.submission_hash,
+        })),
+      ],
     };
     fs.mkdirSync(path.dirname(combinedPath), { recursive: true });
     fs.writeFileSync(combinedPath, JSON.stringify(combined, null, 2) + '\n', 'utf8');
     console.log(`File gabungan ditulis ke: ${combinedPath}`);
   }
 
-  const okCount = results.filter((r) => r.ok).length;
-  const failCount = results.length - okCount;
-  console.log(`\nRingkasan hari ${day}: ${okCount}/${results.length} model berhasil, ${failCount} gagal.`);
+  const okCount = existingModels.length + results.filter((r) => r.ok).length;
+  const failCount = results.filter((r) => !r.ok).length;
+  console.log(`\nRingkasan hari ${day}: ${okCount}/${ROSTER.length} model berhasil, ${failCount} gagal.`);
   for (const r of results) {
     console.log(`  - ${r.model_id}: ${r.ok ? `OK (${r.count} prediksi)` : `GAGAL (${r.error})`}`);
   }

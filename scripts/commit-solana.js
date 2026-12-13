@@ -421,16 +421,27 @@ async function main() {
 
   // Commit yang sudah terkonfirmasi tidak dikirim ulang: memo pertama adalah
   // bukti waktunya, run kedua akan menimpanya dengan cap waktu lebih baru.
+  // Run ulang parsial (13 Des 2026): hanya model yang belum terkonfirmasi
+  // yang di-commit; record lama dipertahankan dan digabung, tidak dihapus.
   const done = path.join(DATA_DIR, `commitments-${day}.json`);
+  let existingRecords = [];
   if (!args.out && !args.model && !args.fixturePredictions && fs.existsSync(done)) {
-    const list = JSON.parse(fs.readFileSync(done, 'utf8')).commitments || [];
-    if (list.length > 0 && list.every((r) => r.status === 'confirmed')) {
-      console.log(`${done} sudah terkonfirmasi semua — tidak di-commit ulang.`);
+    existingRecords = JSON.parse(fs.readFileSync(done, 'utf8')).commitments || [];
+  }
+  const confirmedIds = new Set(
+    existingRecords.filter((r) => r.status === 'confirmed').map((r) => r.model_id)
+  );
+
+  let submissions = await loadPredictions(args, day);
+  if (confirmedIds.size > 0) {
+    const before = submissions.length;
+    submissions = submissions.filter((sub) => !confirmedIds.has(sub.model_id));
+    console.log(`Sudah terkonfirmasi sebelumnya: ${[...confirmedIds].join(', ')} — dilewati (${before} -> ${submissions.length} model untuk di-commit).`);
+    if (submissions.length === 0) {
+      console.log('Semua model yang ada sudah terkonfirmasi — tidak di-commit ulang.');
       return;
     }
   }
-
-  const submissions = await loadPredictions(args, day);
   const records = [];
   for (const sub of submissions) {
     const hash = submissionHash(sub);
@@ -469,7 +480,11 @@ async function main() {
     }
   }
 
-  await saveCommitments(records, day, args.out);
+  const mergedRecords = [
+    ...existingRecords.filter((r) => !records.some((n) => n.model_id === r.model_id)),
+    ...records,
+  ];
+  await saveCommitments(mergedRecords, day, args.out);
   const okCount = records.filter((r) => r.status === 'confirmed').length;
   console.log(`\nRingkasan commit hari ${day}: ${okCount}/${records.length} terkonfirmasi di devnet.`);
   for (const r of records) {
