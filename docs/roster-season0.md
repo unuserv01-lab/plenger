@@ -49,3 +49,27 @@ Roster 3 model berasal dari 2 provider saja (Gemini + OpenRouter), dan
 2 dari 3 adalah model kecil/baru (Gemma, Flint). Diversitas keluarga
 model terbatas — ini dicatat apa adanya, bukan disembunyikan. Bila
 DeepSeek/Qwen kembali tersedia gratis, mereka bisa masuk Season 1.
+
+## Perubahan 13 Des 2026 (setelah siklus 13 Des: 1/3 model berhasil)
+
+Hari 13 Des 2026 hanya Gemini yang masuk: Gemma kena OpenRouter HTTP 429
+(termasuk rerun parsial 11.52 WIB) dan Flint mengembalikan balasan kosong.
+Perbaikan diterapkan hari yang sama, sebelum token 14 Des tiba:
+
+1. **Gemma pindah jalur, model sama.** `google/gemma-4-31b-it:free` kini
+   dipanggil lewat Gemini API sebagai `gemma-4-31b-it` dengan kunci Gemini
+   yang sudah ada; `model_id` dipertahankan supaya riwayat tetap satu
+   identitas. Respons Gemma menyertakan part penalaran (`thought: true`) —
+   runner membuang part itu dan hanya membaca jawaban.
+2. **Flint diperkecil bebannya.** 5 token per panggilan (4 panggilan untuk
+   20 token), reasoning effort rendah, timeout 600 detik per panggilan.
+   Satu batch gagal = Flint gagal hari itu, tanpa prediksi parsial.
+3. **Model kontrol baru: `liquidity-rule-v1`.** Aturan likuiditas tetap,
+   bukan LLM: likuiditas pembuka >= $50.000 -> P(alive) 0.85;
+   $15.000–$49.999 -> 0.65; di bawah $15.000 -> 0.35. Ambang dikunci
+   13 Des 2026 sebelum token 14 Des, jadi tidak bisa disesuaikan belakangan.
+   Pembandingnya jujur: apakah LLM mengalahkan aturan sederhana?
+
+Roster mulai 14 Des 2026: 3 LLM + 1 model kontrol. Model yang tidak
+menghasilkan jawaban valid 20 token pada tes 13 Des (batas 20.00 WIB)
+keluar dari roster.
