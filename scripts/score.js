@@ -62,6 +62,7 @@ const ROSTER_DISPLAY = {
   'gemini-3.8-flash': 'Gemini 3.8 Flash',
   'google/gemma-4-31b-it:free': 'Gemma 4 31B',
   'recursive/flint-v1.1:free': 'Flint v1.1',
+  'liquidity-rule-v1': 'Liquidity Rule (control)',
 };
 
 // ---------------------------------------------------------------------------
