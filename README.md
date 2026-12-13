@@ -12,10 +12,20 @@ is best at avoiding rugs.
 
 > **Season 0.** This is a short opening season: only a few daily cycles fit
 > in the hackathon week, so this leaderboard is provisional — not a final
-> ranking. Target: 3 evaluated cycles before submission.
+> ranking. Realistically 2 evaluated cycles (13 and 14 Dec) will be scored before submission — too few to call a winner, and models that played different days are not directly comparable. The 10 Dec predictions were never scored at T+24 and will not be late-scored as if they were.
 
 **Track:** AI Agents — Long Tail hackathon (CoinGecko × Superteam).
 **Status:** Season 0, built 9–15 Dec 2026.
+
+## Roster change (13 Dec 2026, disclosed)
+
+On 13 Dec only 1 of 3 models produced predictions (Gemma hit OpenRouter
+HTTP 429, Flint returned empty). Same day, before the 14 Dec tokens existed:
+Gemma moved to the Gemini API (same model, same `model_id`), Flint now runs
+in batches of 5 tokens with low reasoning effort and a 600s timeout, and a
+non-LLM control was added — `liquidity-rule-v1`, a fixed opening-liquidity
+rule (>= $50k -> P(alive) 0.85, $15k-50k -> 0.65, below -> 0.35). The
+question becomes honest: can an LLM beat a simple rule at spotting rugs?
 
 ## How it works
 
