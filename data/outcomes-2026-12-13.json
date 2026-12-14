@@ -1,6 +1,6 @@
 {
   "day": "2026-12-13",
-  "evaluated_at": "2026-12-14T09:12:45.160+07:00",
+  "evaluated_at": "2026-12-15T00:15:22.495+07:00",
   "source": "coingecko-live",
   "tokens_evaluated": 20,
   "alive": 12,
@@ -14,11 +14,11 @@
       "price_usd_open": 2.2909550194,
       "liquidity_usd_open": 3044560.4018,
       "alive": true,
-      "price_usd_close": 2.8387508689071836,
-      "liquidity_usd_close": 3380997.1329,
-      "price_change_pct": 23.911244,
+      "price_usd_close": 3.4436831151460128,
+      "liquidity_usd_close": 3721260.9337,
+      "price_change_pct": 50.316487,
       "outcome_reason": "alive",
-      "evaluated_at": "2026-12-14T09:12:45.160+07:00"
+      "evaluated_at": "2026-12-15T00:15:22.495+07:00"
     },
     {
       "day": "2026-12-13",
@@ -27,11 +27,11 @@
       "price_usd_open": 0.805119473,
       "liquidity_usd_open": 1805229.681,
       "alive": true,
-      "price_usd_close": 0.03220600711655991,
-      "liquidity_usd_close": 360110.5443,
-      "price_change_pct": -95.999847,
+      "price_usd_close": 0.05403763775886178,
+      "liquidity_usd_close": 466508.4256,
+      "price_change_pct": -93.288246,
       "outcome_reason": "alive",
-      "evaluated_at": "2026-12-14T09:12:45.160+07:00"
+      "evaluated_at": "2026-12-15T00:15:22.495+07:00"
     },
     {
       "day": "2026-12-13",
@@ -41,10 +41,10 @@
       "liquidity_usd_open": 977763.3259,
       "alive": true,
       "price_usd_close": 0.00007584717676233835,
-      "liquidity_usd_close": 980957.6061,
+      "liquidity_usd_close": 967524.4905,
       "price_change_pct": 0,
       "outcome_reason": "alive",
-      "evaluated_at": "2026-12-14T09:12:45.160+07:00"
+      "evaluated_at": "2026-12-15T00:15:22.495+07:00"
     },
     {
       "day": "2026-12-13",
@@ -53,11 +53,11 @@
       "price_usd_open": 0.000001481866829,
       "liquidity_usd_open": 190336.8837,
       "alive": true,
-      "price_usd_close": 0.000001489306749628527,
-      "liquidity_usd_close": 190553.4118,
-      "price_change_pct": 0.502064,
+      "price_usd_close": 0.000001468115360949266,
+      "liquidity_usd_close": 1751.5789,
+      "price_change_pct": -0.927983,
       "outcome_reason": "alive",
-      "evaluated_at": "2026-12-14T09:12:45.160+07:00"
+      "evaluated_at": "2026-12-15T00:15:22.495+07:00"
     },
     {
       "day": "2026-12-13",
@@ -67,10 +67,10 @@
       "liquidity_usd_open": 160945.6269,
       "alive": true,
       "price_usd_close": 0.00010233265543770621,
-      "liquidity_usd_close": 161574.5159,
+      "liquidity_usd_close": 161249.6456,
       "price_change_pct": 0.622902,
       "outcome_reason": "alive",
-      "evaluated_at": "2026-12-14T09:12:45.160+07:00"
+      "evaluated_at": "2026-12-15T00:15:22.495+07:00"
     },
     {
       "day": "2026-12-13",
@@ -80,10 +80,10 @@
       "liquidity_usd_open": 149132.5337,
       "alive": false,
       "price_usd_close": 0.00010979879416816738,
-      "liquidity_usd_close": 0.0058,
+      "liquidity_usd_close": 0.0057,
       "price_change_pct": 35.941181,
       "outcome_reason": "dead_liquidity",
-      "evaluated_at": "2026-12-14T09:12:45.160+07:00"
+      "evaluated_at": "2026-12-15T00:15:22.495+07:00"
     },
     {
       "day": "2026-12-13",
@@ -93,10 +93,10 @@
       "liquidity_usd_open": 126701.6087,
       "alive": false,
       "price_usd_close": 0.11347145078554588,
-      "liquidity_usd_close": 3.6893,
+      "liquidity_usd_close": 3.6478,
       "price_change_pct": 127432.078706,
       "outcome_reason": "dead_liquidity",
-      "evaluated_at": "2026-12-14T09:12:45.160+07:00"
+      "evaluated_at": "2026-12-15T00:15:22.495+07:00"
     },
     {
       "day": "2026-12-13",
@@ -106,10 +106,10 @@
       "liquidity_usd_open": 117042.8433,
       "alive": false,
       "price_usd_close": 0.000015613430377977317,
-      "liquidity_usd_close": 21.2654,
+      "liquidity_usd_close": 21.0261,
       "price_change_pct": -77.743175,
       "outcome_reason": "dead_liquidity",
-      "evaluated_at": "2026-12-14T09:12:45.160+07:00"
+      "evaluated_at": "2026-12-15T00:15:22.495+07:00"
     },
     {
       "day": "2026-12-13",
@@ -119,10 +119,10 @@
       "liquidity_usd_open": 116640.2731,
       "alive": true,
       "price_usd_close": 0.00008314149534820646,
-      "liquidity_usd_close": 117100.901,
+      "liquidity_usd_close": 116458.4845,
       "price_change_pct": -0.546409,
       "outcome_reason": "alive",
-      "evaluated_at": "2026-12-14T09:12:45.160+07:00"
+      "evaluated_at": "2026-12-15T00:15:22.495+07:00"
     },
     {
       "day": "2026-12-13",
@@ -131,11 +131,11 @@
       "price_usd_open": 0.001543849527,
       "liquidity_usd_open": 110378.9524,
       "alive": true,
-      "price_usd_close": 0.0004502480481661185,
-      "liquidity_usd_close": 64240.3606,
-      "price_change_pct": -70.836015,
+      "price_usd_close": 0.00039532481346866305,
+      "liquidity_usd_close": 62678.6847,
+      "price_change_pct": -74.393566,
       "outcome_reason": "alive",
-      "evaluated_at": "2026-12-14T09:12:45.160+07:00"
+      "evaluated_at": "2026-12-15T00:15:22.495+07:00"
     },
     {
       "day": "2026-12-13",
@@ -145,10 +145,10 @@
       "liquidity_usd_open": 108991.6543,
       "alive": false,
       "price_usd_close": 6.251525825404523e-8,
-      "liquidity_usd_close": 639.9163,
+      "liquidity_usd_close": 632.7166,
       "price_change_pct": -99.904018,
       "outcome_reason": "dead_liquidity",
-      "evaluated_at": "2026-12-14T09:12:45.160+07:00"
+      "evaluated_at": "2026-12-15T00:15:22.495+07:00"
     },
     {
       "day": "2026-12-13",
@@ -158,10 +158,10 @@
       "liquidity_usd_open": 98395.6863,
       "alive": true,
       "price_usd_close": 0.005787028171940085,
-      "liquidity_usd_close": 98718.1664,
+      "liquidity_usd_close": 98608.4824,
       "price_change_pct": 10270.899947,
       "outcome_reason": "alive",
-      "evaluated_at": "2026-12-14T09:12:45.160+07:00"
+      "evaluated_at": "2026-12-15T00:15:22.495+07:00"
     },
     {
       "day": "2026-12-13",
@@ -171,10 +171,10 @@
       "liquidity_usd_open": 85110.7029,
       "alive": false,
       "price_usd_close": 0.000014813229659046587,
-      "liquidity_usd_close": 0.5361,
+      "liquidity_usd_close": 0.5301,
       "price_change_pct": -69.843195,
       "outcome_reason": "dead_liquidity",
-      "evaluated_at": "2026-12-14T09:12:45.160+07:00"
+      "evaluated_at": "2026-12-15T00:15:22.495+07:00"
     },
     {
       "day": "2026-12-13",
@@ -184,10 +184,10 @@
       "liquidity_usd_open": 72716.3999,
       "alive": false,
       "price_usd_close": 0.0000023708704059136704,
-      "liquidity_usd_close": 0.0058,
+      "liquidity_usd_close": 0.0057,
       "price_change_pct": 18.466814,
       "outcome_reason": "dead_liquidity",
-      "evaluated_at": "2026-12-14T09:12:45.160+07:00"
+      "evaluated_at": "2026-12-15T00:15:22.495+07:00"
     },
     {
       "day": "2026-12-13",
@@ -197,10 +197,10 @@
       "liquidity_usd_open": 53480.1171,
       "alive": false,
       "price_usd_close": 0.0001716053572946626,
-      "liquidity_usd_close": 0.0404,
+      "liquidity_usd_close": 0.0398,
       "price_change_pct": 5840.058254,
       "outcome_reason": "dead_liquidity",
-      "evaluated_at": "2026-12-14T09:12:45.160+07:00"
+      "evaluated_at": "2026-12-15T00:15:22.495+07:00"
     },
     {
       "day": "2026-12-13",
@@ -210,10 +210,10 @@
       "liquidity_usd_open": 50302.1111,
       "alive": false,
       "price_usd_close": 0.000003453434266656925,
-      "liquidity_usd_close": 0.0173,
+      "liquidity_usd_close": 0.0171,
       "price_change_pct": 6.321666,
       "outcome_reason": "dead_liquidity",
-      "evaluated_at": "2026-12-14T09:12:45.160+07:00"
+      "evaluated_at": "2026-12-15T00:15:22.495+07:00"
     },
     {
       "day": "2026-12-13",
@@ -222,11 +222,11 @@
       "price_usd_open": 0.00013789186,
       "liquidity_usd_open": 34555.7049,
       "alive": true,
-      "price_usd_close": 0.00020211491562323512,
-      "liquidity_usd_close": 42906.3479,
-      "price_change_pct": 46.574943,
+      "price_usd_close": 0.00015018555663082346,
+      "liquidity_usd_close": 37213.597,
+      "price_change_pct": 8.915462,
       "outcome_reason": "alive",
-      "evaluated_at": "2026-12-14T09:12:45.160+07:00"
+      "evaluated_at": "2026-12-15T00:15:22.495+07:00"
     },
     {
       "day": "2026-12-13",
@@ -236,10 +236,10 @@
       "liquidity_usd_open": 25474.8434,
       "alive": true,
       "price_usd_close": 0.00015898018680681597,
-      "liquidity_usd_close": 25575.2258,
+      "liquidity_usd_close": 25773.142,
       "price_change_pct": 0.53864,
       "outcome_reason": "alive",
-      "evaluated_at": "2026-12-14T09:12:45.160+07:00"
+      "evaluated_at": "2026-12-15T00:15:22.495+07:00"
     },
     {
       "day": "2026-12-13",
@@ -248,11 +248,11 @@
       "price_usd_open": 0.0001083292707,
       "liquidity_usd_open": 22877.4645,
       "alive": true,
-      "price_usd_close": 0.00004133677662547196,
-      "liquidity_usd_close": 14949.623,
-      "price_change_pct": -61.841544,
+      "price_usd_close": 0.0000182610126862611,
+      "liquidity_usd_close": 9666.8676,
+      "price_change_pct": -83.143048,
       "outcome_reason": "alive",
-      "evaluated_at": "2026-12-14T09:12:45.160+07:00"
+      "evaluated_at": "2026-12-15T00:15:22.495+07:00"
     },
     {
       "day": "2026-12-13",
@@ -261,11 +261,11 @@
       "price_usd_open": 0.00007780049463,
       "liquidity_usd_open": 20259.0636,
       "alive": true,
-      "price_usd_close": 0.000010587109674652808,
-      "liquidity_usd_close": 7314.6718,
-      "price_change_pct": -86.391976,
+      "price_usd_close": 0.0000115376210837637,
+      "liquidity_usd_close": 7680.5065,
+      "price_change_pct": -85.170247,
       "outcome_reason": "alive",
-      "evaluated_at": "2026-12-14T09:12:45.160+07:00"
+      "evaluated_at": "2026-12-15T00:15:22.495+07:00"
     }
   ]
 }

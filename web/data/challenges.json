@@ -1,6 +1,1009 @@
 {
   "challenges": [
     {
+      "day": "2026-12-15",
+      "status": "open",
+      "tokens": [
+        {
+          "day": "2026-12-15",
+          "token_mint": "9RZYzE1pHxaQXU8dBbQiNWsQhX54eCMEeTW5Pq7UX7oP",
+          "pool_address": "6a2cRBZkxCWxbYo7s1ihXUwa8vpWmo2CFJo4rRwGPTFR",
+          "symbol": "Starknet",
+          "name": "Starknet / SOL",
+          "pool_created_at": "2026-12-14T03:06:34Z",
+          "liquidity_usd_open": 155550.939,
+          "price_usd_open": 0.001861967339,
+          "fdv_usd_open": 1861967.33756074,
+          "volume_24h_open": 36719185.0415881,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        },
+        {
+          "day": "2026-12-15",
+          "token_mint": "DUC22YBLxxQjoFwk6xA6nQkd89hH5orT8sNA8D2sc6B",
+          "pool_address": "FnfmbB2az9TQeyj3jMWxMcXwe6kARLNZH7x6oY5ZubN",
+          "symbol": "STEVE",
+          "name": "STEVE / SOL",
+          "pool_created_at": "2026-12-14T16:07:24Z",
+          "liquidity_usd_open": 107923.4401,
+          "price_usd_open": 0.4793555815,
+          "fdv_usd_open": 479355581.5,
+          "volume_24h_open": 6221824.8823971,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        },
+        {
+          "day": "2026-12-15",
+          "token_mint": "2D7AvnnKvPfM6K7XdzGtmGECcYHCMXFau2xXZc2sdgZM",
+          "pool_address": "AyvY1C61nwdG6HxiYZg3aybSkWCcGUXvEPFzWXAsbFFF",
+          "symbol": "DOF",
+          "name": "DOF / SOL",
+          "pool_created_at": "2026-12-14T04:40:25Z",
+          "liquidity_usd_open": 109822.8671,
+          "price_usd_open": 0.00643038896,
+          "fdv_usd_open": 6430388.95998057,
+          "volume_24h_open": 4375834.37052961,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        },
+        {
+          "day": "2026-12-15",
+          "token_mint": "C8kSi8PbE2wSEuCBXk2YpSmJNmW9E15Pura9GD7HrD6A",
+          "pool_address": "A4LadJyqAXuiMT9vSWJTYofmfgKdzzsHsJXhwHAUup1o",
+          "symbol": "TENEO",
+          "name": "TENEO / SOL",
+          "pool_created_at": "2026-12-14T06:06:02Z",
+          "liquidity_usd_open": 56976.4842,
+          "price_usd_open": 0.000002355232592,
+          "fdv_usd_open": 235523.2592,
+          "volume_24h_open": 4091891.77018651,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        },
+        {
+          "day": "2026-12-15",
+          "token_mint": "9vv3fTog9tHyUV14QyxoRf1zT8WaerH7pLfCbYj6pump",
+          "pool_address": "54NzyRGco2qrCMkXEvMDeNwprTPGfTL1bn8xN532tcWs",
+          "symbol": "WEIGHTS",
+          "name": "WEIGHTS / SOL",
+          "pool_created_at": "2026-12-14T03:06:36Z",
+          "liquidity_usd_open": 49200.5315,
+          "price_usd_open": 0.0004152417139,
+          "fdv_usd_open": 407607.160148917,
+          "volume_24h_open": 3739798.24494197,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        },
+        {
+          "day": "2026-12-15",
+          "token_mint": "4di4YUpe8Fn3SFbN1hXw1ZipgscDh61WLbbYixegpump",
+          "pool_address": "J8vs3pjU2GaZyXJJcEcL2rLJAR4vcjeAoht3t1ASwJUp",
+          "symbol": "GLOOSH",
+          "name": "GLOOSH / SOL",
+          "pool_created_at": "2026-12-14T04:31:06Z",
+          "liquidity_usd_open": 50547.288,
+          "price_usd_open": 0.0005199032028,
+          "fdv_usd_open": 497642.729417074,
+          "volume_24h_open": 2881070.65483013,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        },
+        {
+          "day": "2026-12-15",
+          "token_mint": "DoRDrwRwUE5C1kBigLbABNrnDbed4ZQLidtwT4rLLUPF",
+          "pool_address": "HsvuYFFoDw9pGopYEjC9PsAyq27ebxacBD7DSPrpDdzL",
+          "symbol": "Soyjak",
+          "name": "Soyjak / SOL",
+          "pool_created_at": "2026-12-14T16:02:39Z",
+          "liquidity_usd_open": 82677.521,
+          "price_usd_open": 0.000227663089,
+          "fdv_usd_open": 227663.089,
+          "volume_24h_open": 2697130.94589832,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        },
+        {
+          "day": "2026-12-15",
+          "token_mint": "AYncHUgB4C6m3jJS1u8ECmihfrp5ugPdNhdqgomXxxt",
+          "pool_address": "77DjT8RRDMcbhfx5L8kEH5pvJ6q9bGb1ZJhTjNmrsG6p",
+          "symbol": "Soyjak",
+          "name": "Soyjak / SOL",
+          "pool_created_at": "2026-12-14T15:45:36Z",
+          "liquidity_usd_open": 79949.5322,
+          "price_usd_open": 0.04456865064,
+          "fdv_usd_open": 4456865064,
+          "volume_24h_open": 2677226.74819468,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        },
+        {
+          "day": "2026-12-15",
+          "token_mint": "92UvfFdarog1Bh2GTb151qYseou5wH2PzVPXHpAr5LfM",
+          "pool_address": "BsTk6CCL9HoMV2cAzxwi41TzYT4a6potWyNGeM3u3Dxd",
+          "symbol": "DOOMSDAY",
+          "name": "DOOMSDAY / SOL",
+          "pool_created_at": "2026-12-14T16:43:40Z",
+          "liquidity_usd_open": 94163.8001,
+          "price_usd_open": 0.00005356718397,
+          "fdv_usd_open": 53567.18397,
+          "volume_24h_open": 2425198.74752605,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        },
+        {
+          "day": "2026-12-15",
+          "token_mint": "68pFnyXykcSB11vYHw6sPwsNheWhv9Dv4xZbFBAztD5C",
+          "pool_address": "6CxEtiLbKQYc4p8CGBAbnK7apyh1daMCSjUg1AnFWrMx",
+          "symbol": "STEVE",
+          "name": "STEVE / SOL",
+          "pool_created_at": "2026-12-14T16:34:26Z",
+          "liquidity_usd_open": 148749.3148,
+          "price_usd_open": 0.00008101759177,
+          "fdv_usd_open": 81017.59177,
+          "volume_24h_open": 2374128.70811425,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        },
+        {
+          "day": "2026-12-15",
+          "token_mint": "dhPA9FijgshuK7aG7VrgwY2qCxmxkxSvy2FUe2Wpump",
+          "pool_address": "Fcce9NqZooYtsZH3FZNeCafKFzMCjyF5eQEwsFp7y1me",
+          "symbol": "UGR",
+          "name": "UGR / SOL",
+          "pool_created_at": "2026-12-14T02:53:08Z",
+          "liquidity_usd_open": 3058599.539,
+          "price_usd_open": 2.3152191732,
+          "fdv_usd_open": 2315218020.03939,
+          "volume_24h_open": 1591499.83788282,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        },
+        {
+          "day": "2026-12-15",
+          "token_mint": "BnnHo4iCx6bT9kid3B5jfNyk7BYFun6G4Wr7M26s192q",
+          "pool_address": "9Cg9KoKqd4U9TdK1JY1xiK9b9hVpzo344XtaQgCTajKJ",
+          "symbol": "WEIGHTS",
+          "name": "WEIGHTS / SOL",
+          "pool_created_at": "2026-12-14T03:09:15Z",
+          "liquidity_usd_open": 34797.5554,
+          "price_usd_open": 0.9965758416,
+          "fdv_usd_open": 996575743.113104,
+          "volume_24h_open": 1264594.43181501,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        },
+        {
+          "day": "2026-12-15",
+          "token_mint": "7xTMhnKVyUBWQQbQRPBKiZNQ8NfpBwYCgSGiXD4Tpump",
+          "pool_address": "CxrtoiaJSfZTzMHh41VkjprgYZFhegiiJ4chCEdXYP7q",
+          "symbol": "Inscribe",
+          "name": "Inscribe / SOL",
+          "pool_created_at": "2026-12-14T12:12:55Z",
+          "liquidity_usd_open": 12731.3503,
+          "price_usd_open": 0.00003788960638,
+          "fdv_usd_open": 37889.60638,
+          "volume_24h_open": 1226373.973382,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        },
+        {
+          "day": "2026-12-15",
+          "token_mint": "14J6zMtHZ2aK1bdZFfB6K9WGX6v8mnREhym8Ssn5dcxS",
+          "pool_address": "3671zQF16i49crngAn5ugMkFHdogwueVMtDEKvdZAfGq",
+          "symbol": "Inscribe",
+          "name": "Inscribe / SOL",
+          "pool_created_at": "2026-12-14T12:49:55Z",
+          "liquidity_usd_open": 76488.5378,
+          "price_usd_open": 0.4550633695,
+          "fdv_usd_open": 455063369.5,
+          "volume_24h_open": 1163093.32707623,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        },
+        {
+          "day": "2026-12-15",
+          "token_mint": "9a5FwQnZupM1UfjnBaMqmp2usKSt5Pe4JoJkiGYk45Ye",
+          "pool_address": "2PB4YaUYkgRRq46KHRta9jr4LoD9arHhT62VSGdwyJsY",
+          "symbol": "GCAT",
+          "name": "GCAT / SOL",
+          "pool_created_at": "2026-12-14T08:50:20Z",
+          "liquidity_usd_open": 25624.1074,
+          "price_usd_open": 0.0001470822744,
+          "fdv_usd_open": 147082.273864552,
+          "volume_24h_open": 1157228.66090041,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        },
+        {
+          "day": "2026-12-15",
+          "token_mint": "8nTRKnERmPHEbtbPzBmGepppKwUefyA371vePeKVpump",
+          "pool_address": "rWVPKxH97K1wwreJz1fXUPiUgNsUC6qnUBCmhy6G37A",
+          "symbol": "TENEO",
+          "name": "TENEO / SOL",
+          "pool_created_at": "2026-12-14T12:01:17Z",
+          "liquidity_usd_open": 44072.1778,
+          "price_usd_open": 0.00005587830027,
+          "fdv_usd_open": 53870.5098437217,
+          "volume_24h_open": 1074694.47132793,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        },
+        {
+          "day": "2026-12-15",
+          "token_mint": "BTMoS9bQfNitPpZQkBrLW4Njd4G3GW7ESZyA7cxnETCH",
+          "pool_address": "F7X3U5Ado4NUaU6shMQLbx8VsRX8zPaJw4ADrVZMN11",
+          "symbol": "ORDYNALS",
+          "name": "ORDYNALS / SOL",
+          "pool_created_at": "2026-12-14T13:24:28Z",
+          "liquidity_usd_open": 36160.8804,
+          "price_usd_open": 0.0003054315212,
+          "fdv_usd_open": 305431.5212,
+          "volume_24h_open": 1028219.80338557,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        },
+        {
+          "day": "2026-12-15",
+          "token_mint": "53TMfDM6SYqFqhn6sU4qmmXBHV9Hg69w1zt8VVeqJiwm",
+          "pool_address": "kafy3NRz5d6gwix8cRhNKgutrg5evtZnces2DEscapK",
+          "symbol": "GCAT",
+          "name": "GCAT / SOL",
+          "pool_created_at": "2026-12-14T08:22:50Z",
+          "liquidity_usd_open": 25602.1366,
+          "price_usd_open": 0.0001210102622,
+          "fdv_usd_open": 121010.2622,
+          "volume_24h_open": 983961.274512618,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        },
+        {
+          "day": "2026-12-15",
+          "token_mint": "Ft6GmRyPbmxEY5hmsGzXdrm4iB2AQXTmEMDoDD7QETCH",
+          "pool_address": "37s7buoxFucBkXhBUVAkmQsHbeFWr89prKguytrRnb1B",
+          "symbol": "BDOG",
+          "name": "BDOG / WBTC",
+          "pool_created_at": "2026-12-14T15:19:17Z",
+          "liquidity_usd_open": 46784.2438,
+          "price_usd_open": 0.0002792211728,
+          "fdv_usd_open": 279221.1728,
+          "volume_24h_open": 951286.46959187,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        },
+        {
+          "day": "2026-12-15",
+          "token_mint": "t9Kcq8SkX5Zj1Cimx5YvPLfGq44GiopKuqr7hixHaBz",
+          "pool_address": "46MwFBnkGfXdmoGaAAryihnEqnPZ11pbP22iA15UChvG",
+          "symbol": "VVAULT",
+          "name": "VVAULT / SOL",
+          "pool_created_at": "2026-12-14T02:06:18Z",
+          "liquidity_usd_open": 28039.3832,
+          "price_usd_open": 0.0001134889607,
+          "fdv_usd_open": 113488.952778614,
+          "volume_24h_open": 902392.404800597,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        }
+      ],
+      "models": [],
+      "outcomes": [],
+      "scores": []
+    },
+    {
+      "day": "2026-12-14",
+      "status": "closed",
+      "tokens": [
+        {
+          "day": "2026-12-14",
+          "token_mint": "CdmVDVnvALLA4Wyf3k1T4Wc4GRb6rrLPJ1NtH2R7qrTh",
+          "pool_address": "CkZfoip3V7kLyuDvwu9rWZkDzwcCsHnEEVRFKhGPAyYV",
+          "symbol": "R.I.P LEE",
+          "name": "R.I.P LEE / SOL",
+          "pool_created_at": "2026-12-14T00:43:55Z",
+          "liquidity_usd_open": 138773.4816,
+          "price_usd_open": 0.0000815830453,
+          "fdv_usd_open": 81583.0453,
+          "volume_24h_open": 11486889.4145246,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        },
+        {
+          "day": "2026-12-14",
+          "token_mint": "7PbTfXMab691xoWk7tB1ZVJ6rKajNYjhgM2uuspMM4UU",
+          "pool_address": "2qLNiSpJ8TU9BLHbkBB4vDxCjEXy77mewHs8zir7S4n1",
+          "symbol": "CURSE",
+          "name": "CURSE / SOL",
+          "pool_created_at": "2026-12-13T23:11:44Z",
+          "liquidity_usd_open": 182168.7536,
+          "price_usd_open": 0.007189187631,
+          "fdv_usd_open": 7189187.631,
+          "volume_24h_open": 9374229.95729543,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        },
+        {
+          "day": "2026-12-14",
+          "token_mint": "J4LvZj7uHSwvCSf41V6gjza7SWJ76PfiYaw9VpcTov9r",
+          "pool_address": "58yG5zP6Q7r3acUTcHMn3AHsVRKAQUhCaUdPG2Dg2kcN",
+          "symbol": "VYN",
+          "name": "VYN / SOL",
+          "pool_created_at": "2026-12-13T20:15:06Z",
+          "liquidity_usd_open": 184235.5303,
+          "price_usd_open": 0.007200953957,
+          "fdv_usd_open": 7200953.957,
+          "volume_24h_open": 9199517.04663265,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        },
+        {
+          "day": "2026-12-14",
+          "token_mint": "8ZmmiHB7RCjaSqZaGLzv5xZTFpbvSQ4scyqatuqDzgBa",
+          "pool_address": "FBAUhhoYtXrHvq2RrDhky234JM8Js3m3tn4ajGaWkyNE",
+          "symbol": "TENEO",
+          "name": "TENEO / SOL",
+          "pool_created_at": "2026-12-13T11:49:37Z",
+          "liquidity_usd_open": 51972.7183,
+          "price_usd_open": 0.000002725722663,
+          "fdv_usd_open": 272572.2663,
+          "volume_24h_open": 5823205.78128826,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        },
+        {
+          "day": "2026-12-14",
+          "token_mint": "F7Gk2MmYS7StQn5EwQURcJCAA5t51TsEPKDPoRkkApAy",
+          "pool_address": "4mHUCtuuwLTDn6yD8rMBo3ZdHitVcSz2kB2CSDgFmJUz",
+          "symbol": "XPAY",
+          "name": "XPAY / SOL",
+          "pool_created_at": "2026-12-13T11:53:34Z",
+          "liquidity_usd_open": 49192.0161,
+          "price_usd_open": 0.000002507725266,
+          "fdv_usd_open": 250772.5266,
+          "volume_24h_open": 5816500.29564877,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        },
+        {
+          "day": "2026-12-14",
+          "token_mint": "6VWFSyAPdsD2hMEiUQoQbmiR95r5QFakk3Fo6W4ojLh",
+          "pool_address": "9h3uCzZgz4n6HKNUWUiZDAr3GjrSrbpp2jqfeT2xagq6",
+          "symbol": "UGR",
+          "name": "UGR / SOL",
+          "pool_created_at": "2026-12-13T13:05:59Z",
+          "liquidity_usd_open": 109820.8706,
+          "price_usd_open": 0.5002254106,
+          "fdv_usd_open": 500225410.6,
+          "volume_24h_open": 5104419.78744617,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        },
+        {
+          "day": "2026-12-14",
+          "token_mint": "8LmqqvQQoq3fVCDqCwpXkZG6SAZyMdpFDDzo6DSiLR2d",
+          "pool_address": "5NGrGHosinPt8RFMWSfmNAKbxFmsTbiRvLZx5291MPnx",
+          "symbol": "PEPE",
+          "name": "PEPE / SOL",
+          "pool_created_at": "2026-12-14T01:50:36Z",
+          "liquidity_usd_open": 124264.0251,
+          "price_usd_open": 0.00007836044283,
+          "fdv_usd_open": 78360.44283,
+          "volume_24h_open": 4082834.35804546,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        },
+        {
+          "day": "2026-12-14",
+          "token_mint": "S6ov52Gb7hDaHhQbjMKbt59kfHqJDDRyPc8AJxAWDa9",
+          "pool_address": "E5evykZ2Uw798gBHrQFek6g24ou14xwGk8gpD7RQw77c",
+          "symbol": "NBR",
+          "name": "NBR / SOL",
+          "pool_created_at": "2026-12-13T04:54:50Z",
+          "liquidity_usd_open": 101344.4958,
+          "price_usd_open": 0.00005897251587,
+          "fdv_usd_open": 2286.4930124902,
+          "volume_24h_open": 4023314.85508399,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        },
+        {
+          "day": "2026-12-14",
+          "token_mint": "LiYXUtboh9BaUPX5T3eCzDmhejT5pLUbb9iTLvHJsPH",
+          "pool_address": "56ZrhsLWUjug85gBpS8ZZoC6a2pDenNnGe82XE7vSBMP",
+          "symbol": "NBR",
+          "name": "NBR / SOL",
+          "pool_created_at": "2026-12-14T00:13:22Z",
+          "liquidity_usd_open": 5725.0325,
+          "price_usd_open": 1.325535991e-7,
+          "fdv_usd_open": 132.5535991,
+          "volume_24h_open": 3881652.90236848,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        },
+        {
+          "day": "2026-12-14",
+          "token_mint": "2MFw2QBwbNhSirbpXZ5YiJ98xiWKoEJRHEKCtRLrWFdH",
+          "pool_address": "BBCFxejoeUBnnmYxnsqAEw6BSavPPPu3tbwBAdhrK31K",
+          "symbol": "CURSE",
+          "name": "CURSE / SOL",
+          "pool_created_at": "2026-12-14T01:33:44Z",
+          "liquidity_usd_open": 149702.9761,
+          "price_usd_open": 0.00008362189155,
+          "fdv_usd_open": 83621.89155,
+          "volume_24h_open": 3860086.50353027,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        },
+        {
+          "day": "2026-12-14",
+          "token_mint": "GUT5vkNzvzrgpQRYjxEzTbHczhNwVAU3MQ3ZX7kpump",
+          "pool_address": "CRy5q5VjHXmpZKkNPwnDJ7W4mKnsr2Tmg81iGNGsEXzh",
+          "symbol": "XPAY",
+          "name": "XPAY / SOL",
+          "pool_created_at": "2026-12-13T13:17:21Z",
+          "liquidity_usd_open": 73838.2435,
+          "price_usd_open": 0.0001318503385,
+          "fdv_usd_open": 127267.842637275,
+          "volume_24h_open": 2914755.07948102,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        },
+        {
+          "day": "2026-12-14",
+          "token_mint": "Fn2TnJz7xme7MkzbcYnaqktoNWaUwaFPfa97n77EzXRv",
+          "pool_address": "7MgTN8xmKnJCSnjJEbzatfj4mCrqgSVZHDGxHRqAYnf4",
+          "symbol": "领头羊",
+          "name": "领头羊 / SOL",
+          "pool_created_at": "2026-12-13T17:41:08Z",
+          "liquidity_usd_open": 83030.6554,
+          "price_usd_open": 0.000230109371,
+          "fdv_usd_open": 227596.682820669,
+          "volume_24h_open": 2781039.03615161,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        },
+        {
+          "day": "2026-12-14",
+          "token_mint": "6jGVBo2nYfCmRGhKUVsfNcwdBVsqQ4RsjwgLewhym39X",
+          "pool_address": "BgkfAUTRV7B7YsAefnvqzruX27VnuHQiaHZ8us1E4xzf",
+          "symbol": "STONK",
+          "name": "STONK / SOL",
+          "pool_created_at": "2026-12-13T23:32:42Z",
+          "liquidity_usd_open": 28989.7233,
+          "price_usd_open": 0.00002092723187,
+          "fdv_usd_open": 20927.23187,
+          "volume_24h_open": 2623350.94936513,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        },
+        {
+          "day": "2026-12-14",
+          "token_mint": "A3mjxQazgH79zKJ1krjDb27qpYSDBqsL6HCEVcshaNMB",
+          "pool_address": "BiFPfV4d8gG6q6Hhk5fvBrQMV7QwyRaQWNQGQGjouUGD",
+          "symbol": "GAIA",
+          "name": "GAIA / SOL",
+          "pool_created_at": "2026-12-13T04:11:36Z",
+          "liquidity_usd_open": 25890.8637,
+          "price_usd_open": 0.00002919738783,
+          "fdv_usd_open": 29197.3878584851,
+          "volume_24h_open": 2492550.8856168,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        },
+        {
+          "day": "2026-12-14",
+          "token_mint": "CQM38KwBJiBsPDmCeH2xEQrCUvDR9trSWNNakvLEH9S4",
+          "pool_address": "JAkGDY7fCPpgjaaJ1AJCzPibToT8H6CdUWJRPM49FPYB",
+          "symbol": "UOF",
+          "name": "UOF / SOL",
+          "pool_created_at": "2026-12-13T02:22:38Z",
+          "liquidity_usd_open": 112384.7927,
+          "price_usd_open": 0.00008592059659,
+          "fdv_usd_open": 85920.59659,
+          "volume_24h_open": 2462138.61705633,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        },
+        {
+          "day": "2026-12-14",
+          "token_mint": "8uNwh2gNtLBarG7nNbCE64kwkhaq8a2L5xWcf1TTJUKZ",
+          "pool_address": "CXtdmdp72dc7Mwen4gtqiPddYHQEVtvKjrjG1rhGFDS7",
+          "symbol": "BROK",
+          "name": "BROK / SOL",
+          "pool_created_at": "2026-12-14T01:46:01Z",
+          "liquidity_usd_open": 86311.4319,
+          "price_usd_open": 0.000002755659683,
+          "fdv_usd_open": 275565.964237429,
+          "volume_24h_open": 2175759.98701162,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        },
+        {
+          "day": "2026-12-14",
+          "token_mint": "GfU6MjnZagCCbfiaFbnAvVpC92D4rQntt6hHGTLypump",
+          "pool_address": "5GrAJNKmA76uMqZJw1Sw8LAQ9T6h5pjJABCGYe6Jsvtc",
+          "symbol": "ZK256",
+          "name": "ZK256 / SOL",
+          "pool_created_at": "2026-12-13T04:25:45Z",
+          "liquidity_usd_open": 11881.4307,
+          "price_usd_open": 0.00002848983686,
+          "fdv_usd_open": 27288.5109318307,
+          "volume_24h_open": 2111147.40232268,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        },
+        {
+          "day": "2026-12-14",
+          "token_mint": "pqYq8vDH9UEb3WuQfweH6jfrPZ23aoDZnFbMxpbpump",
+          "pool_address": "5aJXSYwqnKc81oaFD9JPDmfhcztRJT382tCkbxsCAde4",
+          "symbol": "UGR",
+          "name": "UGR / SOL",
+          "pool_created_at": "2026-12-13T06:31:02Z",
+          "liquidity_usd_open": 2564319.6126,
+          "price_usd_open": 1.5981153084,
+          "fdv_usd_open": 1598112281.04196,
+          "volume_24h_open": 1900560.55006224,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        },
+        {
+          "day": "2026-12-14",
+          "token_mint": "6NgayGKE2hxeE5rnTuTyJ5ghpqNabM5fWyrfVFYyjKKe",
+          "pool_address": "81P8BHNFityRL5W8pPaupMnZhW31ax2DYXsXg8pe9ueG",
+          "symbol": "领头羊",
+          "name": "领头羊 / SOL",
+          "pool_created_at": "2026-12-13T16:41:57Z",
+          "liquidity_usd_open": 77132.4801,
+          "price_usd_open": 0.0002102260084,
+          "fdv_usd_open": 210226.0084,
+          "volume_24h_open": 1725501.94165064,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        },
+        {
+          "day": "2026-12-14",
+          "token_mint": "6rSz9pv4bBiNKu8vp6o53SLH6mcLkNhoTHUgVHrZpump",
+          "pool_address": "A98T6KbEJwYEdeQu9D5xr8nXraRRhR8PrivxSZiTssFm",
+          "symbol": "BRUME",
+          "name": "BRUME / SOL",
+          "pool_created_at": "2026-12-13T11:04:06Z",
+          "liquidity_usd_open": 17417.8322,
+          "price_usd_open": 0.00006506087817,
+          "fdv_usd_open": 64599.0436797573,
+          "volume_24h_open": 1445470.99146472,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        }
+      ],
+      "models": [
+        {
+          "model_id": "gemini-3.8-flash",
+          "model_display": "Gemini 3.8 Flash",
+          "predictions": [
+            {
+              "token_mint": "pqYq8vDH9UEb3WuQfweH6jfrPZ23aoDZnFbMxpbpump",
+              "alive": true,
+              "confidence": 0.95,
+              "rationale_short": "Deep liquidity above $2.5M and solid trading volume over 20+ hours of pool life."
+            },
+            {
+              "token_mint": "J4LvZj7uHSwvCSf41V6gjza7SWJ76PfiYaw9VpcTov9r",
+              "alive": true,
+              "confidence": 0.85,
+              "rationale_short": "Substantial liquidity of $184k paired with massive $9.2M 24h volume."
+            },
+            {
+              "token_mint": "7PbTfXMab691xoWk7tB1ZVJ6rKajNYjhgM2uuspMM4UU",
+              "alive": true,
+              "confidence": 0.8,
+              "rationale_short": "Strong liquidity over $182k and very high trading activity."
+            },
+            {
+              "token_mint": "2MFw2QBwbNhSirbpXZ5YiJ98xiWKoEJRHEKCtRLrWFdH",
+              "alive": true,
+              "confidence": 0.7,
+              "rationale_short": "Healthy $149k liquidity and high volume despite being under 2 hours old."
+            },
+            {
+              "token_mint": "CdmVDVnvALLA4Wyf3k1T4Wc4GRb6rrLPJ1NtH2R7qrTh",
+              "alive": true,
+              "confidence": 0.75,
+              "rationale_short": "Extremely high $11.4M volume with robust $138k liquidity cushion."
+            },
+            {
+              "token_mint": "8LmqqvQQoq3fVCDqCwpXkZG6SAZyMdpFDDzo6DSiLR2d",
+              "alive": true,
+              "confidence": 0.68,
+              "rationale_short": "Good liquidity over $124k and active trading, though pool is very young."
+            },
+            {
+              "token_mint": "CQM38KwBJiBsPDmCeH2xEQrCUvDR9trSWNNakvLEH9S4",
+              "alive": true,
+              "confidence": 0.88,
+              "rationale_short": "Survived over 24 hours with healthy $112k liquidity and sustained volume."
+            },
+            {
+              "token_mint": "6VWFSyAPdsD2hMEiUQoQbmiR95r5QFakk3Fo6W4ojLh",
+              "alive": true,
+              "confidence": 0.82,
+              "rationale_short": "Established pool age of 14h with $109k liquidity and $5.1M volume."
+            },
+            {
+              "token_mint": "S6ov52Gb7hDaHhQbjMKbt59kfHqJDDRyPc8AJxAWDa9",
+              "alive": true,
+              "confidence": 0.86,
+              "rationale_short": "Stable 22h pool age with solid $101k liquidity and consistent volume."
+            },
+            {
+              "token_mint": "8uNwh2gNtLBarG7nNbCE64kwkhaq8a2L5xWcf1TTJUKZ",
+              "alive": true,
+              "confidence": 0.65,
+              "rationale_short": "Decent liquidity of $86k and strong volume, offset by early pool age."
+            },
+            {
+              "token_mint": "Fn2TnJz7xme7MkzbcYnaqktoNWaUwaFPfa97n77EzXRv",
+              "alive": true,
+              "confidence": 0.78,
+              "rationale_short": "Steady liquidity of $83k and multi-million volume over 9.5 hours."
+            },
+            {
+              "token_mint": "6NgayGKE2hxeE5rnTuTyJ5ghpqNabM5fWyrfVFYyjKKe",
+              "alive": true,
+              "confidence": 0.76,
+              "rationale_short": "Consistent trading activity and $77k liquidity across 10.5 hours."
+            },
+            {
+              "token_mint": "GUT5vkNzvzrgpQRYjxEzTbHczhNwVAU3MQ3ZX7kpump",
+              "alive": true,
+              "confidence": 0.79,
+              "rationale_short": "Healthy $73k liquidity and substantial volume sustained over nearly 14 hours."
+            },
+            {
+              "token_mint": "8ZmmiHB7RCjaSqZaGLzv5xZTFpbvSQ4scyqatuqDzgBa",
+              "alive": true,
+              "confidence": 0.72,
+              "rationale_short": "High volume of $5.8M and $51k liquidity at 15.4 hours of pool age."
+            },
+            {
+              "token_mint": "F7Gk2MmYS7StQn5EwQURcJCAA5t51TsEPKDPoRkkApAy",
+              "alive": true,
+              "confidence": 0.71,
+              "rationale_short": "Active volume above $5.8M and adequate liquidity near $50k at 15h age."
+            },
+            {
+              "token_mint": "6jGVBo2nYfCmRGhKUVsfNcwdBVsqQ4RsjwgLewhym39X",
+              "alive": true,
+              "confidence": 0.58,
+              "rationale_short": "Moderate liquidity of $28k with strong volume, though vulnerable at 3.6h."
+            },
+            {
+              "token_mint": "A3mjxQazgH79zKJ1krjDb27qpYSDBqsL6HCEVcshaNMB",
+              "alive": true,
+              "confidence": 0.62,
+              "rationale_short": "Survived 23 hours with steady trading despite thin $25k liquidity."
+            },
+            {
+              "token_mint": "6rSz9pv4bBiNKu8vp6o53SLH6mcLkNhoTHUgVHrZpump",
+              "alive": true,
+              "confidence": 0.55,
+              "rationale_short": "Relatively low liquidity of $17k but sustained trading over 16 hours."
+            },
+            {
+              "token_mint": "GfU6MjnZagCCbfiaFbnAvVpC92D4rQntt6hHGTLypump",
+              "alive": true,
+              "confidence": 0.52,
+              "rationale_short": "Pool has survived nearly 23h with high volume, but thin $11k liquidity."
+            },
+            {
+              "token_mint": "LiYXUtboh9BaUPX5T3eCzDmhejT5pLUbb9iTLvHJsPH",
+              "alive": false,
+              "confidence": 0.15,
+              "rationale_short": "Price collapsed to zero and liquidity drained to $5.7k within 3 hours."
+            }
+          ],
+          "commitment_tx": "iocYwPA9NbmDdprdmqbMcahHcDsyELXRiTJ5gkJNvkQdZxK2VXc8Ctcfftj69YNcBuxUHV5AsUYZtrBkwshsqti",
+          "commitment_hash": "d0329f9aa86c1b7a27470d2af56b3c579dd33f77c197a3c1b94358e32a7a0b50"
+        },
+        {
+          "model_id": "google/gemma-4-31b-it:free",
+          "model_display": "Gemma 4 31B IT",
+          "predictions": [
+            {
+              "token_mint": "pqYq8vDH9UEb3WuQfweH6jfrPZ23aoDZnFbMxpbpump",
+              "alive": true,
+              "confidence": 0.9,
+              "rationale_short": "Very high liquidity and significant pool age compared to others."
+            },
+            {
+              "token_mint": "J4LvZj7uHSwvCSf41V6gjza7SWJ76PfiYaw9VpcTov9r",
+              "alive": false,
+              "confidence": 0.3,
+              "rationale_short": "Extreme volume relative to liquidity and very young pool age."
+            },
+            {
+              "token_mint": "7PbTfXMab691xoWk7tB1ZVJ6rKajNYjhgM2uuspMM4UU",
+              "alive": false,
+              "confidence": 0.3,
+              "rationale_short": "Very young pool with volume far exceeding current liquidity."
+            },
+            {
+              "token_mint": "2MFw2QBwbNhSirbpXZ5YiJ98xiWKoEJRHEKCtRLrWFdH",
+              "alive": false,
+              "confidence": 0.2,
+              "rationale_short": "Extremely young pool (1.6h) and high volume-to-liquidity ratio."
+            },
+            {
+              "token_mint": "CdmVDVnvALLA4Wyf3k1T4Wc4GRb6rrLPJ1NtH2R7qrTh",
+              "alive": false,
+              "confidence": 0.2,
+              "rationale_short": "Very low pool age and massive volume relative to liquidity."
+            },
+            {
+              "token_mint": "8LmqqvQQoq3fVCDqCwpXkZG6SAZyMdpFDDzo6DSiLR2d",
+              "alive": false,
+              "confidence": 0.15,
+              "rationale_short": "Critical risk due to extremely low pool age (1.3h) and high volume."
+            },
+            {
+              "token_mint": "CQM38KwBJiBsPDmCeH2xEQrCUvDR9trSWNNakvLEH9S4",
+              "alive": true,
+              "confidence": 0.75,
+              "rationale_short": "Oldest pool in the set (24.8h) with stable liquidity."
+            },
+            {
+              "token_mint": "6VWFSyAPdsD2hMEiUQoQbmiR95r5QFakk3Fo6W4ojLh",
+              "alive": true,
+              "confidence": 0.65,
+              "rationale_short": "Decent pool age and healthy liquidity levels."
+            },
+            {
+              "token_mint": "S6ov52Gb7hDaHhQbjMKbt59kfHqJDDRyPc8AJxAWDa9",
+              "alive": true,
+              "confidence": 0.7,
+              "rationale_short": "Significant pool age (>22h) and reasonable liquidity."
+            },
+            {
+              "token_mint": "8uNwh2gNtLBarG7nNbCE64kwkhaq8a2L5xWcf1TTJUKZ",
+              "alive": false,
+              "confidence": 0.25,
+              "rationale_short": "Very young pool with high volume volatility."
+            },
+            {
+              "token_mint": "Fn2TnJz7xme7MkzbcYnaqktoNWaUwaFPfa97n77EzXRv",
+              "alive": true,
+              "confidence": 0.6,
+              "rationale_short": "Moderate age and liquidity; volume is sustainable."
+            },
+            {
+              "token_mint": "6NgayGKE2hxeE5rnTuTyJ5ghpqNabM5fWyrfVFYyjKKe",
+              "alive": true,
+              "confidence": 0.6,
+              "rationale_short": "Moderate age and liquidity; volume is sustainable."
+            },
+            {
+              "token_mint": "GUT5vkNzvzrgpQRYjxEzTbHczhNwVAU3MQ3ZX7kpump",
+              "alive": true,
+              "confidence": 0.6,
+              "rationale_short": "Stable pool age and moderate liquidity."
+            },
+            {
+              "token_mint": "8ZmmiHB7RCjaSqZaGLzv5xZTFpbvSQ4scyqatuqDzgBa",
+              "alive": false,
+              "confidence": 0.4,
+              "rationale_short": "High volume relative to low liquidity suggests instability."
+            },
+            {
+              "token_mint": "F7Gk2MmYS7StQn5EwQURcJCAA5t51TsEPKDPoRkkApAy",
+              "alive": false,
+              "confidence": 0.4,
+              "rationale_short": "High volume relative to low liquidity suggests instability."
+            },
+            {
+              "token_mint": "6jGVBo2nYfCmRGhKUVsfNcwdBVsqQ4RsjwgLewhym39X",
+              "alive": false,
+              "confidence": 0.2,
+              "rationale_short": "Low liquidity and very young pool age."
+            },
+            {
+              "token_mint": "A3mjxQazgH79zKJ1krjDb27qpYSDBqsL6HCEVcshaNMB",
+              "alive": true,
+              "confidence": 0.55,
+              "rationale_short": "Older pool, though liquidity is quite low."
+            },
+            {
+              "token_mint": "6rSz9pv4bBiNKu8vp6o53SLH6mcLkNhoTHUgVHrZpump",
+              "alive": false,
+              "confidence": 0.3,
+              "rationale_short": "Insufficient liquidity to sustain long-term trading."
+            },
+            {
+              "token_mint": "GfU6MjnZagCCbfiaFbnAvVpC92D4rQntt6hHGTLypump",
+              "alive": false,
+              "confidence": 0.3,
+              "rationale_short": "Liquidity is too low despite the pool age."
+            },
+            {
+              "token_mint": "LiYXUtboh9BaUPX5T3eCzDmhejT5pLUbb9iTLvHJsPH",
+              "alive": false,
+              "confidence": 0.1,
+              "rationale_short": "Critically low liquidity and very young pool age."
+            }
+          ],
+          "commitment_tx": "aXZHkb1SGbpgbVWa5vymGmv2kA2nJcJtyD42h2ZvLRA5YF9pEdGmi6CETbnXcd6VGePaeSftetmKYGPLYLaZ9jo",
+          "commitment_hash": "2a54e2d61fa760b033f30a33fc8f44773ed12722672a8ed5b82c3e283acdba15"
+        },
+        {
+          "model_id": "liquidity-rule-v1",
+          "model_display": "Liquidity Rule (control)",
+          "predictions": [
+            {
+              "token_mint": "pqYq8vDH9UEb3WuQfweH6jfrPZ23aoDZnFbMxpbpump",
+              "alive": true,
+              "confidence": 0.85,
+              "rationale_short": "Rule: opening liquidity $2564320 -> P(alive)=0.85"
+            },
+            {
+              "token_mint": "J4LvZj7uHSwvCSf41V6gjza7SWJ76PfiYaw9VpcTov9r",
+              "alive": true,
+              "confidence": 0.85,
+              "rationale_short": "Rule: opening liquidity $184236 -> P(alive)=0.85"
+            },
+            {
+              "token_mint": "7PbTfXMab691xoWk7tB1ZVJ6rKajNYjhgM2uuspMM4UU",
+              "alive": true,
+              "confidence": 0.85,
+              "rationale_short": "Rule: opening liquidity $182169 -> P(alive)=0.85"
+            },
+            {
+              "token_mint": "2MFw2QBwbNhSirbpXZ5YiJ98xiWKoEJRHEKCtRLrWFdH",
+              "alive": true,
+              "confidence": 0.85,
+              "rationale_short": "Rule: opening liquidity $149703 -> P(alive)=0.85"
+            },
+            {
+              "token_mint": "CdmVDVnvALLA4Wyf3k1T4Wc4GRb6rrLPJ1NtH2R7qrTh",
+              "alive": true,
+              "confidence": 0.85,
+              "rationale_short": "Rule: opening liquidity $138773 -> P(alive)=0.85"
+            },
+            {
+              "token_mint": "8LmqqvQQoq3fVCDqCwpXkZG6SAZyMdpFDDzo6DSiLR2d",
+              "alive": true,
+              "confidence": 0.85,
+              "rationale_short": "Rule: opening liquidity $124264 -> P(alive)=0.85"
+            },
+            {
+              "token_mint": "CQM38KwBJiBsPDmCeH2xEQrCUvDR9trSWNNakvLEH9S4",
+              "alive": true,
+              "confidence": 0.85,
+              "rationale_short": "Rule: opening liquidity $112385 -> P(alive)=0.85"
+            },
+            {
+              "token_mint": "6VWFSyAPdsD2hMEiUQoQbmiR95r5QFakk3Fo6W4ojLh",
+              "alive": true,
+              "confidence": 0.85,
+              "rationale_short": "Rule: opening liquidity $109821 -> P(alive)=0.85"
+            },
+            {
+              "token_mint": "S6ov52Gb7hDaHhQbjMKbt59kfHqJDDRyPc8AJxAWDa9",
+              "alive": true,
+              "confidence": 0.85,
+              "rationale_short": "Rule: opening liquidity $101344 -> P(alive)=0.85"
+            },
+            {
+              "token_mint": "8uNwh2gNtLBarG7nNbCE64kwkhaq8a2L5xWcf1TTJUKZ",
+              "alive": true,
+              "confidence": 0.85,
+              "rationale_short": "Rule: opening liquidity $86311 -> P(alive)=0.85"
+            },
+            {
+              "token_mint": "Fn2TnJz7xme7MkzbcYnaqktoNWaUwaFPfa97n77EzXRv",
+              "alive": true,
+              "confidence": 0.85,
+              "rationale_short": "Rule: opening liquidity $83031 -> P(alive)=0.85"
+            },
+            {
+              "token_mint": "6NgayGKE2hxeE5rnTuTyJ5ghpqNabM5fWyrfVFYyjKKe",
+              "alive": true,
+              "confidence": 0.85,
+              "rationale_short": "Rule: opening liquidity $77132 -> P(alive)=0.85"
+            },
+            {
+              "token_mint": "GUT5vkNzvzrgpQRYjxEzTbHczhNwVAU3MQ3ZX7kpump",
+              "alive": true,
+              "confidence": 0.85,
+              "rationale_short": "Rule: opening liquidity $73838 -> P(alive)=0.85"
+            },
+            {
+              "token_mint": "8ZmmiHB7RCjaSqZaGLzv5xZTFpbvSQ4scyqatuqDzgBa",
+              "alive": true,
+              "confidence": 0.85,
+              "rationale_short": "Rule: opening liquidity $51973 -> P(alive)=0.85"
+            },
+            {
+              "token_mint": "F7Gk2MmYS7StQn5EwQURcJCAA5t51TsEPKDPoRkkApAy",
+              "alive": true,
+              "confidence": 0.65,
+              "rationale_short": "Rule: opening liquidity $49192 -> P(alive)=0.65"
+            },
+            {
+              "token_mint": "6jGVBo2nYfCmRGhKUVsfNcwdBVsqQ4RsjwgLewhym39X",
+              "alive": true,
+              "confidence": 0.65,
+              "rationale_short": "Rule: opening liquidity $28990 -> P(alive)=0.65"
+            },
+            {
+              "token_mint": "A3mjxQazgH79zKJ1krjDb27qpYSDBqsL6HCEVcshaNMB",
+              "alive": true,
+              "confidence": 0.65,
+              "rationale_short": "Rule: opening liquidity $25891 -> P(alive)=0.65"
+            },
+            {
+              "token_mint": "6rSz9pv4bBiNKu8vp6o53SLH6mcLkNhoTHUgVHrZpump",
+              "alive": true,
+              "confidence": 0.65,
+              "rationale_short": "Rule: opening liquidity $17418 -> P(alive)=0.65"
+            },
+            {
+              "token_mint": "GfU6MjnZagCCbfiaFbnAvVpC92D4rQntt6hHGTLypump",
+              "alive": false,
+              "confidence": 0.35,
+              "rationale_short": "Rule: opening liquidity $11881 -> P(alive)=0.35"
+            },
+            {
+              "token_mint": "LiYXUtboh9BaUPX5T3eCzDmhejT5pLUbb9iTLvHJsPH",
+              "alive": false,
+              "confidence": 0.35,
+              "rationale_short": "Rule: opening liquidity $5725 -> P(alive)=0.35"
+            }
+          ],
+          "commitment_tx": "4vJYRZBuSua5BRUT7ZD3TPiGHNwA8XDejMMq1ALzCEgYJuq4hNXeLC3Nf8VAHvcgzN1B2niT2Rof2YFiB4HGNmSp",
+          "commitment_hash": "7bc903d042f3fd202d8cb13b2c36cb11a8ec7ed482998c2929a71201c18f7760"
+        }
+      ],
+      "outcomes": [],
+      "scores": []
+    },
+    {
       "day": "2026-12-13",
       "status": "evaluated",
       "tokens": [
@@ -1065,5 +2068,5 @@
       "scores": []
     }
   ],
-  "updated_at": "2026-12-14T09:12:54.141+07:00"
+  "updated_at": "2026-12-15T00:15:31.770+07:00"
 }
