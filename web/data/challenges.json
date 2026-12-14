@@ -2,7 +2,7 @@
   "challenges": [
     {
       "day": "2026-12-13",
-      "status": "open",
+      "status": "evaluated",
       "tokens": [
         {
           "day": "2026-12-13",
@@ -435,8 +435,117 @@
           "commitment_hash": "6456faf2dc812b59cb4516298f08fc111166d6596360b715c23b0c9629e71690"
         }
       ],
-      "outcomes": [],
-      "scores": []
+      "outcomes": [
+        {
+          "token_mint": "DvrgSSu3GgyaVUDwbCMpZX7ftR9fS1MiEwM6mncpump",
+          "alive": true,
+          "outcome_reason": "alive"
+        },
+        {
+          "token_mint": "we7rx3m7DAwF9sZ685h2dXzd81H72Jnjkeiuh6Xpump",
+          "alive": true,
+          "outcome_reason": "alive"
+        },
+        {
+          "token_mint": "AsaHiHGqJPhkDYvNuAS9qeiV2RjL5DPsajKB5hKBYqm",
+          "alive": true,
+          "outcome_reason": "alive"
+        },
+        {
+          "token_mint": "9h3RGJuV4reMdpWmohhR3A2voNhCJjcQc6Qi9sTUpump",
+          "alive": true,
+          "outcome_reason": "alive"
+        },
+        {
+          "token_mint": "Hrk7z2xTbgqRbacP127d3qRNz4ehFjNinoaNJaGvZjEQ",
+          "alive": true,
+          "outcome_reason": "alive"
+        },
+        {
+          "token_mint": "AkCACaiHxhgNS8B14KkduU59EC732T6mLBhJ8zagE8QP",
+          "alive": false,
+          "outcome_reason": "dead_liquidity"
+        },
+        {
+          "token_mint": "2aSPDYz236T8RTYK9HSfpDi74d75nCmEwn1GmcY6Y26p",
+          "alive": false,
+          "outcome_reason": "dead_liquidity"
+        },
+        {
+          "token_mint": "Ao1zgA9fKdnLC5W4mcZ8Km2VNe22QSsfgEdXrD5cVoz6",
+          "alive": false,
+          "outcome_reason": "dead_liquidity"
+        },
+        {
+          "token_mint": "Bty4ihHpFub6Sz6n53Gn1PrthrDWDz9JVZmy3XbCT6Xv",
+          "alive": true,
+          "outcome_reason": "alive"
+        },
+        {
+          "token_mint": "3yEaiiDXzAsvSkEpoksMH6UPMhoMym1bwDTfqyd4pump",
+          "alive": true,
+          "outcome_reason": "alive"
+        },
+        {
+          "token_mint": "CypuKqm7FoA7HBkSYHb6JWrndNykfms2b6KAbPNPhjrM",
+          "alive": false,
+          "outcome_reason": "dead_liquidity"
+        },
+        {
+          "token_mint": "BxmwjGr9L1M5ZtQZEMSbyHc5NKB6axTQtVXKQ1EVfUyd",
+          "alive": true,
+          "outcome_reason": "alive"
+        },
+        {
+          "token_mint": "1Wmd9p2rmhjD9s4DNwyKLbaohzLUgqPMxxejaGQfhtL",
+          "alive": false,
+          "outcome_reason": "dead_liquidity"
+        },
+        {
+          "token_mint": "CKonCoALJ76qjGDy8j4p9sJHV82HV26ZzxsFA7HHXrVY",
+          "alive": false,
+          "outcome_reason": "dead_liquidity"
+        },
+        {
+          "token_mint": "9TgEPgYkzwYHfm4fE7wuuYCqg5pAtKnb1dpq9pLgPCZZ",
+          "alive": false,
+          "outcome_reason": "dead_liquidity"
+        },
+        {
+          "token_mint": "8ZjA9NDQYwp4ekPLuiPk7K8jKvuNW7YKUiaYYDKY3QB9",
+          "alive": false,
+          "outcome_reason": "dead_liquidity"
+        },
+        {
+          "token_mint": "97FCbGhuZRr8tkAH1YK5A5rLKJXzniRA6oQWizRrETCH",
+          "alive": true,
+          "outcome_reason": "alive"
+        },
+        {
+          "token_mint": "5omBXPt7uQ45snrhyB5kTkDHPhZ3N5SdHipLkwmHWUH9",
+          "alive": true,
+          "outcome_reason": "alive"
+        },
+        {
+          "token_mint": "AejoXuZM4ATs1bv2wk8iKiBUKNoBnxnnS4bzUDPxpump",
+          "alive": true,
+          "outcome_reason": "alive"
+        },
+        {
+          "token_mint": "AUNQGCVWy4kXuaYmrpx9qgNibc3Ze2fS5oPnUTQiDBEo",
+          "alive": true,
+          "outcome_reason": "alive"
+        }
+      ],
+      "scores": [
+        {
+          "model_id": "gemini-3.8-flash",
+          "predictions_count": 20,
+          "mean_brier": 0.19085,
+          "rug_avoidance": 0.75,
+          "accuracy": 0.7
+        }
+      ]
     },
     {
       "day": "2026-12-12",
@@ -956,5 +1065,5 @@
       "scores": []
     }
   ],
-  "updated_at": "2026-12-13T22:53:51.608+07:00"
+  "updated_at": "2026-12-14T09:12:54.141+07:00"
 }

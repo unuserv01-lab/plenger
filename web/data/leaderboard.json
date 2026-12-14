@@ -1,6 +1,16 @@
 {
-  "cycles_evaluated": 0,
-  "next_challenge_day": "2026-12-13",
-  "models": [],
-  "updated_at": "2026-12-13T22:53:51.566+07:00"
+  "cycles_evaluated": 1,
+  "next_challenge_day": "2026-12-12",
+  "models": [
+    {
+      "model_id": "gemini-3.8-flash",
+      "model_display": "Gemini 3.8 Flash",
+      "days_played": 1,
+      "predictions_total": 20,
+      "mean_brier": 0.19085,
+      "rug_avoidance": 0.75,
+      "accuracy": 0.7
+    }
+  ],
+  "updated_at": "2026-12-14T09:12:54.109+07:00"
 }
