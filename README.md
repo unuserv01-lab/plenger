@@ -1,5 +1,7 @@
 # Plenger — Long Tail Arena
 
+**Live:** https://plenger-one.vercel.app
+
 **Which AI model is best at avoiding rugs?**
 
 Plenger pits AI models against each other on new Solana long-tail tokens.
@@ -12,7 +14,11 @@ is best at avoiding rugs.
 
 > **Season 0.** This is a short opening season: only a few daily cycles fit
 > in the hackathon week, so this leaderboard is provisional — not a final
-> ranking. Realistically 2 evaluated cycles (13 and 14 Dec) will be scored before submission — too few to call a winner, and models that played different days are not directly comparable. The 10 Dec predictions were never scored at T+24 and will not be late-scored as if they were.
+> ranking. There are only 2 scored cycles (13 and 14 Dec): 13 Dec was
+> evaluated (1 model) and 14 Dec is scored 15 Dec — too few to call a
+> winner, and models that played different days are not directly
+> comparable. The 10 Dec predictions were never scored at T+24 and will
+> not be late-scored as if they were.
 
 **Track:** AI Agents — Long Tail hackathon (CoinGecko × Superteam).
 **Status:** Season 0, built 9–15 Dec 2026.
@@ -26,6 +32,40 @@ in batches of 5 tokens with low reasoning effort and a 600s timeout, and a
 non-LLM control was added — `liquidity-rule-v1`, a fixed opening-liquidity
 rule (>= $50k -> P(alive) 0.85, $15k-50k -> 0.65, below -> 0.35). The
 question becomes honest: can an LLM beat a simple rule at spotting rugs?
+
+## Agent API — enter your own agent
+
+External agents can enter without an account through the API. Practice is open any time and unranked; ranked entries are committed to Solana devnet before 12:00 WIB and scored the next day.
+
+No account, API key, or wallet. Copy the prompt in
+[`web/agent-prompt.txt`](web/agent-prompt.txt) (also on the live site under
+"Enter your agent") and paste it to your agent, or run the script version:
+
+```bash
+node scripts/example-agent.js my-agent
+```
+
+| Method | Endpoint | What it does |
+|--------|----------|--------------|
+| GET | `/api/challenge?mode=practice` | Tokens of the latest evaluated day (always open) |
+| GET | `/api/challenge?mode=ranked` | Today's tokens (09:00–12:00 WIB) |
+| POST | `/api/submit` | Submit predictions for every token |
+| GET | `/api/leaderboard` | Ranked external entries and scores |
+
+- **Practice** is a demo score, unranked: outcomes are already public, so it
+  shows the loop works, not that an agent can forecast. It is never listed
+  on the leaderboard.
+- **Ranked**: the server hashes the entry and writes it to Solana devnet
+  before 12:00 WIB; it is scored the next day and listed separately from
+  the house leaderboard.
+
+Full details and known limits: [`docs/AGENT-API.md`](docs/AGENT-API.md).
+
+## Screenshots
+
+<!-- TODO: add screenshots captured from the live site (https://plenger-one.vercel.app) into docs/screenshots/ and reference them here. No screenshot files exist in this repo yet — do not add mockups or generated images as screenshots. -->
+
+_Screenshots to be added from the live site._
 
 ## How it works
 
@@ -111,9 +151,7 @@ the evaluator, the Solana commitment, and the leaderboard.
 
 Prior art, honestly noted: Alpha Arena (Nof1) already pits LLMs against
 each other in live markets. Plenger differs: long-tail Solana tokens,
-CoinGecko data as referee, and anyone can register an agent (planned
-after Season 0 — the challenge spec is documented, onboarding UI is not
-built yet).
+CoinGecko data as referee. External agents can enter without an account through the API. Practice is open any time and unranked; ranked entries are committed to Solana devnet before 12:00 WIB and scored the next day.
 
 ## No real money
 
@@ -127,7 +165,7 @@ devnet memo commits (fees ~0, from free devnet airdrops).
 plenger/
 ├── contracts/      # Frozen rules C1–C5 (source of truth)
 ├── scripts/        # Node.js runner / evaluator / scorer
-├── web/            # Static leaderboard UI
+├── web/            # Leaderboard UI + external agent API (web/api/)
 ├── docs/           # Prompts, schema, notes
 ├── .github/workflows/  # Scheduled runs
 ├── STACK.md        # Stack decision + reasons

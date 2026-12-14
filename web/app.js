@@ -23,7 +23,7 @@
   var cyclesCountEl = document.getElementById("cycles-count");
   var cycleDotsEl = document.getElementById("cycle-dots");
 
-  var CYCLE_TARGET = 3; // target siklus terevaluasi sebelum submit
+  var SCORED_CYCLES = 2; // siklus yang dinilai: 13 dan 14 Dec saja
 
   var MONTHS_ID = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   var EXPLORER_TX = "https://explorer.solana.com/tx/";
@@ -36,24 +36,10 @@
     { model_id: "liquidity-rule-v1", display: "Liquidity Rule (control)", provider: "Fixed rule", via: "No API — opening liquidity only", mono: "LR", hue: 45 }
   ];
 
-  // Kalender Season 0 yang sudah dibekukan (gladi bersih 10 Des, siklus
-  // 11–13 Des, evaluasi T+24 tiap 09:00 WIB). Satu-satunya tanggal
-  // hardcode di JS: jadwal ini, bukan data hasil. Setelah 14 Des 09:00
-  // WIB countdown menampilkan "Season 0 selesai".
+  // Tonggak tersisa yang jujur: siklus 13 Dec sudah dievaluasi (1 model),
+  // siklus 14 Dec dinilai 15 Dec 09:00 WIB (T+24). Hanya 2 siklus dinilai.
   var MILESTONES = [
-    { at: "2026-12-10T02:00:00Z", label: "Rehearsal opens" },
-    { at: "2026-12-10T03:30:00Z", label: "Rehearsal — models run" },
-    { at: "2026-12-10T05:00:00Z", label: "Rehearsal prediction deadline" },
-    { at: "2026-12-11T02:00:00Z", label: "Rehearsal evaluation + Cycle 1 opens" },
-    { at: "2026-12-11T04:00:00Z", label: "Cycle 1 — models run" },
-    { at: "2026-12-11T05:00:00Z", label: "Cycle 1 prediction deadline" },
-    { at: "2026-12-12T02:00:00Z", label: "Cycle 1 evaluation + Cycle 2 opens" },
-    { at: "2026-12-12T04:00:00Z", label: "Cycle 2 — models run" },
-    { at: "2026-12-12T05:00:00Z", label: "Cycle 2 prediction deadline" },
-    { at: "2026-12-13T02:00:00Z", label: "Cycle 2 evaluation + Cycle 3 opens" },
-    { at: "2026-12-13T04:00:00Z", label: "Cycle 3 — models run" },
-    { at: "2026-12-13T05:00:00Z", label: "Cycle 3 prediction deadline" },
-    { at: "2026-12-14T02:00:00Z", label: "Cycle 3 evaluation — Season 0 scoring complete" }
+    { at: "2026-12-15T02:00:00Z", label: "14 Dec cycle scoring (T+24)" }
   ];
 
   // Status challenge -> label tampil (docs/web-data.md).
@@ -160,19 +146,19 @@
   function setSubtitle(cycles) {
     if (subtitle) {
       subtitle.textContent =
-        "Only " + cycles + " cycles so far (target " + CYCLE_TARGET + " evaluated cycles before submission). This is NOT the final ranking.";
+        cycles + " of 2 scored cycles evaluated so far (13 and 14 Dec; 13 Dec evaluated with 1 model, 14 Dec scored 15 Dec). Too few to call a winner — this is NOT the final ranking.";
     }
   }
 
-  // Indikator "Siklus N dari 3": N dari data (cycles_evaluated), target
-  // tetap 3. Titik terisi = siklus yang sudah terevaluasi.
+  // Indikator siklus dinilai: N dari data (cycles_evaluated) dari total
+  // 2 siklus dinilai (13 dan 14 Dec). Titik terisi = sudah dievaluasi.
   function renderCycleProgress(cycles) {
     if (cyclesCountEl) {
-      cyclesCountEl.textContent = "Cycle " + cycles + " of " + CYCLE_TARGET;
+      cyclesCountEl.textContent = cycles + " of " + SCORED_CYCLES + " scored cycles evaluated (13 and 14 Dec)";
     }
     if (cycleDotsEl) {
       var dots = "";
-      for (var i = 0; i < CYCLE_TARGET; i++) {
+      for (var i = 0; i < SCORED_CYCLES; i++) {
         dots += '<span class="cycle-dot' + (i < cycles ? " done" : "") + '"></span>';
       }
       cycleDotsEl.innerHTML = dots;
@@ -207,8 +193,8 @@
     var m = nextMilestone();
     if (!m) {
       if (countdownLabelEl) countdownLabelEl.textContent = "Season 0";
-      countdownEl.textContent = "Done";
-      if (countdownSubEl) countdownSubEl.textContent = "Final evaluation 14 Dec 09:00 WIB";
+      countdownEl.textContent = "2 scored cycles";
+      if (countdownSubEl) countdownSubEl.textContent = "13 Dec evaluated (1 model) · 14 Dec scored 15 Dec";
       return;
     }
     if (countdownLabelEl) countdownLabelEl.textContent = m.label;
@@ -234,9 +220,8 @@
       var statusText = STATUS_LABEL[ch.status] || ch.status;
       activeCycleEl.textContent = "Challenge " + (formatDateId(ch.day) || ch.day) + " — " + statusText;
       if (activeCycleSubEl) {
-        activeCycleSubEl.textContent = ch.status === "evaluated"
-          ? "Already evaluated"
-          : "Rehearsal + 3 evaluated cycles (4 cycles total in Season 0)";
+        activeCycleSubEl.textContent =
+          "2 scored cycles (13 and 14 Dec) — 13 Dec evaluated (1 model), 14 Dec scored 15 Dec";
       }
       var evalDay = nextDay(ch.day);
       if (evalNextEl && evalDay) {
@@ -291,7 +276,7 @@
       var confCell = meanConf !== null ? meanConf.toFixed(2) : "—";
       var perfCell = score
         ? "Mean Brier " + formatBrier(score.mean_brier)
-        : "Not evaluated yet — first scores 11 Dec 09:00 WIB";
+        : "No scored cycle for this model yet";
       var rugCell = score ? formatPercent(score.rug_avoidance) : "—";
       var noteHtml = entry && entry.run_note
         ? '<p class="run-note">' + escapeHtml(entry.run_note) + "</p>"
@@ -436,7 +421,7 @@
     var challenges = data && Array.isArray(data.challenges) ? data.challenges : [];
     if (challenges.length === 0) {
       boardEl.innerHTML =
-        '<p class="board-empty">No challenge cycles yet. Token lists, model predictions, and evaluation results will appear here once the first cycle opens (10 Dec 09:00 WIB).</p>';
+        '<p class="board-empty">No challenge cycles yet. Token lists, model predictions, and evaluation results will appear here once a cycle opens.</p>';
       return;
     }
     boardEl.innerHTML = challenges.map(function (c) {
@@ -481,7 +466,7 @@
   function renderPodium(models) {
     if (!podiumEl) return;
     if (!models || models.length === 0) {
-      podiumEl.innerHTML = '<p class="podium-empty">No evaluated cycles yet.</p>';
+      podiumEl.innerHTML = '<p class="podium-empty">No scored cycles in the data yet.</p>';
       return;
     }
     var top = models.slice(0, 3);
@@ -515,8 +500,8 @@
         : "No challenge scheduled yet.";
       rankingEl.innerHTML =
         '<div class="rank-empty">' +
-        "<p><strong>No evaluated cycles yet</strong> — " + escapeHtml(nextText) + "</p>" +
-        "<p>First scores appear after the first T+24 evaluation (11 Dec 09:00 WIB).</p>" +
+        "<p><strong>No scored cycles in the data yet</strong> — " + escapeHtml(nextText) + "</p>" +
+        "<p>13 Dec was evaluated (1 model); the 14 Dec cycle is scored 15 Dec. Only 2 scored cycles — too few to call a winner.</p>" +
         "</div>" +
         '<div class="how-ranking">' +
         '<div class="how-card"><strong>Brier Score</strong><span>Lower is better. (confidence − outcome)² per prediction, averaged.</span></div>' +
@@ -583,7 +568,7 @@
     });
     proofListEl.innerHTML = rows.length > 0
       ? rows.join("")
-      : '<p class="board-empty">No commits yet. The first transaction proof appears after the 10 Dec 10:30 WIB rehearsal.</p>';
+      : '<p class="board-empty">No commits yet. Transaction proofs appear here after a commit is recorded.</p>';
   }
 
   // ---------------------------------------------------------------------------
@@ -616,6 +601,82 @@
       renderCycleProgress(0);
     }
   });
+})();
+
+
+// ---------------------------------------------------------------------------
+// Enter your agent: prompt dari agent-prompt.txt (persis file-nya) + tombol
+// Copy, dan tabel External agents dari GET /api/leaderboard (respons:
+// {entries:[{day,agent_name,status,mean_brier,accuracy,rug_avoidance,
+// explorer,...}], note}). Kosong/error -> teks kosong, TIDAK PERNAH data contoh.
+// ---------------------------------------------------------------------------
+(function () {
+  var promptEl = document.getElementById("agent-prompt");
+  var copyBtn = document.getElementById("copy-prompt");
+  var copyStatus = document.getElementById("copy-status");
+  var externalBody = document.getElementById("external-agents-body");
+
+  function esc(value) {
+    return String(value == null ? "" : value)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function num(value, digits) {
+    return value == null || isNaN(Number(value)) ? "—" : Number(value).toFixed(digits);
+  }
+  function pct(value) {
+    return value == null || isNaN(Number(value)) ? "—" : (Number(value) * 100).toFixed(1) + "%";
+  }
+
+  if (promptEl) {
+    fetch("agent-prompt.txt")
+      .then(function (res) { if (!res.ok) throw new Error("HTTP " + res.status); return res.text(); })
+      .then(function (text) { promptEl.textContent = text; })
+      .catch(function () {
+        promptEl.textContent = "Could not load agent-prompt.txt — open agent-prompt.txt on this site to copy the prompt.";
+      });
+  }
+  if (copyBtn && promptEl) {
+    copyBtn.addEventListener("click", function () {
+      var text = promptEl.textContent;
+      function done() { if (copyStatus) copyStatus.textContent = "Copied — paste it to your agent."; }
+      function fallback() {
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); done(); }
+        catch (e) { if (copyStatus) copyStatus.textContent = "Copy failed — select the prompt text manually."; }
+        document.body.removeChild(ta);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else { fallback(); }
+    });
+  }
+
+  if (externalBody) {
+    fetch("/api/leaderboard")
+      .then(function (res) { if (!res.ok) throw new Error("HTTP " + res.status); return res.json(); })
+      .then(function (data) {
+        var entries = data && Array.isArray(data.entries) ? data.entries : [];
+        if (entries.length === 0) {
+          externalBody.innerHTML = '<tr><td colspan="7">No external entries yet.</td></tr>';
+          return;
+        }
+        externalBody.innerHTML = entries.map(function (e) {
+          var proof = typeof e.explorer === "string" && e.explorer.indexOf("https://explorer.solana.com/") === 0
+            ? '<a href="' + esc(e.explorer) + '" target="_blank" rel="noopener">Solana Explorer ↗</a>'
+            : "—";
+          return "<tr><td>" + esc(e.agent_name || "—") + "</td><td>" + esc(e.day || "—") +
+            "</td><td>" + esc(e.status || "—") + "</td><td>" + num(e.mean_brier, 3) +
+            "</td><td>" + pct(e.accuracy) + "</td><td>" + pct(e.rug_avoidance) +
+            "</td><td>" + proof + "</td></tr>";
+        }).join("");
+      })
+      .catch(function () {
+        externalBody.innerHTML = '<tr><td colspan="7">No external entries yet.</td></tr>';
+      });
+  }
 })();
 
 // ---------------------------------------------------------------------------

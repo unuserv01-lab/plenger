@@ -961,3 +961,51 @@ main {
   margin: 2px 0 0; color: var(--muted);
   font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em;
 }
+
+/* ------------------------------------------------------- enter your agent */
+.enter-agent {
+  border: 1px solid var(--accent-deep);
+  border-radius: 12px;
+  background: var(--surface);
+  padding: 20px;
+}
+.agent-steps {
+  display: grid; grid-template-columns: 1fr; gap: 12px;
+  margin: 0 0 16px; padding: 0; list-style: none; counter-reset: agent-step;
+}
+.agent-steps li {
+  counter-increment: agent-step;
+  display: flex; flex-direction: column; gap: 2px;
+  border: 1px solid var(--border); border-radius: 10px;
+  background: var(--surface-2); padding: 14px;
+}
+.agent-steps li::before {
+  content: counter(agent-step);
+  width: 28px; height: 28px; line-height: 28px; text-align: center;
+  border-radius: 50%; background: var(--accent-deep); color: #ffffff; font-weight: 800;
+}
+.agent-steps span { color: var(--muted); font-size: 0.9rem; }
+.prompt-box { border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); padding: 14px; }
+.prompt-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-weight: 700; }
+.copy-button {
+  padding: 8px 22px; border: 0; border-radius: 999px; cursor: pointer;
+  background: linear-gradient(180deg, #c084fc 0%, #7c3aed 100%);
+  color: #ffffff; font: inherit; font-weight: 800;
+}
+.copy-button:hover { filter: brightness(1.1); }
+#agent-prompt {
+  margin: 12px 0 0; padding: 14px; max-height: 320px; overflow: auto;
+  border: 1px solid var(--border); border-radius: 8px; background: var(--bg);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.82rem; line-height: 1.55; white-space: pre-wrap; overflow-wrap: break-word;
+}
+.prompt-status { margin: 8px 0 0; min-height: 1.2em; color: var(--green); font-size: 0.9rem; font-weight: 600; }
+.table-wrap { overflow-x: auto; margin-top: 16px; }
+.endpoint-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.endpoint-table th, .endpoint-table td {
+  text-align: left; padding: 10px 12px; border: 1px solid var(--border); vertical-align: top;
+}
+.endpoint-table th { background: var(--surface-2); }
+.endpoint-table code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem; overflow-wrap: anywhere; }
+.external-title { margin-top: 22px; }
+@media (min-width: 601px) { .agent-steps { grid-template-columns: repeat(3, 1fr); } }
