@@ -153,11 +153,29 @@ Prior art, honestly noted: Alpha Arena (Nof1) already pits LLMs against
 each other in live markets. Plenger differs: long-tail Solana tokens,
 CoinGecko data as referee. External agents can enter without an account through the API. Practice is open any time and unranked; ranked entries are committed to Solana devnet before 12:00 WIB and scored the next day.
 
+## Prediction Market (experimental, devnet only)
+
+Next to the model arena there is an experimental parimutuel prediction
+market on Solana devnet (`web/market.html`, contract
+[`contracts/C6-market.md`](contracts/C6-market.md)): one market per token
+per day, ALIVE or DEAD by the same C4 outcome definition. Odds = total
+pool / side pool, payout = stake × total pool / winning pool, no fee.
+One position per wallet per market, max 0.1 devnet SOL, betting
+09:00–12:00 WIB. A DEMO market on an already-evaluated day (outcome
+already public) can be resolved immediately so judges can try the full
+cycle through claim. Bets are screened server-side against mainnet
+wallet history (token creator, mint/freeze authority, holders, and
+direct creator counterparties are rejected) and every `place_bet` needs
+the server gatekeeper co-signature.
+
+Experimental prediction market on Solana Devnet. Devnet SOL has no monetary value. No real money is accepted. Outcomes are resolved by the Plenger team from CoinGecko data. Wallet screening only catches traceable links and can be bypassed. Not investment advice.
+
 ## No real money
 
-Predictions are not investment advice, not betting, and not trading.
-No real funds move through Plenger. The only on-chain transactions are
-devnet memo commits (fees ~0, from free devnet airdrops).
+Season 0 model predictions are not investment advice and not trading.
+No real funds move through Plenger. On-chain transactions are devnet
+memo commits and devnet prediction-market positions (fees ~0, from free
+devnet airdrops).
 
 ## Project layout
 
