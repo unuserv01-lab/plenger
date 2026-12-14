@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plenger — Prediction Market (Devnet)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main style="max-width:960px;margin:0 auto;padding:24px 16px">
+  <h1>Prediction Market</h1>
+  <p>One market per token per day: will it still be <strong>ALIVE</strong> after
+  24 hours, or <strong>DEAD</strong>? Parimutuel pools on Solana devnet.
+  Odds = total pool / side pool. Payout = stake × total pool / winning pool.
+  No fee. One position per wallet per market, max 0.1 SOL.
+  Betting runs 09:00–12:00 WIB.</p>
+  <p role="note" style="border:1px solid currentColor;padding:12px">
+  Experimental prediction market on Solana Devnet. Devnet SOL has no monetary value. No real money is accepted. Outcomes are resolved by the Plenger team from CoinGecko data. Wallet screening only catches traceable links and can be bypassed. Not investment advice.
+  </p>
+  <p><button id="connect">Connect Phantom (devnet)</button>
+  <span id="wallet"></span></p>
+  <p id="status"></p>
+
+  <h2>Today's markets</h2>
+  <div id="markets">Loading…</div>
+
+  <h2>DEMO market</h2>
+  <p>Demo markets use a token from an already-evaluated day. The outcome is
+  already public, and the market can be resolved immediately so you can try
+  the full cycle through claim.</p>
+  <div id="demo-markets">Loading…</div>
+
+  <p><a href="index.html">← Back to the arena</a></p>
+</main>
+<script src="https://unpkg.com/@solana/web3.js@1.98.0/lib/index.iife.min.js"></script>
+<script src="market.js"></script>
+</body>
+</html>

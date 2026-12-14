@@ -17,3 +17,7 @@ Thumbs.db
 # Logs
 *.log
 logs/
+
+# Anchor build output
+target/
+.anchor/

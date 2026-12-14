@@ -1,0 +1,10 @@
+[features]
+seeds = false
+skip-lint = false
+
+[programs.devnet]
+plenger_market = "FZnxhGecp68K2iaRCBRXNtzpTYNtuX8bQS8AnM9w4ysj"
+
+[provider]
+cluster = "devnet"
+wallet = "~/.secrets/plenger-market/authority-keypair.json"
