@@ -1,0 +1,7 @@
+{
+  "name": "plenger-web",
+  "private": true,
+  "type": "commonjs",
+  "engines": { "node": "22.x" },
+  "dependencies": { "@solana/web3.js": "^1.98.0" }
+}
