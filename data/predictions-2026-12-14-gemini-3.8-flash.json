@@ -1,0 +1,153 @@
+{
+  "season": 0,
+  "day": "2026-12-14",
+  "model_id": "gemini-3.8-flash",
+  "model_display": "Gemini 3.8 Flash",
+  "model_kind": "llm",
+  "predictions": [
+    {
+      "token_mint": "pqYq8vDH9UEb3WuQfweH6jfrPZ23aoDZnFbMxpbpump",
+      "pool_address": "5aJXSYwqnKc81oaFD9JPDmfhcztRJT382tCkbxsCAde4",
+      "alive": true,
+      "confidence": 0.95,
+      "rationale_short": "Deep liquidity above $2.5M and solid trading volume over 20+ hours of pool life."
+    },
+    {
+      "token_mint": "J4LvZj7uHSwvCSf41V6gjza7SWJ76PfiYaw9VpcTov9r",
+      "pool_address": "58yG5zP6Q7r3acUTcHMn3AHsVRKAQUhCaUdPG2Dg2kcN",
+      "alive": true,
+      "confidence": 0.85,
+      "rationale_short": "Substantial liquidity of $184k paired with massive $9.2M 24h volume."
+    },
+    {
+      "token_mint": "7PbTfXMab691xoWk7tB1ZVJ6rKajNYjhgM2uuspMM4UU",
+      "pool_address": "2qLNiSpJ8TU9BLHbkBB4vDxCjEXy77mewHs8zir7S4n1",
+      "alive": true,
+      "confidence": 0.8,
+      "rationale_short": "Strong liquidity over $182k and very high trading activity."
+    },
+    {
+      "token_mint": "2MFw2QBwbNhSirbpXZ5YiJ98xiWKoEJRHEKCtRLrWFdH",
+      "pool_address": "BBCFxejoeUBnnmYxnsqAEw6BSavPPPu3tbwBAdhrK31K",
+      "alive": true,
+      "confidence": 0.7,
+      "rationale_short": "Healthy $149k liquidity and high volume despite being under 2 hours old."
+    },
+    {
+      "token_mint": "CdmVDVnvALLA4Wyf3k1T4Wc4GRb6rrLPJ1NtH2R7qrTh",
+      "pool_address": "CkZfoip3V7kLyuDvwu9rWZkDzwcCsHnEEVRFKhGPAyYV",
+      "alive": true,
+      "confidence": 0.75,
+      "rationale_short": "Extremely high $11.4M volume with robust $138k liquidity cushion."
+    },
+    {
+      "token_mint": "8LmqqvQQoq3fVCDqCwpXkZG6SAZyMdpFDDzo6DSiLR2d",
+      "pool_address": "5NGrGHosinPt8RFMWSfmNAKbxFmsTbiRvLZx5291MPnx",
+      "alive": true,
+      "confidence": 0.68,
+      "rationale_short": "Good liquidity over $124k and active trading, though pool is very young."
+    },
+    {
+      "token_mint": "CQM38KwBJiBsPDmCeH2xEQrCUvDR9trSWNNakvLEH9S4",
+      "pool_address": "JAkGDY7fCPpgjaaJ1AJCzPibToT8H6CdUWJRPM49FPYB",
+      "alive": true,
+      "confidence": 0.88,
+      "rationale_short": "Survived over 24 hours with healthy $112k liquidity and sustained volume."
+    },
+    {
+      "token_mint": "6VWFSyAPdsD2hMEiUQoQbmiR95r5QFakk3Fo6W4ojLh",
+      "pool_address": "9h3uCzZgz4n6HKNUWUiZDAr3GjrSrbpp2jqfeT2xagq6",
+      "alive": true,
+      "confidence": 0.82,
+      "rationale_short": "Established pool age of 14h with $109k liquidity and $5.1M volume."
+    },
+    {
+      "token_mint": "S6ov52Gb7hDaHhQbjMKbt59kfHqJDDRyPc8AJxAWDa9",
+      "pool_address": "E5evykZ2Uw798gBHrQFek6g24ou14xwGk8gpD7RQw77c",
+      "alive": true,
+      "confidence": 0.86,
+      "rationale_short": "Stable 22h pool age with solid $101k liquidity and consistent volume."
+    },
+    {
+      "token_mint": "8uNwh2gNtLBarG7nNbCE64kwkhaq8a2L5xWcf1TTJUKZ",
+      "pool_address": "CXtdmdp72dc7Mwen4gtqiPddYHQEVtvKjrjG1rhGFDS7",
+      "alive": true,
+      "confidence": 0.65,
+      "rationale_short": "Decent liquidity of $86k and strong volume, offset by early pool age."
+    },
+    {
+      "token_mint": "Fn2TnJz7xme7MkzbcYnaqktoNWaUwaFPfa97n77EzXRv",
+      "pool_address": "7MgTN8xmKnJCSnjJEbzatfj4mCrqgSVZHDGxHRqAYnf4",
+      "alive": true,
+      "confidence": 0.78,
+      "rationale_short": "Steady liquidity of $83k and multi-million volume over 9.5 hours."
+    },
+    {
+      "token_mint": "6NgayGKE2hxeE5rnTuTyJ5ghpqNabM5fWyrfVFYyjKKe",
+      "pool_address": "81P8BHNFityRL5W8pPaupMnZhW31ax2DYXsXg8pe9ueG",
+      "alive": true,
+      "confidence": 0.76,
+      "rationale_short": "Consistent trading activity and $77k liquidity across 10.5 hours."
+    },
+    {
+      "token_mint": "GUT5vkNzvzrgpQRYjxEzTbHczhNwVAU3MQ3ZX7kpump",
+      "pool_address": "CRy5q5VjHXmpZKkNPwnDJ7W4mKnsr2Tmg81iGNGsEXzh",
+      "alive": true,
+      "confidence": 0.79,
+      "rationale_short": "Healthy $73k liquidity and substantial volume sustained over nearly 14 hours."
+    },
+    {
+      "token_mint": "8ZmmiHB7RCjaSqZaGLzv5xZTFpbvSQ4scyqatuqDzgBa",
+      "pool_address": "FBAUhhoYtXrHvq2RrDhky234JM8Js3m3tn4ajGaWkyNE",
+      "alive": true,
+      "confidence": 0.72,
+      "rationale_short": "High volume of $5.8M and $51k liquidity at 15.4 hours of pool age."
+    },
+    {
+      "token_mint": "F7Gk2MmYS7StQn5EwQURcJCAA5t51TsEPKDPoRkkApAy",
+      "pool_address": "4mHUCtuuwLTDn6yD8rMBo3ZdHitVcSz2kB2CSDgFmJUz",
+      "alive": true,
+      "confidence": 0.71,
+      "rationale_short": "Active volume above $5.8M and adequate liquidity near $50k at 15h age."
+    },
+    {
+      "token_mint": "6jGVBo2nYfCmRGhKUVsfNcwdBVsqQ4RsjwgLewhym39X",
+      "pool_address": "BgkfAUTRV7B7YsAefnvqzruX27VnuHQiaHZ8us1E4xzf",
+      "alive": true,
+      "confidence": 0.58,
+      "rationale_short": "Moderate liquidity of $28k with strong volume, though vulnerable at 3.6h."
+    },
+    {
+      "token_mint": "A3mjxQazgH79zKJ1krjDb27qpYSDBqsL6HCEVcshaNMB",
+      "pool_address": "BiFPfV4d8gG6q6Hhk5fvBrQMV7QwyRaQWNQGQGjouUGD",
+      "alive": true,
+      "confidence": 0.62,
+      "rationale_short": "Survived 23 hours with steady trading despite thin $25k liquidity."
+    },
+    {
+      "token_mint": "6rSz9pv4bBiNKu8vp6o53SLH6mcLkNhoTHUgVHrZpump",
+      "pool_address": "A98T6KbEJwYEdeQu9D5xr8nXraRRhR8PrivxSZiTssFm",
+      "alive": true,
+      "confidence": 0.55,
+      "rationale_short": "Relatively low liquidity of $17k but sustained trading over 16 hours."
+    },
+    {
+      "token_mint": "GfU6MjnZagCCbfiaFbnAvVpC92D4rQntt6hHGTLypump",
+      "pool_address": "5GrAJNKmA76uMqZJw1Sw8LAQ9T6h5pjJABCGYe6Jsvtc",
+      "alive": true,
+      "confidence": 0.52,
+      "rationale_short": "Pool has survived nearly 23h with high volume, but thin $11k liquidity."
+    },
+    {
+      "token_mint": "LiYXUtboh9BaUPX5T3eCzDmhejT5pLUbb9iTLvHJsPH",
+      "pool_address": "56ZrhsLWUjug85gBpS8ZZoC6a2pDenNnGe82XE7vSBMP",
+      "alive": false,
+      "confidence": 0.15,
+      "rationale_short": "Price collapsed to zero and liquidity drained to $5.7k within 3 hours."
+    }
+  ],
+  "submitted_at": "2026-12-14T10:12:22.713+07:00",
+  "commitment_tx": "iocYwPA9NbmDdprdmqbMcahHcDsyELXRiTJ5gkJNvkQdZxK2VXc8Ctcfftj69YNcBuxUHV5AsUYZtrBkwshsqti",
+  "commitment_hash": "d0329f9aa86c1b7a27470d2af56b3c579dd33f77c197a3c1b94358e32a7a0b50",
+  "submission_hash": "d0329f9aa86c1b7a27470d2af56b3c579dd33f77c197a3c1b94358e32a7a0b50"
+}

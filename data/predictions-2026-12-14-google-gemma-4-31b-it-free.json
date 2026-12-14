@@ -1,0 +1,153 @@
+{
+  "season": 0,
+  "day": "2026-12-14",
+  "model_id": "google/gemma-4-31b-it:free",
+  "model_display": "Gemma 4 31B IT",
+  "model_kind": "llm",
+  "predictions": [
+    {
+      "token_mint": "pqYq8vDH9UEb3WuQfweH6jfrPZ23aoDZnFbMxpbpump",
+      "pool_address": "5aJXSYwqnKc81oaFD9JPDmfhcztRJT382tCkbxsCAde4",
+      "alive": true,
+      "confidence": 0.9,
+      "rationale_short": "Very high liquidity and significant pool age compared to others."
+    },
+    {
+      "token_mint": "J4LvZj7uHSwvCSf41V6gjza7SWJ76PfiYaw9VpcTov9r",
+      "pool_address": "58yG5zP6Q7r3acUTcHMn3AHsVRKAQUhCaUdPG2Dg2kcN",
+      "alive": false,
+      "confidence": 0.3,
+      "rationale_short": "Extreme volume relative to liquidity and very young pool age."
+    },
+    {
+      "token_mint": "7PbTfXMab691xoWk7tB1ZVJ6rKajNYjhgM2uuspMM4UU",
+      "pool_address": "2qLNiSpJ8TU9BLHbkBB4vDxCjEXy77mewHs8zir7S4n1",
+      "alive": false,
+      "confidence": 0.3,
+      "rationale_short": "Very young pool with volume far exceeding current liquidity."
+    },
+    {
+      "token_mint": "2MFw2QBwbNhSirbpXZ5YiJ98xiWKoEJRHEKCtRLrWFdH",
+      "pool_address": "BBCFxejoeUBnnmYxnsqAEw6BSavPPPu3tbwBAdhrK31K",
+      "alive": false,
+      "confidence": 0.2,
+      "rationale_short": "Extremely young pool (1.6h) and high volume-to-liquidity ratio."
+    },
+    {
+      "token_mint": "CdmVDVnvALLA4Wyf3k1T4Wc4GRb6rrLPJ1NtH2R7qrTh",
+      "pool_address": "CkZfoip3V7kLyuDvwu9rWZkDzwcCsHnEEVRFKhGPAyYV",
+      "alive": false,
+      "confidence": 0.2,
+      "rationale_short": "Very low pool age and massive volume relative to liquidity."
+    },
+    {
+      "token_mint": "8LmqqvQQoq3fVCDqCwpXkZG6SAZyMdpFDDzo6DSiLR2d",
+      "pool_address": "5NGrGHosinPt8RFMWSfmNAKbxFmsTbiRvLZx5291MPnx",
+      "alive": false,
+      "confidence": 0.15,
+      "rationale_short": "Critical risk due to extremely low pool age (1.3h) and high volume."
+    },
+    {
+      "token_mint": "CQM38KwBJiBsPDmCeH2xEQrCUvDR9trSWNNakvLEH9S4",
+      "pool_address": "JAkGDY7fCPpgjaaJ1AJCzPibToT8H6CdUWJRPM49FPYB",
+      "alive": true,
+      "confidence": 0.75,
+      "rationale_short": "Oldest pool in the set (24.8h) with stable liquidity."
+    },
+    {
+      "token_mint": "6VWFSyAPdsD2hMEiUQoQbmiR95r5QFakk3Fo6W4ojLh",
+      "pool_address": "9h3uCzZgz4n6HKNUWUiZDAr3GjrSrbpp2jqfeT2xagq6",
+      "alive": true,
+      "confidence": 0.65,
+      "rationale_short": "Decent pool age and healthy liquidity levels."
+    },
+    {
+      "token_mint": "S6ov52Gb7hDaHhQbjMKbt59kfHqJDDRyPc8AJxAWDa9",
+      "pool_address": "E5evykZ2Uw798gBHrQFek6g24ou14xwGk8gpD7RQw77c",
+      "alive": true,
+      "confidence": 0.7,
+      "rationale_short": "Significant pool age (>22h) and reasonable liquidity."
+    },
+    {
+      "token_mint": "8uNwh2gNtLBarG7nNbCE64kwkhaq8a2L5xWcf1TTJUKZ",
+      "pool_address": "CXtdmdp72dc7Mwen4gtqiPddYHQEVtvKjrjG1rhGFDS7",
+      "alive": false,
+      "confidence": 0.25,
+      "rationale_short": "Very young pool with high volume volatility."
+    },
+    {
+      "token_mint": "Fn2TnJz7xme7MkzbcYnaqktoNWaUwaFPfa97n77EzXRv",
+      "pool_address": "7MgTN8xmKnJCSnjJEbzatfj4mCrqgSVZHDGxHRqAYnf4",
+      "alive": true,
+      "confidence": 0.6,
+      "rationale_short": "Moderate age and liquidity; volume is sustainable."
+    },
+    {
+      "token_mint": "6NgayGKE2hxeE5rnTuTyJ5ghpqNabM5fWyrfVFYyjKKe",
+      "pool_address": "81P8BHNFityRL5W8pPaupMnZhW31ax2DYXsXg8pe9ueG",
+      "alive": true,
+      "confidence": 0.6,
+      "rationale_short": "Moderate age and liquidity; volume is sustainable."
+    },
+    {
+      "token_mint": "GUT5vkNzvzrgpQRYjxEzTbHczhNwVAU3MQ3ZX7kpump",
+      "pool_address": "CRy5q5VjHXmpZKkNPwnDJ7W4mKnsr2Tmg81iGNGsEXzh",
+      "alive": true,
+      "confidence": 0.6,
+      "rationale_short": "Stable pool age and moderate liquidity."
+    },
+    {
+      "token_mint": "8ZmmiHB7RCjaSqZaGLzv5xZTFpbvSQ4scyqatuqDzgBa",
+      "pool_address": "FBAUhhoYtXrHvq2RrDhky234JM8Js3m3tn4ajGaWkyNE",
+      "alive": false,
+      "confidence": 0.4,
+      "rationale_short": "High volume relative to low liquidity suggests instability."
+    },
+    {
+      "token_mint": "F7Gk2MmYS7StQn5EwQURcJCAA5t51TsEPKDPoRkkApAy",
+      "pool_address": "4mHUCtuuwLTDn6yD8rMBo3ZdHitVcSz2kB2CSDgFmJUz",
+      "alive": false,
+      "confidence": 0.4,
+      "rationale_short": "High volume relative to low liquidity suggests instability."
+    },
+    {
+      "token_mint": "6jGVBo2nYfCmRGhKUVsfNcwdBVsqQ4RsjwgLewhym39X",
+      "pool_address": "BgkfAUTRV7B7YsAefnvqzruX27VnuHQiaHZ8us1E4xzf",
+      "alive": false,
+      "confidence": 0.2,
+      "rationale_short": "Low liquidity and very young pool age."
+    },
+    {
+      "token_mint": "A3mjxQazgH79zKJ1krjDb27qpYSDBqsL6HCEVcshaNMB",
+      "pool_address": "BiFPfV4d8gG6q6Hhk5fvBrQMV7QwyRaQWNQGQGjouUGD",
+      "alive": true,
+      "confidence": 0.55,
+      "rationale_short": "Older pool, though liquidity is quite low."
+    },
+    {
+      "token_mint": "6rSz9pv4bBiNKu8vp6o53SLH6mcLkNhoTHUgVHrZpump",
+      "pool_address": "A98T6KbEJwYEdeQu9D5xr8nXraRRhR8PrivxSZiTssFm",
+      "alive": false,
+      "confidence": 0.3,
+      "rationale_short": "Insufficient liquidity to sustain long-term trading."
+    },
+    {
+      "token_mint": "GfU6MjnZagCCbfiaFbnAvVpC92D4rQntt6hHGTLypump",
+      "pool_address": "5GrAJNKmA76uMqZJw1Sw8LAQ9T6h5pjJABCGYe6Jsvtc",
+      "alive": false,
+      "confidence": 0.3,
+      "rationale_short": "Liquidity is too low despite the pool age."
+    },
+    {
+      "token_mint": "LiYXUtboh9BaUPX5T3eCzDmhejT5pLUbb9iTLvHJsPH",
+      "pool_address": "56ZrhsLWUjug85gBpS8ZZoC6a2pDenNnGe82XE7vSBMP",
+      "alive": false,
+      "confidence": 0.1,
+      "rationale_short": "Critically low liquidity and very young pool age."
+    }
+  ],
+  "submitted_at": "2026-12-14T10:14:46.194+07:00",
+  "commitment_tx": "aXZHkb1SGbpgbVWa5vymGmv2kA2nJcJtyD42h2ZvLRA5YF9pEdGmi6CETbnXcd6VGePaeSftetmKYGPLYLaZ9jo",
+  "commitment_hash": "2a54e2d61fa760b033f30a33fc8f44773ed12722672a8ed5b82c3e283acdba15",
+  "submission_hash": "2a54e2d61fa760b033f30a33fc8f44773ed12722672a8ed5b82c3e283acdba15"
+}
