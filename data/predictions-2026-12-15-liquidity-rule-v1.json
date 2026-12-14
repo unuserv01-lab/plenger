@@ -1,0 +1,153 @@
+{
+  "season": 0,
+  "day": "2026-12-15",
+  "model_id": "liquidity-rule-v1",
+  "model_display": "Liquidity Rule (control)",
+  "model_kind": "rule",
+  "predictions": [
+    {
+      "token_mint": "dhPA9FijgshuK7aG7VrgwY2qCxmxkxSvy2FUe2Wpump",
+      "pool_address": "Fcce9NqZooYtsZH3FZNeCafKFzMCjyF5eQEwsFp7y1me",
+      "alive": true,
+      "confidence": 0.85,
+      "rationale_short": "Rule: opening liquidity $3058600 -> P(alive)=0.85"
+    },
+    {
+      "token_mint": "9RZYzE1pHxaQXU8dBbQiNWsQhX54eCMEeTW5Pq7UX7oP",
+      "pool_address": "6a2cRBZkxCWxbYo7s1ihXUwa8vpWmo2CFJo4rRwGPTFR",
+      "alive": true,
+      "confidence": 0.85,
+      "rationale_short": "Rule: opening liquidity $155551 -> P(alive)=0.85"
+    },
+    {
+      "token_mint": "68pFnyXykcSB11vYHw6sPwsNheWhv9Dv4xZbFBAztD5C",
+      "pool_address": "6CxEtiLbKQYc4p8CGBAbnK7apyh1daMCSjUg1AnFWrMx",
+      "alive": true,
+      "confidence": 0.85,
+      "rationale_short": "Rule: opening liquidity $148749 -> P(alive)=0.85"
+    },
+    {
+      "token_mint": "2D7AvnnKvPfM6K7XdzGtmGECcYHCMXFau2xXZc2sdgZM",
+      "pool_address": "AyvY1C61nwdG6HxiYZg3aybSkWCcGUXvEPFzWXAsbFFF",
+      "alive": true,
+      "confidence": 0.85,
+      "rationale_short": "Rule: opening liquidity $109823 -> P(alive)=0.85"
+    },
+    {
+      "token_mint": "DUC22YBLxxQjoFwk6xA6nQkd89hH5orT8sNA8D2sc6B",
+      "pool_address": "FnfmbB2az9TQeyj3jMWxMcXwe6kARLNZH7x6oY5ZubN",
+      "alive": true,
+      "confidence": 0.85,
+      "rationale_short": "Rule: opening liquidity $107923 -> P(alive)=0.85"
+    },
+    {
+      "token_mint": "92UvfFdarog1Bh2GTb151qYseou5wH2PzVPXHpAr5LfM",
+      "pool_address": "BsTk6CCL9HoMV2cAzxwi41TzYT4a6potWyNGeM3u3Dxd",
+      "alive": true,
+      "confidence": 0.85,
+      "rationale_short": "Rule: opening liquidity $94164 -> P(alive)=0.85"
+    },
+    {
+      "token_mint": "DoRDrwRwUE5C1kBigLbABNrnDbed4ZQLidtwT4rLLUPF",
+      "pool_address": "HsvuYFFoDw9pGopYEjC9PsAyq27ebxacBD7DSPrpDdzL",
+      "alive": true,
+      "confidence": 0.85,
+      "rationale_short": "Rule: opening liquidity $82678 -> P(alive)=0.85"
+    },
+    {
+      "token_mint": "AYncHUgB4C6m3jJS1u8ECmihfrp5ugPdNhdqgomXxxt",
+      "pool_address": "77DjT8RRDMcbhfx5L8kEH5pvJ6q9bGb1ZJhTjNmrsG6p",
+      "alive": true,
+      "confidence": 0.85,
+      "rationale_short": "Rule: opening liquidity $79950 -> P(alive)=0.85"
+    },
+    {
+      "token_mint": "14J6zMtHZ2aK1bdZFfB6K9WGX6v8mnREhym8Ssn5dcxS",
+      "pool_address": "3671zQF16i49crngAn5ugMkFHdogwueVMtDEKvdZAfGq",
+      "alive": true,
+      "confidence": 0.85,
+      "rationale_short": "Rule: opening liquidity $76489 -> P(alive)=0.85"
+    },
+    {
+      "token_mint": "C8kSi8PbE2wSEuCBXk2YpSmJNmW9E15Pura9GD7HrD6A",
+      "pool_address": "A4LadJyqAXuiMT9vSWJTYofmfgKdzzsHsJXhwHAUup1o",
+      "alive": true,
+      "confidence": 0.85,
+      "rationale_short": "Rule: opening liquidity $56976 -> P(alive)=0.85"
+    },
+    {
+      "token_mint": "4di4YUpe8Fn3SFbN1hXw1ZipgscDh61WLbbYixegpump",
+      "pool_address": "J8vs3pjU2GaZyXJJcEcL2rLJAR4vcjeAoht3t1ASwJUp",
+      "alive": true,
+      "confidence": 0.85,
+      "rationale_short": "Rule: opening liquidity $50547 -> P(alive)=0.85"
+    },
+    {
+      "token_mint": "9vv3fTog9tHyUV14QyxoRf1zT8WaerH7pLfCbYj6pump",
+      "pool_address": "54NzyRGco2qrCMkXEvMDeNwprTPGfTL1bn8xN532tcWs",
+      "alive": true,
+      "confidence": 0.65,
+      "rationale_short": "Rule: opening liquidity $49201 -> P(alive)=0.65"
+    },
+    {
+      "token_mint": "Ft6GmRyPbmxEY5hmsGzXdrm4iB2AQXTmEMDoDD7QETCH",
+      "pool_address": "37s7buoxFucBkXhBUVAkmQsHbeFWr89prKguytrRnb1B",
+      "alive": true,
+      "confidence": 0.65,
+      "rationale_short": "Rule: opening liquidity $46784 -> P(alive)=0.65"
+    },
+    {
+      "token_mint": "8nTRKnERmPHEbtbPzBmGepppKwUefyA371vePeKVpump",
+      "pool_address": "rWVPKxH97K1wwreJz1fXUPiUgNsUC6qnUBCmhy6G37A",
+      "alive": true,
+      "confidence": 0.65,
+      "rationale_short": "Rule: opening liquidity $44072 -> P(alive)=0.65"
+    },
+    {
+      "token_mint": "BTMoS9bQfNitPpZQkBrLW4Njd4G3GW7ESZyA7cxnETCH",
+      "pool_address": "F7X3U5Ado4NUaU6shMQLbx8VsRX8zPaJw4ADrVZMN11",
+      "alive": true,
+      "confidence": 0.65,
+      "rationale_short": "Rule: opening liquidity $36161 -> P(alive)=0.65"
+    },
+    {
+      "token_mint": "BnnHo4iCx6bT9kid3B5jfNyk7BYFun6G4Wr7M26s192q",
+      "pool_address": "9Cg9KoKqd4U9TdK1JY1xiK9b9hVpzo344XtaQgCTajKJ",
+      "alive": true,
+      "confidence": 0.65,
+      "rationale_short": "Rule: opening liquidity $34798 -> P(alive)=0.65"
+    },
+    {
+      "token_mint": "t9Kcq8SkX5Zj1Cimx5YvPLfGq44GiopKuqr7hixHaBz",
+      "pool_address": "46MwFBnkGfXdmoGaAAryihnEqnPZ11pbP22iA15UChvG",
+      "alive": true,
+      "confidence": 0.65,
+      "rationale_short": "Rule: opening liquidity $28039 -> P(alive)=0.65"
+    },
+    {
+      "token_mint": "9a5FwQnZupM1UfjnBaMqmp2usKSt5Pe4JoJkiGYk45Ye",
+      "pool_address": "2PB4YaUYkgRRq46KHRta9jr4LoD9arHhT62VSGdwyJsY",
+      "alive": true,
+      "confidence": 0.65,
+      "rationale_short": "Rule: opening liquidity $25624 -> P(alive)=0.65"
+    },
+    {
+      "token_mint": "53TMfDM6SYqFqhn6sU4qmmXBHV9Hg69w1zt8VVeqJiwm",
+      "pool_address": "kafy3NRz5d6gwix8cRhNKgutrg5evtZnces2DEscapK",
+      "alive": true,
+      "confidence": 0.65,
+      "rationale_short": "Rule: opening liquidity $25602 -> P(alive)=0.65"
+    },
+    {
+      "token_mint": "7xTMhnKVyUBWQQbQRPBKiZNQ8NfpBwYCgSGiXD4Tpump",
+      "pool_address": "CxrtoiaJSfZTzMHh41VkjprgYZFhegiiJ4chCEdXYP7q",
+      "alive": false,
+      "confidence": 0.35,
+      "rationale_short": "Rule: opening liquidity $12731 -> P(alive)=0.35"
+    }
+  ],
+  "submitted_at": "2026-12-15T03:51:29.132+07:00",
+  "commitment_tx": "3qsRLYP3vPDnyBEEzXj5DmCDQcjyRZ9PrPqJQ3cFXqHUAft39Dy2pdCswS6p5qGB5pgmfVKuJaVsYvHN76Pa9ZAu",
+  "commitment_hash": "104dd4ef2972e6e14eacf371600aa838eb7d5bb7b94ebfed440a88e6a0905998",
+  "submission_hash": "104dd4ef2972e6e14eacf371600aa838eb7d5bb7b94ebfed440a88e6a0905998"
+}

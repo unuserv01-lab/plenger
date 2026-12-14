@@ -1,0 +1,36 @@
+{
+  "day": "2026-12-15",
+  "cluster": "devnet",
+  "commitments": [
+    {
+      "day": "2026-12-15",
+      "model_id": "gemini-3.8-flash",
+      "hash": "e03620085b246546ad7cbc7e857db90e9faf9829633181cb95cee8f48f49814a",
+      "tx_signature": "vxKAc4JKtp3b6HmYbio84tjH6A4XDRYqEJEcVTFvAZuXjWBhDrsfg3djEURVGBXC5DCQSHKcdfEK1jLtzjWmFsG",
+      "slot": 533107617,
+      "cluster": "devnet",
+      "status": "confirmed",
+      "submitted_at": "2026-12-15T03:51:32.524+07:00"
+    },
+    {
+      "day": "2026-12-15",
+      "model_id": "google/gemma-4-31b-it:free",
+      "hash": "75d4493505c5882f5ae1e952a5e595d872427d36650b0de04e6261d14bb7702a",
+      "tx_signature": "3iwQegnio3Ue33ZnmdCbaG6BXp9foqh1zn1DQCDYafMT3Tjv8399DgkbkeYYuvM3HJcQQuQ2S2jnQBj3fWGxTXWP",
+      "slot": 533107620,
+      "cluster": "devnet",
+      "status": "confirmed",
+      "submitted_at": "2026-12-15T03:51:33.346+07:00"
+    },
+    {
+      "day": "2026-12-15",
+      "model_id": "liquidity-rule-v1",
+      "hash": "104dd4ef2972e6e14eacf371600aa838eb7d5bb7b94ebfed440a88e6a0905998",
+      "tx_signature": "3qsRLYP3vPDnyBEEzXj5DmCDQcjyRZ9PrPqJQ3cFXqHUAft39Dy2pdCswS6p5qGB5pgmfVKuJaVsYvHN76Pa9ZAu",
+      "slot": 533107624,
+      "cluster": "devnet",
+      "status": "confirmed",
+      "submitted_at": "2026-12-15T03:51:34.319+07:00"
+    }
+  ]
+}
