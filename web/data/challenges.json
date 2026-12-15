@@ -305,13 +305,398 @@
           "gt_score": null
         }
       ],
-      "models": [],
+      "models": [
+        {
+          "model_id": "gemini-3.8-flash",
+          "model_display": "Gemini 3.8 Flash",
+          "predictions": [
+            {
+              "token_mint": "dhPA9FijgshuK7aG7VrgwY2qCxmxkxSvy2FUe2Wpump",
+              "alive": true,
+              "confidence": 0.95,
+              "rationale_short": "Extremely high liquidity exceeding $3M with sustained volume and pool age over 17 hours."
+            },
+            {
+              "token_mint": "9RZYzE1pHxaQXU8dBbQiNWsQhX54eCMEeTW5Pq7UX7oP",
+              "alive": true,
+              "confidence": 0.88,
+              "rationale_short": "Massive 24h trading volume above $36M and strong liquidity of $155k indicating high activity."
+            },
+            {
+              "token_mint": "68pFnyXykcSB11vYHw6sPwsNheWhv9Dv4xZbFBAztD5C",
+              "alive": true,
+              "confidence": 0.7,
+              "rationale_short": "Strong initial liquidity of $148k and active volume despite being only 4.2 hours old."
+            },
+            {
+              "token_mint": "2D7AvnnKvPfM6K7XdzGtmGECcYHCMXFau2xXZc2sdgZM",
+              "alive": true,
+              "confidence": 0.82,
+              "rationale_short": "Healthy pool age of 16h combined with solid liquidity over $100k and strong turnover."
+            },
+            {
+              "token_mint": "DUC22YBLxxQjoFwk6xA6nQkd89hH5orT8sNA8D2sc6B",
+              "alive": true,
+              "confidence": 0.72,
+              "rationale_short": "Robust liquidity above $100k and heavy volume of $6.2M supporting continued trading."
+            },
+            {
+              "token_mint": "92UvfFdarog1Bh2GTb151qYseou5wH2PzVPXHpAr5LfM",
+              "alive": true,
+              "confidence": 0.65,
+              "rationale_short": "Decent liquidity near $94k with active volume exceeding $2.4M at 4h pool age."
+            },
+            {
+              "token_mint": "DoRDrwRwUE5C1kBigLbABNrnDbed4ZQLidtwT4rLLUPF",
+              "alive": true,
+              "confidence": 0.63,
+              "rationale_short": "Liquidity over $82k and steady early volume suggest sufficient depth for the next 24h."
+            },
+            {
+              "token_mint": "AYncHUgB4C6m3jJS1u8ECmihfrp5ugPdNhdqgomXxxt",
+              "alive": true,
+              "confidence": 0.62,
+              "rationale_short": "Sustained volume over $2.6M and nearly $80k in pool liquidity provide trading stability."
+            },
+            {
+              "token_mint": "14J6zMtHZ2aK1bdZFfB6K9WGX6v8mnREhym8Ssn5dcxS",
+              "alive": true,
+              "confidence": 0.67,
+              "rationale_short": "Moderate liquidity of $76k with balanced volume and 7.9h pool age."
+            },
+            {
+              "token_mint": "C8kSi8PbE2wSEuCBXk2YpSmJNmW9E15Pura9GD7HrD6A",
+              "alive": true,
+              "confidence": 0.66,
+              "rationale_short": "Pool has survived over 14 hours with $4M in volume and steady liquidity depth."
+            },
+            {
+              "token_mint": "4di4YUpe8Fn3SFbN1hXw1ZipgscDh61WLbbYixegpump",
+              "alive": true,
+              "confidence": 0.64,
+              "rationale_short": "Pool has endured for 16h with $50k liquidity and healthy ongoing transaction volume."
+            },
+            {
+              "token_mint": "9vv3fTog9tHyUV14QyxoRf1zT8WaerH7pLfCbYj6pump",
+              "alive": true,
+              "confidence": 0.64,
+              "rationale_short": "Solid volume of $3.7M and 17.6 hours age with nearly $50k liquidity intact."
+            },
+            {
+              "token_mint": "Ft6GmRyPbmxEY5hmsGzXdrm4iB2AQXTmEMDoDD7QETCH",
+              "alive": true,
+              "confidence": 0.57,
+              "rationale_short": "Moderate liquidity and volume, early in its lifecycle but currently stable."
+            },
+            {
+              "token_mint": "8nTRKnERmPHEbtbPzBmGepppKwUefyA371vePeKVpump",
+              "alive": true,
+              "confidence": 0.58,
+              "rationale_short": "Holding $44k liquidity after 8.7 hours with over $1M traded."
+            },
+            {
+              "token_mint": "BTMoS9bQfNitPpZQkBrLW4Njd4G3GW7ESZyA7cxnETCH",
+              "alive": true,
+              "confidence": 0.54,
+              "rationale_short": "Sufficient liquidity of $36k and active turnover to sustain another 24 hours."
+            },
+            {
+              "token_mint": "BnnHo4iCx6bT9kid3B5jfNyk7BYFun6G4Wr7M26s192q",
+              "alive": true,
+              "confidence": 0.52,
+              "rationale_short": "Pool is 17.6h old with $34k liquidity; turnover remains active though slowing."
+            },
+            {
+              "token_mint": "t9Kcq8SkX5Zj1Cimx5YvPLfGq44GiopKuqr7hixHaBz",
+              "alive": false,
+              "confidence": 0.44,
+              "rationale_short": "Relatively low liquidity of $28k after 18 hours with waning volume signals fading interest."
+            },
+            {
+              "token_mint": "9a5FwQnZupM1UfjnBaMqmp2usKSt5Pe4JoJkiGYk45Ye",
+              "alive": false,
+              "confidence": 0.41,
+              "rationale_short": "Low liquidity of $25k facing liquidity dilution and high risk of extraction."
+            },
+            {
+              "token_mint": "53TMfDM6SYqFqhn6sU4qmmXBHV9Hg69w1zt8VVeqJiwm",
+              "alive": false,
+              "confidence": 0.4,
+              "rationale_short": "Marginal liquidity of $25k at 12 hours with heavy sell pressure indicates vulnerability."
+            },
+            {
+              "token_mint": "7xTMhnKVyUBWQQbQRPBKiZNQ8NfpBwYCgSGiXD4Tpump",
+              "alive": false,
+              "confidence": 0.3,
+              "rationale_short": "Severely depleted liquidity under $13k with very high turnover suggests imminent pool death."
+            }
+          ],
+          "commitment_tx": "vxKAc4JKtp3b6HmYbio84tjH6A4XDRYqEJEcVTFvAZuXjWBhDrsfg3djEURVGBXC5DCQSHKcdfEK1jLtzjWmFsG",
+          "commitment_hash": "e03620085b246546ad7cbc7e857db90e9faf9829633181cb95cee8f48f49814a"
+        },
+        {
+          "model_id": "google/gemma-4-31b-it:free",
+          "model_display": "Gemma 4 31B IT",
+          "predictions": [
+            {
+              "token_mint": "dhPA9FijgshuK7aG7VrgwY2qCxmxkxSvy2FUe2Wpump",
+              "alive": true,
+              "confidence": 0.95,
+              "rationale_short": "Very high liquidity and strong volume relative to pool age of 17.8 hours."
+            },
+            {
+              "token_mint": "9RZYzE1pHxaQXU8dBbQiNWsQhX54eCMEeTW5Pq7UX7oP",
+              "alive": true,
+              "confidence": 0.9,
+              "rationale_short": "Extremely high 24h volume and has survived for over 17 hours."
+            },
+            {
+              "token_mint": "68pFnyXykcSB11vYHw6sPwsNheWhv9Dv4xZbFBAztD5C",
+              "alive": true,
+              "confidence": 0.65,
+              "rationale_short": "High volume and decent liquidity, though pool is very young (4.2h)."
+            },
+            {
+              "token_mint": "2D7AvnnKvPfM6K7XdzGtmGECcYHCMXFau2xXZc2sdgZM",
+              "alive": true,
+              "confidence": 0.85,
+              "rationale_short": "Healthy liquidity and volume, survived for 16.1 hours."
+            },
+            {
+              "token_mint": "DUC22YBLxxQjoFwk6xA6nQkd89hH5orT8sNA8D2sc6B",
+              "alive": true,
+              "confidence": 0.65,
+              "rationale_short": "Significant volume and liquidity, though pool is very young (4.6h)."
+            },
+            {
+              "token_mint": "92UvfFdarog1Bh2GTb151qYseou5wH2PzVPXHpAr5LfM",
+              "alive": false,
+              "confidence": 0.4,
+              "rationale_short": "Very young pool (4h) with high volatility; high risk of collapse."
+            },
+            {
+              "token_mint": "DoRDrwRwUE5C1kBigLbABNrnDbed4ZQLidtwT4rLLUPF",
+              "alive": false,
+              "confidence": 0.4,
+              "rationale_short": "Young pool (4.7h) with volume typical of short-lived spikes."
+            },
+            {
+              "token_mint": "AYncHUgB4C6m3jJS1u8ECmihfrp5ugPdNhdqgomXxxt",
+              "alive": false,
+              "confidence": 0.4,
+              "rationale_short": "Young pool (5h) with volatility suggesting a short-term trend."
+            },
+            {
+              "token_mint": "14J6zMtHZ2aK1bdZFfB6K9WGX6v8mnREhym8Ssn5dcxS",
+              "alive": true,
+              "confidence": 0.75,
+              "rationale_short": "Moderate liquidity and age (7.9h) suggest reasonable stability."
+            },
+            {
+              "token_mint": "C8kSi8PbE2wSEuCBXk2YpSmJNmW9E15Pura9GD7HrD6A",
+              "alive": true,
+              "confidence": 0.8,
+              "rationale_short": "Strong 24h volume and has survived for 14.6 hours."
+            },
+            {
+              "token_mint": "4di4YUpe8Fn3SFbN1hXw1ZipgscDh61WLbbYixegpump",
+              "alive": true,
+              "confidence": 0.8,
+              "rationale_short": "Stable liquidity and has survived for 16.2 hours."
+            },
+            {
+              "token_mint": "9vv3fTog9tHyUV14QyxoRf1zT8WaerH7pLfCbYj6pump",
+              "alive": true,
+              "confidence": 0.85,
+              "rationale_short": "Strong volume and survived for over 17 hours."
+            },
+            {
+              "token_mint": "Ft6GmRyPbmxEY5hmsGzXdrm4iB2AQXTmEMDoDD7QETCH",
+              "alive": false,
+              "confidence": 0.45,
+              "rationale_short": "Young pool (5.4h) with lower volume relative to its peers."
+            },
+            {
+              "token_mint": "8nTRKnERmPHEbtbPzBmGepppKwUefyA371vePeKVpump",
+              "alive": true,
+              "confidence": 0.7,
+              "rationale_short": "Moderate liquidity and age (8.7h)."
+            },
+            {
+              "token_mint": "BTMoS9bQfNitPpZQkBrLW4Njd4G3GW7ESZyA7cxnETCH",
+              "alive": true,
+              "confidence": 0.65,
+              "rationale_short": "Decent liquidity and volume for a 7.3h old pool."
+            },
+            {
+              "token_mint": "BnnHo4iCx6bT9kid3B5jfNyk7BYFun6G4Wr7M26s192q",
+              "alive": true,
+              "confidence": 0.8,
+              "rationale_short": "Survived 17.6 hours with consistent volume."
+            },
+            {
+              "token_mint": "t9Kcq8SkX5Zj1Cimx5YvPLfGq44GiopKuqr7hixHaBz",
+              "alive": true,
+              "confidence": 0.85,
+              "rationale_short": "Oldest pool in set (18.6h) with stable volume."
+            },
+            {
+              "token_mint": "9a5FwQnZupM1UfjnBaMqmp2usKSt5Pe4JoJkiGYk45Ye",
+              "alive": true,
+              "confidence": 0.7,
+              "rationale_short": "Moderate age (11.9h) and acceptable volume."
+            },
+            {
+              "token_mint": "53TMfDM6SYqFqhn6sU4qmmXBHV9Hg69w1zt8VVeqJiwm",
+              "alive": true,
+              "confidence": 0.7,
+              "rationale_short": "Moderate age (12.3h) and acceptable volume."
+            },
+            {
+              "token_mint": "7xTMhnKVyUBWQQbQRPBKiZNQ8NfpBwYCgSGiXD4Tpump",
+              "alive": false,
+              "confidence": 0.3,
+              "rationale_short": "Very low liquidity relative to high volume; high risk of drain."
+            }
+          ],
+          "commitment_tx": "3iwQegnio3Ue33ZnmdCbaG6BXp9foqh1zn1DQCDYafMT3Tjv8399DgkbkeYYuvM3HJcQQuQ2S2jnQBj3fWGxTXWP",
+          "commitment_hash": "75d4493505c5882f5ae1e952a5e595d872427d36650b0de04e6261d14bb7702a"
+        },
+        {
+          "model_id": "liquidity-rule-v1",
+          "model_display": "Liquidity Rule (control)",
+          "predictions": [
+            {
+              "token_mint": "dhPA9FijgshuK7aG7VrgwY2qCxmxkxSvy2FUe2Wpump",
+              "alive": true,
+              "confidence": 0.85,
+              "rationale_short": "Rule: opening liquidity $3058600 -> P(alive)=0.85"
+            },
+            {
+              "token_mint": "9RZYzE1pHxaQXU8dBbQiNWsQhX54eCMEeTW5Pq7UX7oP",
+              "alive": true,
+              "confidence": 0.85,
+              "rationale_short": "Rule: opening liquidity $155551 -> P(alive)=0.85"
+            },
+            {
+              "token_mint": "68pFnyXykcSB11vYHw6sPwsNheWhv9Dv4xZbFBAztD5C",
+              "alive": true,
+              "confidence": 0.85,
+              "rationale_short": "Rule: opening liquidity $148749 -> P(alive)=0.85"
+            },
+            {
+              "token_mint": "2D7AvnnKvPfM6K7XdzGtmGECcYHCMXFau2xXZc2sdgZM",
+              "alive": true,
+              "confidence": 0.85,
+              "rationale_short": "Rule: opening liquidity $109823 -> P(alive)=0.85"
+            },
+            {
+              "token_mint": "DUC22YBLxxQjoFwk6xA6nQkd89hH5orT8sNA8D2sc6B",
+              "alive": true,
+              "confidence": 0.85,
+              "rationale_short": "Rule: opening liquidity $107923 -> P(alive)=0.85"
+            },
+            {
+              "token_mint": "92UvfFdarog1Bh2GTb151qYseou5wH2PzVPXHpAr5LfM",
+              "alive": true,
+              "confidence": 0.85,
+              "rationale_short": "Rule: opening liquidity $94164 -> P(alive)=0.85"
+            },
+            {
+              "token_mint": "DoRDrwRwUE5C1kBigLbABNrnDbed4ZQLidtwT4rLLUPF",
+              "alive": true,
+              "confidence": 0.85,
+              "rationale_short": "Rule: opening liquidity $82678 -> P(alive)=0.85"
+            },
+            {
+              "token_mint": "AYncHUgB4C6m3jJS1u8ECmihfrp5ugPdNhdqgomXxxt",
+              "alive": true,
+              "confidence": 0.85,
+              "rationale_short": "Rule: opening liquidity $79950 -> P(alive)=0.85"
+            },
+            {
+              "token_mint": "14J6zMtHZ2aK1bdZFfB6K9WGX6v8mnREhym8Ssn5dcxS",
+              "alive": true,
+              "confidence": 0.85,
+              "rationale_short": "Rule: opening liquidity $76489 -> P(alive)=0.85"
+            },
+            {
+              "token_mint": "C8kSi8PbE2wSEuCBXk2YpSmJNmW9E15Pura9GD7HrD6A",
+              "alive": true,
+              "confidence": 0.85,
+              "rationale_short": "Rule: opening liquidity $56976 -> P(alive)=0.85"
+            },
+            {
+              "token_mint": "4di4YUpe8Fn3SFbN1hXw1ZipgscDh61WLbbYixegpump",
+              "alive": true,
+              "confidence": 0.85,
+              "rationale_short": "Rule: opening liquidity $50547 -> P(alive)=0.85"
+            },
+            {
+              "token_mint": "9vv3fTog9tHyUV14QyxoRf1zT8WaerH7pLfCbYj6pump",
+              "alive": true,
+              "confidence": 0.65,
+              "rationale_short": "Rule: opening liquidity $49201 -> P(alive)=0.65"
+            },
+            {
+              "token_mint": "Ft6GmRyPbmxEY5hmsGzXdrm4iB2AQXTmEMDoDD7QETCH",
+              "alive": true,
+              "confidence": 0.65,
+              "rationale_short": "Rule: opening liquidity $46784 -> P(alive)=0.65"
+            },
+            {
+              "token_mint": "8nTRKnERmPHEbtbPzBmGepppKwUefyA371vePeKVpump",
+              "alive": true,
+              "confidence": 0.65,
+              "rationale_short": "Rule: opening liquidity $44072 -> P(alive)=0.65"
+            },
+            {
+              "token_mint": "BTMoS9bQfNitPpZQkBrLW4Njd4G3GW7ESZyA7cxnETCH",
+              "alive": true,
+              "confidence": 0.65,
+              "rationale_short": "Rule: opening liquidity $36161 -> P(alive)=0.65"
+            },
+            {
+              "token_mint": "BnnHo4iCx6bT9kid3B5jfNyk7BYFun6G4Wr7M26s192q",
+              "alive": true,
+              "confidence": 0.65,
+              "rationale_short": "Rule: opening liquidity $34798 -> P(alive)=0.65"
+            },
+            {
+              "token_mint": "t9Kcq8SkX5Zj1Cimx5YvPLfGq44GiopKuqr7hixHaBz",
+              "alive": true,
+              "confidence": 0.65,
+              "rationale_short": "Rule: opening liquidity $28039 -> P(alive)=0.65"
+            },
+            {
+              "token_mint": "9a5FwQnZupM1UfjnBaMqmp2usKSt5Pe4JoJkiGYk45Ye",
+              "alive": true,
+              "confidence": 0.65,
+              "rationale_short": "Rule: opening liquidity $25624 -> P(alive)=0.65"
+            },
+            {
+              "token_mint": "53TMfDM6SYqFqhn6sU4qmmXBHV9Hg69w1zt8VVeqJiwm",
+              "alive": true,
+              "confidence": 0.65,
+              "rationale_short": "Rule: opening liquidity $25602 -> P(alive)=0.65"
+            },
+            {
+              "token_mint": "7xTMhnKVyUBWQQbQRPBKiZNQ8NfpBwYCgSGiXD4Tpump",
+              "alive": false,
+              "confidence": 0.35,
+              "rationale_short": "Rule: opening liquidity $12731 -> P(alive)=0.35"
+            }
+          ],
+          "commitment_tx": "3qsRLYP3vPDnyBEEzXj5DmCDQcjyRZ9PrPqJQ3cFXqHUAft39Dy2pdCswS6p5qGB5pgmfVKuJaVsYvHN76Pa9ZAu",
+          "commitment_hash": "104dd4ef2972e6e14eacf371600aa838eb7d5bb7b94ebfed440a88e6a0905998"
+        }
+      ],
       "outcomes": [],
       "scores": []
     },
     {
       "day": "2026-12-14",
-      "status": "closed",
+      "status": "evaluated",
       "tokens": [
         {
           "day": "2026-12-14",
@@ -1000,8 +1385,131 @@
           "commitment_hash": "7bc903d042f3fd202d8cb13b2c36cb11a8ec7ed482998c2929a71201c18f7760"
         }
       ],
-      "outcomes": [],
-      "scores": []
+      "outcomes": [
+        {
+          "token_mint": "pqYq8vDH9UEb3WuQfweH6jfrPZ23aoDZnFbMxpbpump",
+          "alive": true,
+          "outcome_reason": "alive"
+        },
+        {
+          "token_mint": "J4LvZj7uHSwvCSf41V6gjza7SWJ76PfiYaw9VpcTov9r",
+          "alive": true,
+          "outcome_reason": "alive"
+        },
+        {
+          "token_mint": "7PbTfXMab691xoWk7tB1ZVJ6rKajNYjhgM2uuspMM4UU",
+          "alive": true,
+          "outcome_reason": "alive"
+        },
+        {
+          "token_mint": "2MFw2QBwbNhSirbpXZ5YiJ98xiWKoEJRHEKCtRLrWFdH",
+          "alive": false,
+          "outcome_reason": "dead_liquidity"
+        },
+        {
+          "token_mint": "CdmVDVnvALLA4Wyf3k1T4Wc4GRb6rrLPJ1NtH2R7qrTh",
+          "alive": false,
+          "outcome_reason": "dead_liquidity"
+        },
+        {
+          "token_mint": "8LmqqvQQoq3fVCDqCwpXkZG6SAZyMdpFDDzo6DSiLR2d",
+          "alive": false,
+          "outcome_reason": "dead_liquidity"
+        },
+        {
+          "token_mint": "CQM38KwBJiBsPDmCeH2xEQrCUvDR9trSWNNakvLEH9S4",
+          "alive": true,
+          "outcome_reason": "alive"
+        },
+        {
+          "token_mint": "6VWFSyAPdsD2hMEiUQoQbmiR95r5QFakk3Fo6W4ojLh",
+          "alive": true,
+          "outcome_reason": "alive"
+        },
+        {
+          "token_mint": "S6ov52Gb7hDaHhQbjMKbt59kfHqJDDRyPc8AJxAWDa9",
+          "alive": true,
+          "outcome_reason": "alive"
+        },
+        {
+          "token_mint": "8uNwh2gNtLBarG7nNbCE64kwkhaq8a2L5xWcf1TTJUKZ",
+          "alive": false,
+          "outcome_reason": "dead_liquidity"
+        },
+        {
+          "token_mint": "Fn2TnJz7xme7MkzbcYnaqktoNWaUwaFPfa97n77EzXRv",
+          "alive": true,
+          "outcome_reason": "alive"
+        },
+        {
+          "token_mint": "6NgayGKE2hxeE5rnTuTyJ5ghpqNabM5fWyrfVFYyjKKe",
+          "alive": true,
+          "outcome_reason": "alive"
+        },
+        {
+          "token_mint": "GUT5vkNzvzrgpQRYjxEzTbHczhNwVAU3MQ3ZX7kpump",
+          "alive": true,
+          "outcome_reason": "alive"
+        },
+        {
+          "token_mint": "8ZmmiHB7RCjaSqZaGLzv5xZTFpbvSQ4scyqatuqDzgBa",
+          "alive": false,
+          "outcome_reason": "dead_liquidity"
+        },
+        {
+          "token_mint": "F7Gk2MmYS7StQn5EwQURcJCAA5t51TsEPKDPoRkkApAy",
+          "alive": false,
+          "outcome_reason": "dead_liquidity"
+        },
+        {
+          "token_mint": "6jGVBo2nYfCmRGhKUVsfNcwdBVsqQ4RsjwgLewhym39X",
+          "alive": false,
+          "outcome_reason": "dead_liquidity"
+        },
+        {
+          "token_mint": "A3mjxQazgH79zKJ1krjDb27qpYSDBqsL6HCEVcshaNMB",
+          "alive": true,
+          "outcome_reason": "alive"
+        },
+        {
+          "token_mint": "6rSz9pv4bBiNKu8vp6o53SLH6mcLkNhoTHUgVHrZpump",
+          "alive": true,
+          "outcome_reason": "alive"
+        },
+        {
+          "token_mint": "GfU6MjnZagCCbfiaFbnAvVpC92D4rQntt6hHGTLypump",
+          "alive": true,
+          "outcome_reason": "alive"
+        },
+        {
+          "token_mint": "LiYXUtboh9BaUPX5T3eCzDmhejT5pLUbb9iTLvHJsPH",
+          "alive": false,
+          "outcome_reason": "dead_liquidity"
+        }
+      ],
+      "scores": [
+        {
+          "model_id": "gemini-3.8-flash",
+          "predictions_count": 20,
+          "mean_brier": 0.20888,
+          "rug_avoidance": 0.125,
+          "accuracy": 0.65
+        },
+        {
+          "model_id": "google/gemma-4-31b-it:free",
+          "predictions_count": 20,
+          "mean_brier": 0.173125,
+          "rug_avoidance": 1,
+          "accuracy": 0.8
+        },
+        {
+          "model_id": "liquidity-rule-v1",
+          "predictions_count": 20,
+          "mean_brier": 0.2725,
+          "rug_avoidance": 0.125,
+          "accuracy": 0.6
+        }
+      ]
     },
     {
       "day": "2026-12-13",
@@ -2068,5 +2576,5 @@
       "scores": []
     }
   ],
-  "updated_at": "2026-12-15T00:15:31.770+07:00"
+  "updated_at": "2026-12-15T09:25:09.480+07:00"
 }

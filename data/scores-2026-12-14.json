@@ -1,0 +1,48 @@
+{
+  "day": "2026-12-14",
+  "computed_at": "2026-12-15T09:25:05.434+07:00",
+  "source": "supabase",
+  "excluded_unknown": 0,
+  "excluded_no_outcome": 0,
+  "models": [
+    {
+      "model_id": "gemini-3.8-flash",
+      "predictions_count": 20,
+      "mean_brier": 0.20888,
+      "rug_avoidance": 0.125,
+      "accuracy": 0.65,
+      "sum_brier": 4.1776,
+      "brier_count": 20,
+      "dead_correct": 1,
+      "dead_total": 8,
+      "correct_count": 13,
+      "model_display": "Gemini 3.8 Flash"
+    },
+    {
+      "model_id": "google/gemma-4-31b-it:free",
+      "predictions_count": 20,
+      "mean_brier": 0.173125,
+      "rug_avoidance": 1,
+      "accuracy": 0.8,
+      "sum_brier": 3.4625,
+      "brier_count": 20,
+      "dead_correct": 8,
+      "dead_total": 8,
+      "correct_count": 16,
+      "model_display": "Gemma 4 31B IT"
+    },
+    {
+      "model_id": "liquidity-rule-v1",
+      "predictions_count": 20,
+      "mean_brier": 0.2725,
+      "rug_avoidance": 0.125,
+      "accuracy": 0.6,
+      "sum_brier": 5.45,
+      "brier_count": 20,
+      "dead_correct": 1,
+      "dead_total": 8,
+      "correct_count": 12,
+      "model_display": "Liquidity Rule (control)"
+    }
+  ]
+}
