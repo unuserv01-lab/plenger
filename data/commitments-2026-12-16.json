@@ -1,0 +1,26 @@
+{
+  "day": "2026-12-16",
+  "cluster": "devnet",
+  "commitments": [
+    {
+      "day": "2026-12-16",
+      "model_id": "gemini-3.8-flash",
+      "hash": "bcf18ebf331d39e4a7c0e8bb9a95db31b5826a1e26c2073dc1f529cddbfd9926",
+      "tx_signature": "4gcUM2disyFRDvvcvChBsuKxu6QUD5GF7WHtzXeNfP3A7AGGc7jqt3ziC1QAsgoDL1ZjE9aHEjyuB61bW7sHRYS2",
+      "slot": 533520425,
+      "cluster": "devnet",
+      "status": "confirmed",
+      "submitted_at": "2026-12-16T07:20:58.338+07:00"
+    },
+    {
+      "day": "2026-12-16",
+      "model_id": "liquidity-rule-v1",
+      "hash": "04645532ab9b3aa346f89b325212e54e6e7bca24a2150de977f1c06d537e5082",
+      "tx_signature": "nPSHLjCvc7R6aYB2YxaCqfhWC3isFCyjjJidMSjsPbTvsSMimhBL46uW6PfK6CVRuifdBCEQRps4gW5VB8HBwTU",
+      "slot": 533520428,
+      "cluster": "devnet",
+      "status": "confirmed",
+      "submitted_at": "2026-12-16T07:20:59.156+07:00"
+    }
+  ]
+}
