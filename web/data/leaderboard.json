@@ -1,6 +1,6 @@
 {
-  "cycles_evaluated": 3,
-  "next_challenge_day": "2026-12-16",
+  "cycles_evaluated": 4,
+  "next_challenge_day": "2026-12-17",
   "models": [
     {
       "model_id": "google/gemma-4-31b-it:free",
@@ -14,21 +14,21 @@
     {
       "model_id": "gemini-3.8-flash",
       "model_display": "Gemini 3.8 Flash",
-      "days_played": 3,
-      "predictions_total": 60,
-      "mean_brier": 0.243913,
-      "rug_avoidance": 0.28,
-      "accuracy": 0.566667
+      "days_played": 4,
+      "predictions_total": 80,
+      "mean_brier": 0.250121,
+      "rug_avoidance": 0.225806,
+      "accuracy": 0.6
     },
     {
       "model_id": "liquidity-rule-v1",
       "model_display": "Liquidity Rule (control)",
-      "days_played": 2,
-      "predictions_total": 40,
-      "mean_brier": 0.325,
-      "rug_avoidance": 0.058824,
-      "accuracy": 0.55
+      "days_played": 3,
+      "predictions_total": 60,
+      "mean_brier": 0.315833,
+      "rug_avoidance": 0.043478,
+      "accuracy": 0.566667
     }
   ],
-  "updated_at": "2026-12-16T20:25:03.859+07:00"
+  "updated_at": "2026-12-17T15:20:59.699+07:00"
 }
