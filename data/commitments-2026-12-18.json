@@ -1,0 +1,16 @@
+{
+  "day": "2026-12-18",
+  "cluster": "devnet",
+  "commitments": [
+    {
+      "day": "2026-12-18",
+      "model_id": "liquidity-rule-v1",
+      "hash": "020e4427b8c586f6445149fa4ff370687351f12b2571425ad9469935595d185e",
+      "tx_signature": "5zdDh7nn1LcLXzzp2m6zV3ntbDLhUhiRAo61bY1Xron5ngJWdCesxD8wKddX6bPrPmjgH6BN2xkVH8TvKLzSr9dn",
+      "slot": 534301117,
+      "cluster": "devnet",
+      "status": "confirmed",
+      "submitted_at": "2026-12-18T11:31:23.346+07:00"
+    }
+  ]
+}

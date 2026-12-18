@@ -1,0 +1,153 @@
+{
+  "season": 0,
+  "day": "2026-12-18",
+  "model_id": "liquidity-rule-v1",
+  "model_display": "Liquidity Rule (control)",
+  "model_kind": "rule",
+  "predictions": [
+    {
+      "token_mint": "HGmNoPpaWm1TGp42FoAUaPRk6ARJ4qG8zf7qCSmZpump",
+      "pool_address": "3Qm4b6ZU2pvp6csPJUS5qdCZKUzpBYN2WqDcasbG6dpJ",
+      "alive": true,
+      "confidence": 0.85,
+      "rationale_short": "Rule: opening liquidity $1306204 -> P(alive)=0.85"
+    },
+    {
+      "token_mint": "87teUipoqS1vFDDDRSgNRmKKdNysNA4cC3iUTMy1Wqno",
+      "pool_address": "9razy4kqj8AYAmU8p1w1REg1xerio5Lz12Ld6rz83oqe",
+      "alive": true,
+      "confidence": 0.85,
+      "rationale_short": "Rule: opening liquidity $200573 -> P(alive)=0.85"
+    },
+    {
+      "token_mint": "AVUjnmRnizm2g6mZEzidDbkdKdNhJbcQu95eufbiurJh",
+      "pool_address": "6DoY62WJaQz5qB7TKuc7jxV3kiy7fGEKDZ5UZY4ejvgs",
+      "alive": true,
+      "confidence": 0.85,
+      "rationale_short": "Rule: opening liquidity $141099 -> P(alive)=0.85"
+    },
+    {
+      "token_mint": "BDovxmSujSXZGPRs22MceVBfeJE64HBJA4oHpdgg38MX",
+      "pool_address": "6SU8TNWSMyrCS2Deb8vhtpo7S68CGKLravFD4VuQuuQz",
+      "alive": true,
+      "confidence": 0.85,
+      "rationale_short": "Rule: opening liquidity $126711 -> P(alive)=0.85"
+    },
+    {
+      "token_mint": "BEjY7UpzkHYdxihFbb39mZymWUJackgPPXeZbyZdK5bt",
+      "pool_address": "5U59zbRbs4nckfNjcy8WLe9A7xn5YJvJ6LyxqyRWxSdh",
+      "alive": true,
+      "confidence": 0.85,
+      "rationale_short": "Rule: opening liquidity $122899 -> P(alive)=0.85"
+    },
+    {
+      "token_mint": "AZgXUsPk4CD47iTPW3621ohkJspVBSJM1cSJoy9s3k99",
+      "pool_address": "H3ooDs3U1xj96mqWAXNxRVygGWSv5B3pxndCt8nVCZgr",
+      "alive": true,
+      "confidence": 0.85,
+      "rationale_short": "Rule: opening liquidity $122707 -> P(alive)=0.85"
+    },
+    {
+      "token_mint": "EgXoXwiXNiRy9tGfbVh46Pc7QHWwmQo5kFq4ZkkWi2j",
+      "pool_address": "9MUcGFd91RJYiByEmSv7DA1MLmLz8fLPg3L7fY5ZMQVy",
+      "alive": true,
+      "confidence": 0.85,
+      "rationale_short": "Rule: opening liquidity $85799 -> P(alive)=0.85"
+    },
+    {
+      "token_mint": "CdWqUjnVphs9DiMfZDwnRRRJmiRw1J25oDDBywaYkJRg",
+      "pool_address": "4PdmcQB1K5KR6ArpTLX7RtPyv27tDMnn8jopxGtWdE33",
+      "alive": true,
+      "confidence": 0.85,
+      "rationale_short": "Rule: opening liquidity $84408 -> P(alive)=0.85"
+    },
+    {
+      "token_mint": "B64Q6BYShcVQCYVuvADZxP3GzzNkKGXQ6DW1wkA1pump",
+      "pool_address": "37mztgkhN8MnR3hjXYuVLaXQht6AxrnpMgRkHZiNcTQY",
+      "alive": true,
+      "confidence": 0.85,
+      "rationale_short": "Rule: opening liquidity $67821 -> P(alive)=0.85"
+    },
+    {
+      "token_mint": "B4xZoE9a84v8663nQP4swpy7f6HCriSdJzHDtZGxpump",
+      "pool_address": "GfCtsWk1wHVLVYLBnBry3GJb5kMNndAuBgiTWZwR5gT3",
+      "alive": true,
+      "confidence": 0.65,
+      "rationale_short": "Rule: opening liquidity $49085 -> P(alive)=0.65"
+    },
+    {
+      "token_mint": "8tWjBRiGiEEB4Vgtg6RaB8eYX6ppwfh3Gup81mT9pump",
+      "pool_address": "23dRwuw1XnThAVWk6ip4fybgogB1w8epC6uS7CeQDzrq",
+      "alive": true,
+      "confidence": 0.65,
+      "rationale_short": "Rule: opening liquidity $48128 -> P(alive)=0.65"
+    },
+    {
+      "token_mint": "7K7GnPjJrW5acipmZSKXumkLeMVTpbLMMLDVWmRbm7ha",
+      "pool_address": "6cSbEuxJQSDtmb9cHhoyWp7oQSr6KsmtXKrP9geboyYG",
+      "alive": true,
+      "confidence": 0.65,
+      "rationale_short": "Rule: opening liquidity $45796 -> P(alive)=0.65"
+    },
+    {
+      "token_mint": "Gw4Np728nu3buz8PUyDXVGawCiC6A5XoZvKQDsKzYb1M",
+      "pool_address": "GXVxuppbLpxn9L1qAXr4QXoQPeCUmuLaAoCAkeD8n5mt",
+      "alive": true,
+      "confidence": 0.65,
+      "rationale_short": "Rule: opening liquidity $31383 -> P(alive)=0.65"
+    },
+    {
+      "token_mint": "4xtVhRqfH4zqqNuynqHVQV4tX5XwuagwMcsaYAceS42E",
+      "pool_address": "FopxJnd1otvXDk8aND3WsZZk3Y8Z8Fdq6RsDkMbpe5vn",
+      "alive": true,
+      "confidence": 0.65,
+      "rationale_short": "Rule: opening liquidity $28985 -> P(alive)=0.65"
+    },
+    {
+      "token_mint": "Az8u8yBpY2mgch5DH4sQd1RFgTRg6eabKwtDPK5Vpump",
+      "pool_address": "AtSa88jubpmpBWzq31RrdNgMJSbiGxSv7MZXX68y14yu",
+      "alive": true,
+      "confidence": 0.65,
+      "rationale_short": "Rule: opening liquidity $20340 -> P(alive)=0.65"
+    },
+    {
+      "token_mint": "8oR6n25HgJmtctUmCyVjxPHAVojMxRJ2xjmKtkLrmz2P",
+      "pool_address": "FPVo5Yj3FFbXKQ8hBbZQQnVfCy7p4EZm2Dwwze8GoVxa",
+      "alive": true,
+      "confidence": 0.65,
+      "rationale_short": "Rule: opening liquidity $19751 -> P(alive)=0.65"
+    },
+    {
+      "token_mint": "76rQ9eDLHyB2rfTnER9AcmNzQPna9toVXNLLXFwMpump",
+      "pool_address": "5EK7Gf8sjuPFT1U3ZfbN5Q8boffmdJHU9rhdc6sDJLCr",
+      "alive": true,
+      "confidence": 0.65,
+      "rationale_short": "Rule: opening liquidity $18238 -> P(alive)=0.65"
+    },
+    {
+      "token_mint": "AtVSWHZKEYJPd4yZxHm6t1WSDiximS88yyGQVkN2pump",
+      "pool_address": "9A5Uk6wwzNtHYqjzSFwiSgjemGQAKj3A3dK5e4g497fv",
+      "alive": false,
+      "confidence": 0.35,
+      "rationale_short": "Rule: opening liquidity $10083 -> P(alive)=0.35"
+    },
+    {
+      "token_mint": "6CTVRy1pZ31NwcToLHndZfrVwrtwuZCm2VeFr9J6pump",
+      "pool_address": "CEs7gCqSLuTjyzra8BLd44aa259dodfPpjw4sNDnENEJ",
+      "alive": false,
+      "confidence": 0.35,
+      "rationale_short": "Rule: opening liquidity $8485 -> P(alive)=0.35"
+    },
+    {
+      "token_mint": "8gfks7QN5hRmBmWEjFUkLMSFgoBomYpraToAKr2dpump",
+      "pool_address": "4KPp17mfkhnyoSV7r1D2Lw76519k5Zmzz2Mdmfr3XCXM",
+      "alive": false,
+      "confidence": 0.35,
+      "rationale_short": "Rule: opening liquidity $6053 -> P(alive)=0.35"
+    }
+  ],
+  "submitted_at": "2026-12-18T11:31:18.670+07:00",
+  "commitment_tx": "5zdDh7nn1LcLXzzp2m6zV3ntbDLhUhiRAo61bY1Xron5ngJWdCesxD8wKddX6bPrPmjgH6BN2xkVH8TvKLzSr9dn",
+  "commitment_hash": "020e4427b8c586f6445149fa4ff370687351f12b2571425ad9469935595d185e",
+  "submission_hash": "020e4427b8c586f6445149fa4ff370687351f12b2571425ad9469935595d185e"
+}
