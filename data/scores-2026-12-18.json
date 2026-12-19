@@ -1,0 +1,22 @@
+{
+  "day": "2026-12-18",
+  "computed_at": "2026-12-19T14:47:33.691+07:00",
+  "source": "supabase",
+  "excluded_unknown": 0,
+  "excluded_no_outcome": 0,
+  "models": [
+    {
+      "model_id": "liquidity-rule-v1",
+      "predictions_count": 20,
+      "mean_brier": 0.3325,
+      "rug_avoidance": 0,
+      "accuracy": 0.55,
+      "sum_brier": 6.65,
+      "brier_count": 20,
+      "dead_correct": 0,
+      "dead_total": 6,
+      "correct_count": 11,
+      "model_display": "Liquidity Rule (control)"
+    }
+  ]
+}

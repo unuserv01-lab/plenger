@@ -1,6 +1,6 @@
 {
-  "cycles_evaluated": 4,
-  "next_challenge_day": "2026-12-18",
+  "cycles_evaluated": 5,
+  "next_challenge_day": "2026-12-19",
   "models": [
     {
       "model_id": "google/gemma-4-31b-it:free",
@@ -23,12 +23,12 @@
     {
       "model_id": "liquidity-rule-v1",
       "model_display": "Liquidity Rule (control)",
-      "days_played": 3,
-      "predictions_total": 60,
-      "mean_brier": 0.315833,
-      "rug_avoidance": 0.043478,
-      "accuracy": 0.566667
+      "days_played": 4,
+      "predictions_total": 80,
+      "mean_brier": 0.32,
+      "rug_avoidance": 0.034483,
+      "accuracy": 0.5625
     }
   ],
-  "updated_at": "2026-12-18T15:05:13.799+07:00"
+  "updated_at": "2026-12-19T14:47:39.037+07:00"
 }

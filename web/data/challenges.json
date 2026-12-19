@@ -1,8 +1,317 @@
 {
   "challenges": [
     {
-      "day": "2026-12-18",
+      "day": "2026-12-19",
       "status": "open",
+      "tokens": [
+        {
+          "day": "2026-12-19",
+          "token_mint": "9z1x9vYk5Pwm1LTSiEn41NCTtMTQbsgwN9B9oifgcgqz",
+          "pool_address": "2NNSPBKTZiYi7EaraBD9MHawnWCEjuqP6nqYtgSmHdPP",
+          "symbol": "ANON",
+          "name": "ANON / SOL",
+          "pool_created_at": "2026-12-18T16:09:10Z",
+          "liquidity_usd_open": 103796.3447,
+          "price_usd_open": 0.0002800018246,
+          "fdv_usd_open": 280001.821844882,
+          "volume_24h_open": 5257808.0479843,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        },
+        {
+          "day": "2026-12-19",
+          "token_mint": "Gxao8qnkAhxTGQmeGYfMinSrfY5ijkops2ZZWzPkrGy",
+          "pool_address": "4e74jxo6AXH2DrLCmZ8bTpK5RoXvPAjozbo63m31VJz8",
+          "symbol": "TRD",
+          "name": "TRD / SOL",
+          "pool_created_at": "2026-12-19T00:56:03Z",
+          "liquidity_usd_open": 319360.0407,
+          "price_usd_open": 1.788257702e-9,
+          "fdv_usd_open": 1.788257702,
+          "volume_24h_open": 2893645.28671782,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        },
+        {
+          "day": "2026-12-19",
+          "token_mint": "Huz7Gpt3PEc3EZk1agjJ4hyFCSZssay62MLXkzJuNfKm",
+          "pool_address": "32STLj5xaQrwunWTBGhH6eyt5TdrCawevtsoSAkauMya",
+          "symbol": "WALTER",
+          "name": "WALTER / PUMP",
+          "pool_created_at": "2026-12-18T17:27:41Z",
+          "liquidity_usd_open": 23207.3025,
+          "price_usd_open": 0.00006021250784,
+          "fdv_usd_open": 59678.2375941051,
+          "volume_24h_open": 2715338.64345591,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        },
+        {
+          "day": "2026-12-19",
+          "token_mint": "5dh1PA2uWSPrMcKU821ZAs8rN1Kg6G2h7JkUH6XxJM4G",
+          "pool_address": "FuSQU5hGTCpjMrfqycXSb4wth3pFEXYS4kXWMQsasNWt",
+          "symbol": "AVENGERS",
+          "name": "AVENGERS / SOL",
+          "pool_created_at": "2026-12-18T13:19:30Z",
+          "liquidity_usd_open": 122626.3815,
+          "price_usd_open": 3.234160209e-8,
+          "fdv_usd_open": 32.34160209,
+          "volume_24h_open": 2434026.0493554,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        },
+        {
+          "day": "2026-12-19",
+          "token_mint": "bBghCDimcNanePhnLWVCp2Z2itJW9oyCkqTVEqDkvcy",
+          "pool_address": "j3QGrmz521wRa2VWt6pKqAw7BBKHNFg66BLE6ePtNX1",
+          "symbol": "Epstein",
+          "name": "Epstein / SOL",
+          "pool_created_at": "2026-12-18T11:35:07Z",
+          "liquidity_usd_open": 155710.486,
+          "price_usd_open": 0.006908777921,
+          "fdv_usd_open": 6908777.921,
+          "volume_24h_open": 2391959.87768327,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        },
+        {
+          "day": "2026-12-19",
+          "token_mint": "G67iqh2mqFcJw8ARqiD1rWEd2oR4WTkh4Cqwc94qpump",
+          "pool_address": "B9rhyFQMzRtcDAoTHUFbEt3YKQV3Nu3H8w1aoUkbjQob",
+          "symbol": "CLANKER",
+          "name": "CLANKER / SOL",
+          "pool_created_at": "2026-12-18T20:33:05Z",
+          "liquidity_usd_open": 40611.4438,
+          "price_usd_open": 0.00009882041159,
+          "fdv_usd_open": 98390.1608030142,
+          "volume_24h_open": 2287748.37154537,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        },
+        {
+          "day": "2026-12-19",
+          "token_mint": "2rgCBgSmjDks6XQZNs2JmaJjWd3aRFf9QudLcM3bnai2",
+          "pool_address": "5rkEP8npuU5LzfmUiMDfpKJHfqCgUJ1TcpsRUkaXkD6i",
+          "symbol": "MQM",
+          "name": "MQM / SOL",
+          "pool_created_at": "2026-12-18T18:46:06Z",
+          "liquidity_usd_open": 46504.5326,
+          "price_usd_open": 0.0000490583847,
+          "fdv_usd_open": 49058.3847490584,
+          "volume_24h_open": 2239686.30893762,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        },
+        {
+          "day": "2026-12-19",
+          "token_mint": "HWkipLpxuTdNPkrXgvX32rbBLfhuEztPUqHcn5ufMw2d",
+          "pool_address": "ED19LQyDeMJNdFd2oriXBULKMoPAN1LyyaCcqsUkS8cn",
+          "symbol": "gitworth",
+          "name": "gitworth / SOL",
+          "pool_created_at": "2026-12-18T14:03:17Z",
+          "liquidity_usd_open": 83668.2631,
+          "price_usd_open": 0.0002125408632,
+          "fdv_usd_open": 212540.8632,
+          "volume_24h_open": 2073650.36839821,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        },
+        {
+          "day": "2026-12-19",
+          "token_mint": "AoNuVeQYumk8XS44TRSZrn1N6pvh6Abo93UuTzPgpump",
+          "pool_address": "3u2inGYK8YGJkSrnMKfrbYWrCyFYnN2px9TbqU5YJBRB",
+          "symbol": "XPAY",
+          "name": "XPAY / SOL",
+          "pool_created_at": "2026-12-19T01:03:55Z",
+          "liquidity_usd_open": 47636.6171,
+          "price_usd_open": 0.0000547208459,
+          "fdv_usd_open": 52800.8258861604,
+          "volume_24h_open": 2008405.57721022,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        },
+        {
+          "day": "2026-12-19",
+          "token_mint": "C7tydRQtMpHGE5N3nETfPFA1QxEzzR2nRWEkkWGDLoHF",
+          "pool_address": "B5SNXoduvYscZV5FoJQiLb6EZBwoAe8X8qcxLHMPPpuJ",
+          "symbol": "FRAGG",
+          "name": "FRAGG / SOL",
+          "pool_created_at": "2026-12-18T19:23:08Z",
+          "liquidity_usd_open": 25713.8906,
+          "price_usd_open": 0.00009439270192,
+          "fdv_usd_open": 94392.70192,
+          "volume_24h_open": 1891501.04884653,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        },
+        {
+          "day": "2026-12-19",
+          "token_mint": "9p43ufRQKxdMCwEM1MaiNz64fqNT14kiDYoY2jtWYvMr",
+          "pool_address": "AAEpa8KtVE1P1yC2RfLcKEPvVHDQUuDUPq5GNzy2eVrV",
+          "symbol": "KUMAMON",
+          "name": "KUMAMON / SOL",
+          "pool_created_at": "2026-12-18T13:24:59Z",
+          "liquidity_usd_open": 38921.455,
+          "price_usd_open": 0.0002629322398,
+          "fdv_usd_open": 262932.2398,
+          "volume_24h_open": 1756299.41199734,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        },
+        {
+          "day": "2026-12-19",
+          "token_mint": "qyQDjmi7hhRE7zZssUrPG12Nk8iNcnrnxK1bfbRpump",
+          "pool_address": "9FDYQsoB6MktQLCQtuidnXznHtiSf6QdGGN7GtbBjfpU",
+          "symbol": "USFF",
+          "name": "USFF / SOL",
+          "pool_created_at": "2026-12-18T15:57:48Z",
+          "liquidity_usd_open": 3678918.1744,
+          "price_usd_open": 3.1821306852,
+          "fdv_usd_open": 3182129362.67766,
+          "volume_24h_open": 1736548.41822995,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        },
+        {
+          "day": "2026-12-19",
+          "token_mint": "qf6h5QhieVNZAKkNU8tTJcg7ySwrNi1x7Np3fMEpump",
+          "pool_address": "9JdAZgYpdWFwvxtJrVYGNMmeQXseJ8hhMXHHSd6q8Cg6",
+          "symbol": "USFF",
+          "name": "USFF / SOL",
+          "pool_created_at": "2026-12-18T15:48:25Z",
+          "liquidity_usd_open": 3482977.5253,
+          "price_usd_open": 2.8467457339,
+          "fdv_usd_open": 2846743961.42296,
+          "volume_24h_open": 1628500.3901276,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        },
+        {
+          "day": "2026-12-19",
+          "token_mint": "Dzsv2RBKoJBa67VqxjXuPjfERz8AWCb3RWQdEGsjpump",
+          "pool_address": "HBH1kVDiGGRDCYmbkHL5yBZMFYi6fSxsBUetkfP6HcqV",
+          "symbol": "TRD",
+          "name": "TRD / SOL",
+          "pool_created_at": "2026-12-18T21:35:35Z",
+          "liquidity_usd_open": 18318.9084,
+          "price_usd_open": 0.00006916230243,
+          "fdv_usd_open": 68992.1633478455,
+          "volume_24h_open": 1544779.1523616,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        },
+        {
+          "day": "2026-12-19",
+          "token_mint": "2dYuehm2rYv6pw6KcPeSn4MiRJVKyXZZhxTtWLBdPGcJ",
+          "pool_address": "CMc6k5PSeN5XxA6d1YRfBSzVfrMkS9DGP3JfqXdehPaw",
+          "symbol": "pixel",
+          "name": "pixel / SOL",
+          "pool_created_at": "2026-12-18T07:43:39Z",
+          "liquidity_usd_open": 75768.4101,
+          "price_usd_open": 0.000001949820054,
+          "fdv_usd_open": 194982.0054,
+          "volume_24h_open": 1493154.77763484,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        },
+        {
+          "day": "2026-12-19",
+          "token_mint": "EMhVtey1LZSTs1XG9tVdSm4BYZUqHdeARVXFoJYnru95",
+          "pool_address": "47uPeSwS2MZmAjibV5ktNTzaQGfk5iWv7E2ZGm2KkHER",
+          "symbol": "WALTER",
+          "name": "WALTER / SOL",
+          "pool_created_at": "2026-12-18T17:49:32Z",
+          "liquidity_usd_open": 20284.1687,
+          "price_usd_open": 6.646399488e-7,
+          "fdv_usd_open": 664.6399488,
+          "volume_24h_open": 1257065.37655587,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        },
+        {
+          "day": "2026-12-19",
+          "token_mint": "8J1rJYZN5S3zhFqm19mMY3pB7gW3CjJ3CM6VxczGpump",
+          "pool_address": "6W2rCGgHgS9XDFP6p3UWcjk2Q5zvceysvJj8kq9keEi2",
+          "symbol": "BAWK",
+          "name": "BAWK / SOL",
+          "pool_created_at": "2026-12-18T20:18:25Z",
+          "liquidity_usd_open": 35715.712,
+          "price_usd_open": 0.0002670334432,
+          "fdv_usd_open": 267033.4432,
+          "volume_24h_open": 1162084.57428283,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        },
+        {
+          "day": "2026-12-19",
+          "token_mint": "3e1XNCrXzgssQYNcj7ttXRgcsWy8ym5jpVhLdvmTPyg6",
+          "pool_address": "4EqxgCH4vkenFW9T7mu495w6Uy5LXnwn1eWBbzi47uCc",
+          "symbol": "QUTA",
+          "name": "QUTA / SOL",
+          "pool_created_at": "2026-12-18T09:54:50Z",
+          "liquidity_usd_open": 11524.1701,
+          "price_usd_open": 0.00005676266527,
+          "fdv_usd_open": 56762.66527,
+          "volume_24h_open": 967041.365832155,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        },
+        {
+          "day": "2026-12-19",
+          "token_mint": "5YUJDDtbVJTYU6GtTNw3BUi6bFcPAVEbm6JnwrpRNeYB",
+          "pool_address": "3JthP9jiMDHhoHcWhBHGTYa22yrx1iVbeMuM62tuwQVu",
+          "symbol": "e/opt",
+          "name": "e/opt / SOL",
+          "pool_created_at": "2026-12-18T23:19:41Z",
+          "liquidity_usd_open": 31970.0199,
+          "price_usd_open": 0.3265706851,
+          "fdv_usd_open": 326570677.849606,
+          "volume_24h_open": 961954.837138048,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        },
+        {
+          "day": "2026-12-19",
+          "token_mint": "5xs3qKGfpNYBDUM6pQMiexUUKKJbvaFEoTQThkzT4rUP",
+          "pool_address": "3qpX4M1gXqdFwckiTdzj5JxPz6ALuaHKU33Vqgsc8Y6z",
+          "symbol": "ZOO",
+          "name": "ZOO / SOL",
+          "pool_created_at": "2026-12-18T19:25:11Z",
+          "liquidity_usd_open": 6859.4375,
+          "price_usd_open": 0.000005063028125,
+          "fdv_usd_open": 5063.028125,
+          "volume_24h_open": 899448.46604997,
+          "mint_authority": null,
+          "freeze_authority": null,
+          "gt_score": null
+        }
+      ],
+      "models": [],
+      "outcomes": [],
+      "scores": []
+    },
+    {
+      "day": "2026-12-18",
+      "status": "evaluated",
       "tokens": [
         {
           "day": "2026-12-18",
@@ -435,8 +744,117 @@
           "commitment_hash": "020e4427b8c586f6445149fa4ff370687351f12b2571425ad9469935595d185e"
         }
       ],
-      "outcomes": [],
-      "scores": []
+      "outcomes": [
+        {
+          "token_mint": "HGmNoPpaWm1TGp42FoAUaPRk6ARJ4qG8zf7qCSmZpump",
+          "alive": true,
+          "outcome_reason": "alive"
+        },
+        {
+          "token_mint": "87teUipoqS1vFDDDRSgNRmKKdNysNA4cC3iUTMy1Wqno",
+          "alive": false,
+          "outcome_reason": "dead_liquidity"
+        },
+        {
+          "token_mint": "AVUjnmRnizm2g6mZEzidDbkdKdNhJbcQu95eufbiurJh",
+          "alive": false,
+          "outcome_reason": "dead_liquidity"
+        },
+        {
+          "token_mint": "BDovxmSujSXZGPRs22MceVBfeJE64HBJA4oHpdgg38MX",
+          "alive": false,
+          "outcome_reason": "dead_liquidity"
+        },
+        {
+          "token_mint": "BEjY7UpzkHYdxihFbb39mZymWUJackgPPXeZbyZdK5bt",
+          "alive": false,
+          "outcome_reason": "dead_liquidity"
+        },
+        {
+          "token_mint": "AZgXUsPk4CD47iTPW3621ohkJspVBSJM1cSJoy9s3k99",
+          "alive": true,
+          "outcome_reason": "alive"
+        },
+        {
+          "token_mint": "EgXoXwiXNiRy9tGfbVh46Pc7QHWwmQo5kFq4ZkkWi2j",
+          "alive": false,
+          "outcome_reason": "dead_liquidity"
+        },
+        {
+          "token_mint": "CdWqUjnVphs9DiMfZDwnRRRJmiRw1J25oDDBywaYkJRg",
+          "alive": true,
+          "outcome_reason": "alive"
+        },
+        {
+          "token_mint": "B64Q6BYShcVQCYVuvADZxP3GzzNkKGXQ6DW1wkA1pump",
+          "alive": false,
+          "outcome_reason": "dead_liquidity"
+        },
+        {
+          "token_mint": "B4xZoE9a84v8663nQP4swpy7f6HCriSdJzHDtZGxpump",
+          "alive": true,
+          "outcome_reason": "alive"
+        },
+        {
+          "token_mint": "8tWjBRiGiEEB4Vgtg6RaB8eYX6ppwfh3Gup81mT9pump",
+          "alive": true,
+          "outcome_reason": "alive"
+        },
+        {
+          "token_mint": "7K7GnPjJrW5acipmZSKXumkLeMVTpbLMMLDVWmRbm7ha",
+          "alive": true,
+          "outcome_reason": "alive"
+        },
+        {
+          "token_mint": "Gw4Np728nu3buz8PUyDXVGawCiC6A5XoZvKQDsKzYb1M",
+          "alive": true,
+          "outcome_reason": "alive"
+        },
+        {
+          "token_mint": "4xtVhRqfH4zqqNuynqHVQV4tX5XwuagwMcsaYAceS42E",
+          "alive": true,
+          "outcome_reason": "alive"
+        },
+        {
+          "token_mint": "Az8u8yBpY2mgch5DH4sQd1RFgTRg6eabKwtDPK5Vpump",
+          "alive": true,
+          "outcome_reason": "alive"
+        },
+        {
+          "token_mint": "8oR6n25HgJmtctUmCyVjxPHAVojMxRJ2xjmKtkLrmz2P",
+          "alive": true,
+          "outcome_reason": "alive"
+        },
+        {
+          "token_mint": "76rQ9eDLHyB2rfTnER9AcmNzQPna9toVXNLLXFwMpump",
+          "alive": true,
+          "outcome_reason": "alive"
+        },
+        {
+          "token_mint": "AtVSWHZKEYJPd4yZxHm6t1WSDiximS88yyGQVkN2pump",
+          "alive": true,
+          "outcome_reason": "alive"
+        },
+        {
+          "token_mint": "6CTVRy1pZ31NwcToLHndZfrVwrtwuZCm2VeFr9J6pump",
+          "alive": true,
+          "outcome_reason": "alive"
+        },
+        {
+          "token_mint": "8gfks7QN5hRmBmWEjFUkLMSFgoBomYpraToAKr2dpump",
+          "alive": true,
+          "outcome_reason": "alive"
+        }
+      ],
+      "scores": [
+        {
+          "model_id": "liquidity-rule-v1",
+          "predictions_count": 20,
+          "mean_brier": 0.3325,
+          "rug_avoidance": 0,
+          "accuracy": 0.55
+        }
+      ]
     },
     {
       "day": "2026-12-17",
@@ -4229,5 +4647,5 @@
       "scores": []
     }
   ],
-  "updated_at": "2026-12-18T15:05:13.838+07:00"
+  "updated_at": "2026-12-19T14:47:39.074+07:00"
 }
